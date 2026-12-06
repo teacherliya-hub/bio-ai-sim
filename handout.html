@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生物教材教法｜AI 數位模擬實作練習講義（授課教師：王麗雅）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(160deg, #f0f9ff 0%, #e0f2fe 45%, #ecfeff 100%);
+      color: #1e3a5f;
+    }
+    .ocean-title { color: #0c4a6e; }
+    .ocean-muted { color: #4b6b84; }
+    .ocean-card { background: #ffffff; border: 1px solid #bae6fd; }
+    .ocean-tint { background: #f0f9ff; border: 1px solid #bae6fd; }
+    .ocean-teal { background: #f0fdfa; border: 1px solid #99f6e4; }
+    .ocean-btn-primary {
+      background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+      color: #ffffff;
+    }
+    .ocean-btn-primary:hover { filter: brightness(1.06); }
+    .ocean-btn-ghost {
+      background: #ffffff;
+      color: #0c4a6e;
+      border: 1px solid #bae6fd;
+    }
+    .ocean-btn-ghost:hover { background: #e0f2fe; }
+    @media print {
+      body { background: #ffffff !important; }
+      .no-print { display: none !important; }
+      .ocean-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+      section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="antialiased m-0 p-0 min-h-screen">
+
+  <!-- Sticky Topbar -->
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur-sm border-b border-[#bae6fd] px-4 py-2.5 no-print">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="./index.html" class="text-xs px-2.5 py-1.5 rounded-lg ocean-btn-ghost font-medium shrink-0">← 回到簡報</a>
+        <span class="text-sm font-bold ocean-title truncate">生物教材教法・AI 數位模擬實作練習講義</span>
+      </div>
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs">
+        <a href="#sec-schedule" class="px-2 py-1 rounded hover:bg-[#e0f2fe] ocean-title">時間配比</a>
+        <a href="#sec-toolbox" class="px-2 py-1 rounded hover:bg-[#e0f2fe] ocean-title">選題與模式</a>
+        <a href="#sec-prompts" class="px-2 py-1 rounded hover:bg-[#e0f2fe] ocean-title">提示詞模板</a>
+        <a href="#sec-report" class="px-2 py-1 rounded hover:bg-[#e0f2fe] ocean-title">實作回報單</a>
+        <a href="#sec-rubric" class="px-2 py-1 rounded hover:bg-[#e0f2fe] ocean-title">評量標準</a>
+        <button type="button" onclick="window.print()" class="px-2.5 py-1.5 rounded-lg ocean-btn-primary font-medium cursor-pointer">列印 / PDF</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-6 sm:py-8 space-y-6">
+
+    <!-- Header Card -->
+    <section class="ocean-card rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#e0f2fe] text-[#0369a1] border border-[#bae6fd]">生物教材教法 ・ 國中生物師培生實作練習講義</span>
+        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#ccfbf1] text-[#0f766e] border border-[#99f6e4]">授課教師：王麗雅｜兩節課（100 分鐘）</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold ocean-title">用 AI 設計國中生物互動式數位模擬工具</h1>
+      <p class="text-sm ocean-muted leading-relaxed">
+        本實作結合 <strong>TPACK（學科 CK × 教學 PK × 科技 TK）</strong>理念，引導師培生從國中生物概念解析與學生迷思診斷出發，透過結構化提示詞運用 Gemini Canvas 或 ChatGPT Canvas，產出可於平板瀏覽器直接開啟的<strong>單一 HTML 檔</strong>互動模擬，並完成五大實作歷程回報項目。
+      </p>
+      <div class="p-3.5 rounded-xl bg-[#e0f2fe] border border-[#7dd3fc] text-xs sm:text-sm ocean-title">
+        <strong>本實作五大必交回報項目：</strong>
+        1. 對科學概念的解析　｜　2. 考量學生可能無法理解的部分　｜　3. 選擇的設計架構　｜　4. 提供給 AI 的素材與提示詞（含迭代除錯）　｜　5. 成品展示與說明
+      </div>
+    </section>
+
+    <!-- Section 1: Schedule & Workflow -->
+    <section id="sec-schedule" class="ocean-card rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-lg sm:text-xl font-bold ocean-title border-b border-[#bae6fd] pb-2">一、兩節課測試課程時間配比（50 分鐘 × 2）</h2>
+      <div class="overflow-x-auto rounded-xl border border-[#bae6fd]">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-[#e0f2fe] ocean-title border-b border-[#bae6fd]">
+              <th class="p-3 font-bold">節次</th>
+              <th class="p-3 font-bold">時間</th>
+              <th class="p-3 font-bold">階段與核心任務</th>
+              <th class="p-3 font-bold">對應回報</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#e0f2fe]">
+            <tr><td class="p-2.5 font-bold" rowspan="4">第一節<br><span class="text-xs font-normal ocean-muted">50 分鐘</span></td><td class="p-2.5 font-mono">00–10 分</td><td class="p-2.5"><strong>開場與任務說明</strong>：TPACK、數位模擬價值、五步驟鷹架、單一 HTML 規格</td><td class="p-2.5">—</td></tr>
+            <tr class="bg-[#f8fdff]"><td class="p-2.5 font-mono">10–25 分</td><td class="p-2.5"><strong>步驟 1＆2</strong>：選題、科學概念解析、課綱名詞界定與學生迷思診斷</td><td class="p-2.5">項目 1、2</td></tr>
+            <tr><td class="p-2.5 font-mono">25–40 分</td><td class="p-2.5"><strong>步驟 3</strong>：選擇「1 主＋1～2 輔」模式（A–H）、技術選型與 POE 設計</td><td class="p-2.5">項目 3</td></tr>
+            <tr class="bg-[#f8fdff]"><td class="p-2.5 font-mono">40–50 分</td><td class="p-2.5"><strong>步驟 4 前置</strong>：套用模板完成初版提示詞並與鄰座互檢科學規則</td><td class="p-2.5">項目 4 初版</td></tr>
+            <tr class="bg-[#f0fdfa]"><td class="p-2.5 font-bold text-[#0f766e]">休息</td><td class="p-2.5 font-mono text-[#0f766e]">10 分鐘</td><td class="p-2.5 text-[#0f766e]" colspan="2">課間休息，確認登入 Gemini / ChatGPT 並能開啟 Canvas 預覽</td></tr>
+            <tr><td class="p-2.5 font-bold" rowspan="3">第二節<br><span class="text-xs font-normal ocean-muted">50 分鐘</span></td><td class="p-2.5 font-mono">00–25 分</td><td class="p-2.5"><strong>步驟 4 實作</strong>：送出提示詞預覽、抓出 AI 科學失真、完成 1～2 輪局部除錯與紀錄</td><td class="p-2.5">項目 4 迭代</td></tr>
+            <tr class="bg-[#f8fdff]"><td class="p-2.5 font-mono">25–35 分</td><td class="p-2.5"><strong>步驟 5</strong>：跑完 5 項自檢、存檔 <code>.html</code>、截圖並構想課堂提問</td><td class="p-2.5">項目 5</td></tr>
+            <tr><td class="p-2.5 font-mono">35–50 分</td><td class="p-2.5"><strong>微型成品展示與測試回饋</strong>：精選 3～4 組分享（每組 2–3 分鐘）＋ 教師總結</td><td class="p-2.5">現場發表</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <div class="p-3.5 rounded-xl ocean-tint">
+          <div class="font-bold ocean-title mb-1">Gemini / ChatGPT Canvas 開啟方式</div>
+          <ul class="list-disc pl-4 space-y-1 ocean-muted">
+            <li><strong>Gemini</strong>：輸入框點「＋」→ 更多工具 → <strong>Canvas</strong>；空白時點「顯示主控台」複製錯誤訊息。</li>
+            <li><strong>ChatGPT</strong>：工具選單選 <strong>Canvas</strong>，或在提示詞寫明用 Canvas 產出單一 HTML 檔。</li>
+          </ul>
+        </div>
+        <div class="p-3.5 rounded-xl ocean-teal">
+          <div class="font-bold ocean-title mb-1">與 AI 協作四條黃金原則</div>
+          <ul class="list-disc pl-4 space-y-1 ocean-muted">
+            <li>先填完步驟 1～3 再一次送出完整提示詞，省額度品質又高。</li>
+            <li>修改時一次條列問題，並要求「<strong>只改局部，其他不要重寫</strong>」。</li>
+            <li>你是科學把關者：逐項核對課本規則，不迷信漂亮動畫。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Toolbox -->
+    <section id="sec-toolbox" class="ocean-card rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+      <h2 class="text-lg sm:text-xl font-bold ocean-title border-b border-[#bae6fd] pb-2">二、選題與設計工具箱（步驟 1～3 參考）</h2>
+
+      <!-- Toolbox 1: 16 Biology Topics -->
+      <div class="space-y-2">
+        <h3 class="text-base font-bold ocean-title">【工具箱 1】國一生物適合數位模擬之概念素材清單（共 16 單元）</h3>
+        <p class="text-xs ocean-muted">迷思欄整合自課本、備課用書與科教文獻，鼓勵進一步對照課本「想一想」與歷屆會考高錯題。建議新手優先選 ★★★。</p>
+        <div class="overflow-x-auto rounded-xl border border-[#bae6fd]">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[#e0f2fe] ocean-title border-b border-[#bae6fd]">
+                <th class="p-2.5 font-bold">章節</th>
+                <th class="p-2.5 font-bold">概念主題</th>
+                <th class="p-2.5 font-bold">學生常見迷思（參考）</th>
+                <th class="p-2.5 font-bold">模擬切入方向</th>
+                <th class="p-2.5 font-bold text-center">推薦</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#e0f2fe]">
+              <tr><td class="p-2">1上 2-2</td><td class="p-2 font-semibold">尺度：細胞到分子</td><td class="p-2">細胞跟沙粒差不多大；病毒是細菌的一種</td><td class="p-2">連續縮放（10 的次方）同畫面比對</td><td class="p-2 text-center">★★</td></tr>
+              <tr class="bg-[#f8fdff]"><td class="p-2">1上 2-3</td><td class="p-2 font-semibold">擴散與滲透</td><td class="p-2">分子到平衡後就停止運動；水只往一側走</td><td class="p-2">微觀粒子持續隨機運動＋淨移動量</td><td class="p-2 text-center text-[#0284c7] font-bold">★★★</td></tr>
+              <tr><td class="p-2">1上 3-2</td><td class="p-2 font-semibold">酵素（溫度、pH）</td><td class="p-2">溫度越高反應越快；酵素反應後被消耗</td><td class="p-2">調溫度/pH 看碰撞與不可逆變性＋曲線</td><td class="p-2 text-center text-[#0284c7] font-bold">★★★</td></tr>
+              <tr class="bg-[#f8fdff]"><td class="p-2">1上 3-3</td><td class="p-2 font-semibold">光合作用原料與產物</td><td class="p-2">養分從土壤吸來；植物只有晚上才呼吸</td><td class="p-2">調光照、CO₂ 看氣體進出，晝夜對照呼吸</td><td class="p-2 text-center text-[#0284c7] font-bold">★★★</td></tr>
+              <tr><td class="p-2">1上 3-4</td><td class="p-2 font-semibold">消化與吸收</td><td class="p-2">食物在胃就被吸收；消化只是弄碎</td><td class="p-2">大分子拆小分子通過小腸絨毛巨微觀</td><td class="p-2 text-center">★★</td></tr>
+              <tr class="bg-[#f8fdff]"><td class="p-2">1上 4-2</td><td class="p-2 font-semibold">血液循環與動靜脈</td><td class="p-2">動脈一定是含氧血；血液只有一個迴圈</td><td class="p-2">追蹤單一紅血球走完體循環與肺循環</td><td class="p-2 text-center text-[#0284c7] font-bold">★★★</td></tr>
+              <tr><td class="p-2">1上 5-2</td><td class="p-2 font-semibold">神經系統（反射弧）</td><td class="p-2">所有反應都要經過大腦</td><td class="p-2">點選刺激逐步點亮神經傳導路徑</td><td class="p-2 text-center">★★</td></tr>
+              <tr class="bg-[#f8fdff]"><td class="p-2">1上 6-2</td><td class="p-2 font-semibold">呼吸運動與氣壓</td><td class="p-2">肺自己會脹大把空氣吸進來</td><td class="p-2">橫膈膜、胸腔體積、氣壓三者連動</td><td class="p-2 text-center text-[#0284c7] font-bold">★★★</td></tr>
+              <tr><td class="p-2">1上 6-4</td><td class="p-2 font-semibold">血糖恆定（負回饋）</td><td class="p-2">胰島素只在吃飯後才有作用</td><td class="p-2">調血糖值看激素分泌與血糖時間曲線</td><td class="p-2 text-center">★★</td></tr>
+              <tr class="bg-[#f8fdff]"><td class="p-2">1下 1-1</td><td class="p-2 font-semibold">有絲與減數分裂</td><td class="p-2">複製和分裂搞混；減數分裂只分一次</td><td class="p-2">逐步播放與倒帶，同步顯示染色體套數</td><td class="p-2 text-center text-[#0284c7] font-bold">★★★</td></tr>
+              <tr><td class="p-2">1下 2-1,2</td><td class="p-2 font-semibold">孟德爾遺傳與血型</td><td class="p-2">顯性性狀較常見；子代比例一定剛好 3:1</td><td class="p-2">棋盤方格拖曳配對，或大量隨機統計對照</td><td class="p-2 text-center text-[#0284c7] font-bold">★★★</td></tr>
+              <tr class="bg-[#f8fdff]"><td class="p-2">1下 2-3</td><td class="p-2 font-semibold">性別與性聯遺傳</td><td class="p-2">生男生女由母親決定</td><td class="p-2">配子抽籤模擬與累計次數統計</td><td class="p-2 text-center">★★</td></tr>
+              <tr><td class="p-2">1下 3-1</td><td class="p-2 font-semibold">化石與演化（天擇）</td><td class="p-2">生物為了適應環境而「主動」改變</td><td class="p-2">族群代代隨機變異＋環境篩選直方圖</td><td class="p-2 text-center text-[#0284c7] font-bold">★★★</td></tr>
+              <tr class="bg-[#f8fdff]"><td class="p-2">1下 3-2</td><td class="p-2 font-semibold">檢索表</td><td class="p-2">外觀相似就是近親</td><td class="p-2">拖曳生物進入互動式二分檢索表</td><td class="p-2 text-center">★</td></tr>
+              <tr><td class="p-2">1下 4-3,4</td><td class="p-2 font-semibold">食物網與能量流動</td><td class="p-2">能量可以在生態系中循環；捕食者越多越好</td><td class="p-2">調族群數看食物網連動＋能量金字塔</td><td class="p-2 text-center text-[#0284c7] font-bold">★★★</td></tr>
+              <tr class="bg-[#f8fdff]"><td class="p-2">1下 4-1</td><td class="p-2 font-semibold">族群數量變化</td><td class="p-2">族群會一直成長</td><td class="p-2">掠食者與獵物參數調整＋數量曲線</td><td class="p-2 text-center">★★</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Toolbox 2: 8 Modes -->
+      <div class="space-y-2">
+        <h3 class="text-base font-bold ocean-title">【工具箱 2】8 種數位模擬使用模式速查表（建議組合：1 主模式 ＋ 1～2 輔助模式）</h3>
+        <div class="overflow-x-auto rounded-xl border border-[#bae6fd]">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[#e0f2fe] ocean-title border-b border-[#bae6fd]">
+                <th class="p-2.5 font-bold text-center">代號</th>
+                <th class="p-2.5 font-bold">模式</th>
+                <th class="p-2.5 font-bold">解決的學習困難</th>
+                <th class="p-2.5 font-bold">生物科舉例</th>
+                <th class="p-2.5 font-bold">給 AI 提示詞關鍵句</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#e0f2fe]">
+              <tr><td class="p-2 font-mono font-bold text-center text-[#0284c7]">A</td><td class="p-2 font-semibold">直接操縱</td><td class="p-2">靜態圖沒看過中間連續狀態</td><td class="p-2">拖曳橫膈膜連動胸腔與肺</td><td class="p-2">「讓學生直接拖曳畫面上的○○，數值與圖形即時更新」</td></tr>
+              <tr class="bg-[#f8fdff]"><td class="p-2 font-mono font-bold text-center text-[#0284c7]">B</td><td class="p-2 font-semibold">巨微觀雙表徵</td><td class="p-2">巨觀現象連不上微觀分子</td><td class="p-2">左看細胞脹縮，右放大看水分子</td><td class="p-2">「左邊顯示巨觀現象，右邊放大顯示微觀粒子同步更新」</td></tr>
+              <tr><td class="p-2 font-mono font-bold text-center text-[#0284c7]">C</td><td class="p-2 font-semibold">現象＋圖表同步</td><td class="p-2">會背結論但看不懂座標圖</td><td class="p-2">調溫度看分子碰撞同步畫活性曲線</td><td class="p-2">「動畫進行時同步畫出 ○-○ 圖，標示目前操作點」</td></tr>
+              <tr class="bg-[#f8fdff]"><td class="p-2 font-mono font-bold text-center text-[#0284c7]">D</td><td class="p-2 font-semibold">多視角同步</td><td class="p-2">結構與路徑難以腦中轉換</td><td class="p-2">整體心肺路徑＋單一紅血球追蹤</td><td class="p-2">「同時顯示整體路徑與單一追蹤視角，兩者同步連動」</td></tr>
+              <tr><td class="p-2 font-mono font-bold text-center text-[#0284c7]">E</td><td class="p-2 font-semibold">參數探究 / POE</td><td class="p-2">不會控制變因、缺認知衝突</td><td class="p-2">調光照/CO₂ 附晝夜情境與 POE 任務</td><td class="p-2">「先讓學生預測再操作驗證；提供重置與 3 個預設情境鍵」</td></tr>
+              <tr class="bg-[#f8fdff]"><td class="p-2 font-mono font-bold text-center text-[#0284c7]">F</td><td class="p-2 font-semibold">時間尺度操控</td><td class="p-2">過程太快（反射）或太慢（分裂/演化）</td><td class="p-2">有絲與減數分裂逐步播放並可倒帶</td><td class="p-2">「提供播放、暫停、逐步與倒帶按鈕，並顯示目前階段」</td></tr>
+              <tr><td class="p-2 font-mono font-bold text-center text-[#0284c7]">G</td><td class="p-2 font-semibold">隨機大量重複</td><td class="p-2">把機率當必然、單案下結論</td><td class="p-2">遺傳模擬 1 次 vs 100 次對照 3:1</td><td class="p-2">「可隨機模擬 1 次或 100 次，累計長條圖與理論比例對照」</td></tr>
+              <tr class="bg-[#f8fdff]"><td class="p-2 font-mono font-bold text-center text-[#0284c7]">H</td><td class="p-2 font-semibold">組裝建構</td><td class="p-2">照圖死背、不懂元件關聯</td><td class="p-2">拖放配子解棋盤方格或組二分檢索表</td><td class="p-2">「學生從元件庫拖出○○自行組裝，系統即時檢核並提示」</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Toolbox 3: Tech & Live Demos -->
+      <div class="space-y-2">
+        <h3 class="text-base font-bold ocean-title">【工具箱 3】前端互動技術選擇指南與線上觀摩</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+          <div class="p-3 rounded-xl ocean-teal">
+            <div class="font-bold ocean-title mb-1">1. 純 HTML / CSS DOM</div>
+            <p class="ocean-muted">最輕量！適合格子、卡片拖放與數據檢核（棋盤方格、檢索表）。離線版請免 CDN。</p>
+            <a href="https://sites.google.com/qzjh.kh.edu.tw/liya/%E7%94%9F%E6%AE%96%E9%81%BA%E5%82%B3/punnett" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 text-[#0f766e] font-bold underline">觀摩：棋盤方格成品 ↗</a>
+          </div>
+          <div class="p-3 rounded-xl ocean-tint">
+            <div class="font-bold ocean-title mb-1">2. SVG（繪圖新手首選）</div>
+            <p class="ocean-muted">適合器官路徑、少量物件與分段過場動畫，AI 成功率最高、最好除錯。</p>
+            <a href="https://sites.google.com/qzjh.kh.edu.tw/liya/%E7%94%9F%E6%AE%96%E9%81%BA%E5%82%B3/celldevision" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 text-[#0284c7] font-bold underline">觀摩：細胞分裂 SVG ↗</a>
+          </div>
+          <div class="p-3 rounded-xl ocean-teal">
+            <div class="font-bold ocean-title mb-1">3. Canvas 2D</div>
+            <p class="ocean-muted">適合數十～數百顆移動粒子碰撞與族群模擬（擴散、酵素、天擇），平板也順。</p>
+            <div class="mt-2 space-x-2">
+              <a href="./meiosis_canvas2d.html" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] font-bold underline">減數分裂對照版 ↗</a>
+              <a href="https://phet.colorado.edu/sims/html/diffusion/latest/diffusion_all.html?locale=zh_TW" target="_blank" rel="noopener noreferrer" class="text-[#0284c7] font-bold underline">PhET 擴散 ↗</a>
+            </div>
+          </div>
+          <div class="p-3 rounded-xl ocean-tint">
+            <div class="font-bold ocean-title mb-1">4. 原生圖表（搭 C / G）</div>
+            <p class="ocean-muted">請 AI 用原生 SVG 或 Canvas 繪製曲線圖、長條圖與金字塔，離線更穩定。Three.js 初學先跳過。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Prompt Templates -->
+    <section id="sec-prompts" class="ocean-card rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
+      <h2 class="text-lg sm:text-xl font-bold ocean-title border-b border-[#bae6fd] pb-2">三、提示詞模板工具包（步驟 4 使用）</h2>
+
+      <!-- Template A -->
+      <div class="space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm sm:text-base font-bold ocean-title">【模板 A】初版互動模擬生成模板（填空式）</h3>
+          <button type="button" id="btn-copy-a" class="no-print text-xs px-3 py-1.5 rounded-lg ocean-btn-primary font-medium cursor-pointer">一鍵複製空白模板</button>
+        </div>
+        <pre id="code-template-a" class="text-xs font-mono whitespace-pre-wrap bg-[#f0f9ff] border border-[#bae6fd] rounded-xl p-4 ocean-title leading-relaxed">你是專精於臺灣國中自然科教學的互動模擬網頁設計師。請幫我製作一個「單一 HTML 檔」（所有 HTML、CSS、JavaScript 寫在同一個檔案中，不使用外部圖片、不載入外部 CDN 套件，確保可在平板瀏覽器與 Canvas 預覽中順暢執行）。
+
+【單元與對象】
+國一生物（請填章節與單元名稱，例如：1上 3-2 酵素），適用對象為臺灣國中七年級學生。
+
+【要破解的學生迷思】
+（請寫出 1～2 個最核心的迷思）
+
+【核心科學模型與運作規則】
+（請用條列式寫清楚程式必須遵守的科學規則與邊界條件：
+1. 
+2. 
+3. 特殊狀態時畫面應如何表現：）
+
+【互動模式與操作變因】
+- 主模式與輔助模式：（從 A～H 模式填入）
+- 操作變因（最多 2～4 個）：
+- 即時呈現的結果（應變變因）：
+
+【畫面版面與繪圖技術】
+- 繪圖技術：（純 HTML/CSS、SVG 或 Canvas 2D；圖表請用原生 SVG/Canvas）
+- 版面配置：（適合橫式平板與電腦螢幕，不需捲動太長）
+- 視覺標示重點：
+
+【預設情境與操作按鈕】
+- 預設情境按鈕（2～4 個）：
+- 控制按鈕：（播放／暫停、逐步／倒帶、重置鍵）
+
+【教學引導／POE 任務卡】
+1. 預測（Predict）：
+2. 觀察（Observe）：
+3. 解釋（Explain）：
+
+【課綱名詞與介面限制】
+- 嚴格使用臺灣國中生物課本名詞，全介面繁體中文。
+- 所有按鈕與滑桿觸控高度至少 44px，方便平板點選。</pre>
+      </div>
+
+      <!-- Worked Example -->
+      <div class="space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm sm:text-base font-bold ocean-title">【完整生物示範】1上 3-2 酵素（溫度與 pH 對酵素活性的影響）</h3>
+          <button type="button" id="btn-copy-demo" class="no-print text-xs px-3 py-1.5 rounded-lg ocean-btn-ghost font-medium cursor-pointer">複製酵素示範提示詞</button>
+        </div>
+        <pre id="code-template-demo" class="text-xs font-mono whitespace-pre-wrap bg-[#f0fdfa] border border-[#99f6e4] rounded-xl p-4 ocean-title leading-relaxed">你是專精於臺灣國中自然科教學的互動模擬網頁設計師。請幫我製作一個「單一 HTML 檔」（所有 HTML、CSS、JavaScript 寫在同一個檔案中，不使用外部圖片、不載入外部 CDN 套件，確保可在平板瀏覽器與 Canvas 預覽中順暢執行）。
+
+【單元與對象】
+國一生物 1上 3-2 酵素（以唾液澱粉酶分解澱粉為例），適用對象為臺灣國中七年級學生。
+
+【要破解的學生迷思】
+1. 學生以為「溫度越高，酵素反應速率一定越快」。
+2. 學生以為「酵素參與反應後會被消耗變少」。
+3. 學生容易混淆「低溫暫時無活性（可恢復）」與「高溫變性失去活性（不可逆）」。
+
+【核心科學模型與運作規則】
+1. 酵素（具特定凹槽形狀）與澱粉分子碰撞結合後將澱粉分解為小分子糖；分解完成後酵素形狀與數量「完全不變」，可重複作用。
+2. 溫度（0°C～80°C，唾液澱粉酶最適 37°C）：0°C～10°C 分子極慢、活性近 0 但形狀正常，回溫至 37°C 可恢復；50°C 以上酵素凹槽扭曲變性、速率歸 0，且高溫變性為不可逆，調回 37°C 仍無法恢復（須按重置實驗換新鮮酵素）。
+3. 酸鹼性（pH 1～13）：提供切換唾液酵素（最適 pH 7）與胃蛋白酵素（最適 pH 2）。
+
+【互動模式與操作變因】
+主模式 E 參數探究/POE；輔助模式 B 巨微觀雙表徵、C 現象與圖表同步。操作變因：溫度滑桿、pH 滑桿、酵素種類切換。上方即時數據卡刻意凸顯「酵素數量維持固定」；右側同步繪製溫度與 pH 活性曲線圖。
+
+【畫面版面與繪圖技術】
+Canvas 2D 繪製微觀粒子碰撞與形狀變化；原生 SVG 繪製右側活性曲線圖。預設情境鍵：「冰浴 5°C」、「人體 37°C」、「煮沸 75°C」、「胃酸 pH 2」＋播放/暫停、重置實驗。
+
+【教學引導／POE 任務卡】
+預測「75°C 煮沸後冷卻回 37°C 是否還能分解澱粉」→ 實際操作比較 75°C 回溫與 5°C 回溫差異 → 填寫解釋並附可展開教師小提示。
+
+【課綱名詞與介面限制】
+只用臺灣國中課本名詞（酵素、澱粉、小分子糖、活性、變性），禁用高中名詞（活化能、異位調節）；繁體中文；按鈕觸控高度至少 44px。</pre>
+      </div>
+
+      <!-- Template B -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold text-[#0284c7]">【模板 B-1】局部修改與科學除錯</h4>
+            <button type="button" id="btn-copy-b1" class="no-print text-xs px-2.5 py-1 rounded ocean-btn-ghost cursor-pointer">複製</button>
+          </div>
+          <pre id="code-b1" class="text-xs font-mono whitespace-pre-wrap bg-[#f0f9ff] border border-[#bae6fd] rounded-xl p-3 ocean-title">請只修改以下幾個問題，其他已經正常的版面與功能都不要更動或重寫：
+1. 【科學錯誤修正】目前（描述錯誤現象），請修正為（描述正確規則）。
+2. 【課本名詞修正】請將畫面上的「○○」改成臺灣國中課本用語「△△」。
+3. 【介面操作優化】在平板寬度下（某元件）會被遮住／太小，請調整並確保按鈕高度至少 44px。</pre>
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold text-[#0d9488]">【模板 B-2】預覽空白／主控台報錯</h4>
+            <button type="button" id="btn-copy-b2" class="no-print text-xs px-2.5 py-1 rounded ocean-btn-ghost cursor-pointer">複製</button>
+          </div>
+          <pre id="code-b2" class="text-xs font-mono whitespace-pre-wrap bg-[#f0fdfa] border border-[#99f6e4] rounded-xl p-3 ocean-title">我在 Canvas 預覽時發生錯誤（畫面空白／點選○○按鈕沒反應），主控台顯示的錯誤訊息如下：
+「（貼上主控台錯誤訊息）」
+請找出造成這個錯誤的 JavaScript 程式碼並直接修正，不要更動原本的畫面設計與其他功能。</pre>
+        </div>
+      </div>
+
+      <!-- Step 5 Self-check & 4-level Sharing -->
+      <div class="pt-2 border-t border-[#bae6fd] space-y-3">
+        <h3 class="text-base font-bold ocean-title">步驟五：交付前 5 項自檢 ＆ 四階段教學分享方式</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl ocean-tint space-y-1">
+            <div class="font-bold ocean-title mb-1">成品交付前自檢清單</div>
+            <label class="flex items-start gap-2"><input type="checkbox" class="mt-0.5" /><span><strong>科學正確性：</strong>動態規則與邊界（不可逆、動態平衡等）無誤。</span></label>
+            <label class="flex items-start gap-2"><input type="checkbox" class="mt-0.5" /><span><strong>名詞正確性：</strong>全繁體中文、符合臺灣國中課本名詞。</span></label>
+            <label class="flex items-start gap-2"><input type="checkbox" class="mt-0.5" /><span><strong>操作流暢度：</strong>滑桿、拖曳、預設情境與重置鍵皆正常。</span></label>
+            <label class="flex items-start gap-2"><input type="checkbox" class="mt-0.5" /><span><strong>迷思對焦度：</strong>操作 1～3 分鐘能看見靜態課本看不到的關鍵。</span></label>
+            <label class="flex items-start gap-2"><input type="checkbox" class="mt-0.5" /><span><strong>課堂可落地：</strong>已想好導入時機、模型簡化限制與 1～2 個提問。</span></label>
+          </div>
+          <div class="p-3.5 rounded-xl ocean-teal space-y-1.5">
+            <div class="font-bold ocean-title">四階段分享路徑（由易到難）</div>
+            <div><strong>Lv.1 Gemini Canvas 一鍵分享：</strong>10 秒快傳，最適合兩節課互評與交作業。</div>
+            <div><strong>Lv.2 Google 協作平台：</strong>國中課堂首選，直接內嵌 HTML 並搭配學習單。</div>
+            <div><strong>Lv.3 GitHub Pages：</strong>免費全螢幕獨立網址，最適合轉 QR code 與作品集。</div>
+            <div><strong>Lv.4 Vercel（進階選修）：</strong>連動 GitHub 自動部署，未來進階專案用。</div>
+            <div class="p-2 rounded bg-[#fff1f2] border border-[#fecdd3] text-[#881337]">
+              <strong>⚠️ 避雷：</strong>勿直接把 <code>.html</code> 丟 Google 雲端硬碟給學生點開（平板常變純文字），務必用網頁空間發布成正式網址！
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Reporting Form Template -->
+    <section id="sec-report" class="ocean-card rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#bae6fd] pb-2">
+        <h2 class="text-lg sm:text-xl font-bold ocean-title">四、師培生「實作歷程回報單」（作業繳交模板）</h2>
+        <button type="button" id="btn-copy-report" class="no-print text-xs px-3 py-1.5 rounded-lg ocean-btn-primary font-medium cursor-pointer">一鍵複製回報單文字（貼入 Google 文件）</button>
+      </div>
+      <p class="text-xs sm:text-sm ocean-muted">請完整填寫以下五大項目，並一併附上你的 <code>.html</code> 成品檔案或分享連結與 2～3 張操作截圖：</p>
+
+      <div class="space-y-3 text-xs sm:text-sm">
+        <div class="p-4 rounded-xl ocean-tint">
+          <div class="font-bold ocean-title mb-1">1. 對科學概念的解析</div>
+          <ul class="list-disc pl-5 space-y-1 ocean-muted">
+            <li>單元核心概念拆解（2～4 個關鍵與因果關聯）</li>
+            <li>學生應具備之先備知識</li>
+            <li>國中階段教學邊界與名詞界定（排除哪些超綱內容、關鍵名詞如何統一）</li>
+            <li>轉化為數位模擬的科學運作規則（含邊界與特殊條件）</li>
+          </ul>
+        </div>
+        <div class="p-4 rounded-xl ocean-teal">
+          <div class="font-bold ocean-title mb-1">2. 考量學生可能無法理解的部分</div>
+          <ul class="list-disc pl-5 space-y-1 ocean-muted">
+            <li>課本靜態圖文在此單元的限制</li>
+            <li>預期的學生迷思概念與成因（註明來源：課本／備課用書／會考錯題／推測）</li>
+            <li>模擬欲創造的「關鍵理解轉折」（想讓學生透過哪個操作親眼看見什麼）</li>
+          </ul>
+        </div>
+        <div class="p-4 rounded-xl ocean-tint">
+          <div class="font-bold ocean-title mb-1">3. 選擇的設計架構</div>
+          <ul class="list-disc pl-5 space-y-1 ocean-muted">
+            <li>主模式＋輔助模式（A–H）選擇與理由</li>
+            <li>技術選擇（純 HTML/CSS、SVG、Canvas 2D、原生圖表）與理由</li>
+            <li>操作變因、控制變因、應變變因、預設情境按鈕與畫面配置說明（可附草圖）</li>
+            <li>搭配的教學鷹架（POE 任務卡、階段提示或引導提問）</li>
+          </ul>
+        </div>
+        <div class="p-4 rounded-xl ocean-teal">
+          <div class="font-bold ocean-title mb-1">4. 提供給 AI 的素材與提示詞</div>
+          <ul class="list-disc pl-5 space-y-1 ocean-muted">
+            <li>使用工具（Gemini / ChatGPT Canvas）與餵給 AI 的課本／科學素材摘要</li>
+            <li>初版完整提示詞</li>
+            <li><strong>迭代修改與科學除錯紀錄表</strong>（至少 1～3 輪：發現的問題 → 修改提示詞摘要 → 修正結果）</li>
+          </ul>
+        </div>
+        <div class="p-4 rounded-xl ocean-tint">
+          <div class="font-bold ocean-title mb-1">5. 成品展示與說明</div>
+          <ul class="list-disc pl-5 space-y-1 ocean-muted">
+            <li>成品檔名（<code>.html</code>）或預覽／發布網址 ＋ 2～3 張不同操作狀態截圖與圖說</li>
+            <li>給其他國中生物老師看的 3～5 步操作說明與亮點</li>
+            <li>科學正確性與「模型簡化限制」誠實評估（課堂需口頭提醒學生什麼）</li>
+            <li>課堂導入時機、預估使用時間、1～2 個核心提問與個人實作反思</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Rubric -->
+    <section id="sec-rubric" class="ocean-card rounded-2xl p-6 sm:p-8 shadow-sm space-y-3">
+      <h2 class="text-lg sm:text-xl font-bold ocean-title border-b border-[#bae6fd] pb-2">五、自評與同儕互評檢核表（Rubric）</h2>
+      <div class="overflow-x-auto rounded-xl border border-[#bae6fd]">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-[#e0f2fe] ocean-title border-b border-[#bae6fd]">
+              <th class="p-2.5 font-bold">評量向度</th>
+              <th class="p-2.5 font-bold">優良（3 分）</th>
+              <th class="p-2.5 font-bold">達標（2 分）</th>
+              <th class="p-2.5 font-bold">待加強（1 分）</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#e0f2fe]">
+            <tr><td class="p-2.5 font-bold ocean-title">1. 科學正確性與課綱適切度</td><td class="p-2.5">動態規則與國中名詞完全正確，且主動說明模型簡化限制。</td><td class="p-2.5">核心概念正確，少數次要細節或名詞可再精進。</td><td class="p-2.5">存在明顯科學錯誤、動畫誤導或大量超綱術語。</td></tr>
+            <tr class="bg-[#f8fdff]"><td class="p-2.5 font-bold ocean-title">2. 迷思對焦與學習困難分析</td><td class="p-2.5">精準指出靜態圖文限制與迷思，互動直接製造認知衝突。</td><td class="p-2.5">有列出迷思，模擬內容大致相關但對焦不夠銳利。</td><td class="p-2.5">僅呈現知識動畫，未針對易錯難懂處設計互動。</td></tr>
+            <tr><td class="p-2.5 font-bold ocean-title">3. 設計架構與介面可用性</td><td class="p-2.5">模式與技術合理、版面清晰、平板觸控流暢，具預設情境與重置鍵。</td><td class="p-2.5">模式合理且可操作，但版面擁擠或操作引導稍弱。</td><td class="p-2.5">功能堆砌雜亂、無法正常運作或難以直覺操作。</td></tr>
+            <tr class="bg-[#f8fdff]"><td class="p-2.5 font-bold ocean-title">4. 提示詞與迭代紀錄完整度</td><td class="p-2.5">初版提示詞結構完整，具體記錄發現 AI 錯誤並有效除錯的歷程。</td><td class="p-2.5">有初版提示詞與基本修改紀錄，但除錯思考較簡略。</td><td class="p-2.5">提示詞籠統，缺乏設計與檢核修正過程。</td></tr>
+            <tr><td class="p-2.5 font-bold ocean-title">5. 成品展示與教學轉化</td><td class="p-2.5">展示清楚，具體說明課堂導入時機、流程與關鍵提問。</td><td class="p-2.5">有基本操作說明與教學構想，但提問或流程較籠統。</td><td class="p-2.5">僅附連結或截圖，缺乏說明與課堂運用思考。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-40 px-4 py-2 rounded-lg ocean-btn-primary text-xs font-medium shadow-md no-print"></div>
+
+  <script>
+    const toast = document.getElementById('toast');
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => toast.classList.add('hidden'), 2000);
+    }
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(msg); } catch (e) { showToast('請手動複製'); }
+      document.body.removeChild(ta);
+    }
+
+    document.getElementById('btn-copy-a').addEventListener('click', () => copyText(document.getElementById('code-template-a').textContent, '已複製空白提示詞模板！'));
+    document.getElementById('btn-copy-demo').addEventListener('click', () => copyText(document.getElementById('code-template-demo').textContent, '已複製「酵素活性」示範提示詞！'));
+    document.getElementById('btn-copy-b1').addEventListener('click', () => copyText(document.getElementById('code-b1').textContent, '已複製局部修改模板！'));
+    document.getElementById('btn-copy-b2').addEventListener('click', () => copyText(document.getElementById('code-b2').textContent, '已複製主控台除錯模板！'));
+
+    const reportPlain = `【生物教材教法｜AI 數位模擬實作歷程回報單】
+姓名／學號：
+選擇單元：（例：國一上 3-2 酵素）
+使用之 AI 工具：☐ Gemini Canvas　☐ ChatGPT Canvas　☐ 其他：
+
+一、對科學概念的解析
+1. 單元核心概念拆解（2～4 個關鍵與因果關聯）：
+2. 學生應具備之先備知識：
+3. 國中階段教學邊界與名詞界定：
+4. 轉化為數位模擬的科學運作規則（含邊界條件）：
+
+二、考量學生可能無法理解的部分
+1. 課本靜態圖文在此單元的限制：
+2. 預期的學生迷思概念與可能成因（註明來源或推測）：
+3. 模擬欲創造的「關鍵理解轉折」：
+
+三、選擇的設計架構
+1. 主模式與輔助模式（A–H）及選擇理由：
+2. 技術選擇（純 HTML/CSS、SVG、Canvas 2D、原生圖表）及理由：
+3. 操作變因／控制變因／應變變因與預設情境按鈕：
+4. 畫面配置說明（可附草圖）與搭配的教學鷹架（如 POE）：
+
+四、提供給 AI 的素材與提示詞
+1. 提供給 AI 的課本／科學素材摘要：
+2. 初版完整提示詞：
+3. 迭代修改與科學除錯紀錄：
+   - 第 1 輪（發現問題 → 修改提示詞 → 修正結果）：
+   - 第 2 輪（發現問題 → 修改提示詞 → 修正結果）：
+   - 第 3 輪（發現問題 → 修改提示詞 → 修正結果）：
+
+五、成品展示與說明
+1. 成品檔名（.html）或發布／分享連結：
+2. 成品操作截圖（請貼 2～3 張並各附一句圖說）：
+3. 3～5 步操作說明與核心亮點：
+4. 科學正確性與「模型簡化限制」誠實評估：
+5. 課堂導入時機、預估時間、1～2 個核心提問與實作反思：`;
+
+    document.getElementById('btn-copy-report').addEventListener('click', () => copyText(reportPlain, '已複製「實作歷程回報單」純文字模板！'));
+  </script>
+</body>
+</html>
