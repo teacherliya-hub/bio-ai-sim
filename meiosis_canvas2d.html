@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>減數分裂模擬器 (Canvas 2D 對照版)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', 'Noto Sans TC', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: #1e293b;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+            padding: 18px 16px 28px;
+            box-sizing: border-box;
+            min-height: 100vh;
+        }
+
+        header {
+            margin-bottom: 12px;
+            text-align: center;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .title-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 24px;
+            letter-spacing: 1px;
+            color: #1e293b;
+        }
+
+        .tech-badge {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #e0f2fe;
+            color: #0369a1;
+            border: 1px solid #7dd3fc;
+        }
+
+        @media (min-width: 600px) {
+            h1 { font-size: 28px; }
+        }
+
+        /* 教學對比開關列（讓師培生體驗 Canvas 2D 特性） */
+        #demo-toolbar {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .toggle-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: #ffffff;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+            min-height: 36px;
+            box-sizing: border-box;
+        }
+
+        .toggle-chip:hover {
+            border-color: #0284c7;
+            background: #f0f9ff;
+        }
+
+        .toggle-chip.active {
+            background: #0284c7;
+            color: #ffffff;
+            border-color: #0284c7;
+        }
+
+        #canvas-container {
+            width: 100%;
+            max-width: 800px;
+            aspect-ratio: 4 / 3;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+            border: 1px solid #e5e7eb;
+        }
+
+        canvas#sim-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        #instruction-box {
+            width: 100%;
+            max-width: 800px;
+            background-color: #fef08a;
+            color: #854d0e;
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 14px;
+            font-weight: 800;
+            font-size: 1.08rem;
+            text-align: center;
+            box-sizing: border-box;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+        }
+
+        #controls {
+            margin-top: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        #controls button {
+            padding: 12px 24px;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            border-radius: 6px;
+            background-color: #3b82f6;
+            color: #ffffff;
+            font-weight: bold;
+            transition: background-color 0.2s, transform 0.1s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            flex: 1 1 auto;
+            min-width: 100px;
+            min-height: 44px;
+        }
+
+        #controls button:hover:not(:disabled) {
+            background-color: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        #controls button:disabled {
+            background-color: #cbd5e1;
+            color: #64748b;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        /* 可展開的 SVG vs Canvas 2D 技術對照卡 */
+        #compare-panel {
+            display: none;
+            width: 100%;
+            max-width: 800px;
+            margin-top: 16px;
+            background: #ffffff;
+            border: 1px solid #bae6fd;
+            border-radius: 12px;
+            padding: 16px;
+            box-sizing: border-box;
+            box-shadow: 0 6px 18px rgba(2, 132, 199, 0.08);
+        }
+
+        #compare-panel.open {
+            display: block;
+        }
+
+        #compare-panel h2 {
+            margin: 0 0 10px;
+            font-size: 16px;
+            color: #0c4a6e;
+        }
+
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .compare-table th,
+        .compare-table td {
+            text-align: left;
+            padding: 8px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+            line-height: 1.5;
+        }
+
+        .compare-table th {
+            background: #f0f9ff;
+            color: #0c4a6e;
+            font-weight: 700;
+        }
+
+        .compare-tip {
+            margin: 10px 0 0;
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: #f0fdfa;
+            border: 1px solid #99f6e4;
+            color: #115e59;
+            font-size: 13px;
+            line-height: 1.55;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="title-row">
+            <h1>🔬 減數分裂</h1>
+            <span class="tech-badge">Canvas 2D 純像素重製版（0 個 SVG）</span>
+        </div>
+    </header>
+
+    <!-- 教學對比小工具：讓師培生直接觀察 Canvas 2D 與 SVG 的差異 -->
+    <div id="demo-toolbar">
+        <button type="button" id="btn-hud" class="toggle-chip" aria-pressed="false">
+            📊 顯示逐幀重繪 HUD
+        </button>
+        <button type="button" id="btn-particles" class="toggle-chip" aria-pressed="false">
+            🫧 加入 120 顆微觀分子（體驗 Canvas 強項）
+        </button>
+        <button type="button" id="btn-compare" class="toggle-chip" aria-pressed="false">
+            🔍 SVG vs. Canvas 2D 差異對照
+        </button>
+    </div>
+
+    <div id="canvas-container">
+        <!-- 注意：整個畫面只有這一個 <canvas> 標籤，按 F12 檢查元件看不到個別染色體 DOM -->
+        <canvas id="sim-canvas" width="800" height="600"></canvas>
+    </div>
+
+    <div id="instruction-box">載入中...</div>
+
+    <div id="controls">
+        <button id="btn-prev" type="button">上一步</button>
+        <button id="btn-next" type="button">下一步</button>
+        <button id="btn-reset" type="button">重新開始</button>
+    </div>
+
+    <section id="compare-panel" aria-label="SVG 與 Canvas 2D 技術差異對照">
+        <h2>🔍 同一支「減數分裂模擬器」：SVG 原版 vs. Canvas 2D 重製版差異</h2>
+        <table class="compare-table">
+            <thead>
+                <tr>
+                    <th style="width: 18%;">比較項目</th>
+                    <th style="width: 41%;">原版 SVG（向量物件）</th>
+                    <th style="width: 41%;">本頁 Canvas 2D（像素畫布）</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>按 F12 檢查元素</strong></td>
+                    <td>看得到每一條染色體 <code>&lt;g id="chromosome-A"&gt;</code>、核膜與 4 個圓球節點。</td>
+                    <td>整個畫面只有<strong>唯一一個 <code>&lt;canvas&gt;</code></strong>，所有圖形都是畫上去的像素。</td>
+                </tr>
+                <tr>
+                    <td><strong>動畫寫法</strong></td>
+                    <td>只改目標座標，交給 CSS <code>transition: 1.8s</code> 自動補間，程式碼短、好除錯。</td>
+                    <td>必須手寫 <code>requestAnimationFrame</code> 迴圈，每秒 60 次清除畫布並計算每個座標補間值。</td>
+                </tr>
+                <tr>
+                    <td><strong>細胞膜融合效果</strong></td>
+                    <td>用內建 SVG 濾鏡 <code>&lt;filter id="goo"&gt;</code> 一段標籤搞定。</td>
+                    <td>需建立離屏畫布（Offscreen Canvas）做模糊＋像素透明度門檻演算法重繪邊框。</td>
+                </tr>
+                <tr>
+                    <td><strong>何時該選哪種？</strong></td>
+                    <td><strong>像細胞分裂這種少量構造與分段動畫</strong>，SVG 寫起來更簡單、AI 成功率最高！</td>
+                    <td>點上方「<strong>加入 120 顆微觀分子</strong>」感受一下：大量粒子隨機碰撞（擴散、酵素、天擇）就適合 Canvas 2D！</td>
+                </tr>
+            </tbody>
+        </table>
+        <p class="compare-tip">
+            <strong>💡 給師培生的觀察練習：</strong>先用預設畫面比較原版 SVG 與這份 Canvas 2D 的流暢度，再打開「顯示逐幀重繪 HUD」與「加入 120 顆微觀分子」，體會為什麼 <strong>1下 1-1 細胞分裂優先選 SVG，而 1上 2-3 擴散滲透與 1上 3-2 酵素優先選 Canvas 2D</strong>！
+        </p>
+    </section>
+
+    <script>
+        // ============================================================
+        // 1. 狀態資料集（與原版 SVG meiosis.html 100% 相同）
+        // ============================================================
+        const LOGICAL_W = 800;
+        const LOGICAL_H = 600;
+
+        const stateData = [
+            {   // State 0
+                infoText: "State 0: 準備期 (4條染色體, 基因型 AaBb)",
+                nucleus: { opacity: 1, scale: 0.85, dashed: false },
+                chrA: { x: 335, y: 245, rot: -25, spread: 0, splitDist: 0, rightOpacity: 0 },
+                chra: { x: 460, y: 240, rot: 35,  spread: 0, splitDist: 0, rightOpacity: 0 },
+                chrB: { x: 350, y: 380, rot: -50, spread: 0, splitDist: 0, rightOpacity: 0 },
+                chrb: { x: 480, y: 360, rot: 15,  spread: 0, splitDist: 0, rightOpacity: 0 },
+                blobs: [
+                    { cx: 400, cy: 300, r: 260 }, { cx: 400, cy: 300, r: 260 },
+                    { cx: 400, cy: 300, r: 260 }, { cx: 400, cy: 300, r: 260 }
+                ]
+            },
+            {   // State 1
+                infoText: "State 1: 染色體複製 (DNA 數量加倍)",
+                nucleus: { opacity: 1, scale: 1.0, dashed: true },
+                chrA: { x: 335, y: 245, rot: -25, spread: 15, splitDist: 0, rightOpacity: 1 },
+                chra: { x: 460, y: 240, rot: 35,  spread: 15, splitDist: 0, rightOpacity: 1 },
+                chrB: { x: 350, y: 380, rot: -50, spread: 15, splitDist: 0, rightOpacity: 1 },
+                chrb: { x: 480, y: 360, rot: 15,  spread: 15, splitDist: 0, rightOpacity: 1 },
+                blobs: [
+                    { cx: 400, cy: 300, r: 260 }, { cx: 400, cy: 300, r: 260 },
+                    { cx: 400, cy: 300, r: 260 }, { cx: 400, cy: 300, r: 260 }
+                ]
+            },
+            {   // State 2
+                infoText: "State 2: 第一次分裂 - 同源染色體配對並排列",
+                nucleus: { opacity: 0, scale: 1.1, dashed: true },
+                chrA: { x: 360, y: 200, rot: 0, spread: 15, splitDist: 0, rightOpacity: 1 },
+                chra: { x: 440, y: 200, rot: 0, spread: 15, splitDist: 0, rightOpacity: 1 },
+                chrB: { x: 360, y: 380, rot: 0, spread: 15, splitDist: 0, rightOpacity: 1 },
+                chrb: { x: 440, y: 380, rot: 0, spread: 15, splitDist: 0, rightOpacity: 1 },
+                blobs: [
+                    { cx: 380, cy: 260, r: 190 }, { cx: 380, cy: 340, r: 190 },
+                    { cx: 420, cy: 260, r: 190 }, { cx: 420, cy: 340, r: 190 }
+                ]
+            },
+            {   // State 3
+                infoText: "State 3: 第一次分裂 - 同源染色體分離 (等位基因 A/a 分離)",
+                nucleus: { opacity: 0, scale: 1.1, dashed: true },
+                chrA: { x: 250, y: 200, rot: 0, spread: 15, splitDist: 0, rightOpacity: 1 },
+                chra: { x: 550, y: 200, rot: 0, spread: 15, splitDist: 0, rightOpacity: 1 },
+                chrB: { x: 250, y: 380, rot: 0, spread: 15, splitDist: 0, rightOpacity: 1 },
+                chrb: { x: 550, y: 380, rot: 0, spread: 15, splitDist: 0, rightOpacity: 1 },
+                blobs: [
+                    { cx: 250, cy: 250, r: 180 }, { cx: 250, cy: 350, r: 180 },
+                    { cx: 550, cy: 250, r: 180 }, { cx: 550, cy: 350, r: 180 }
+                ]
+            },
+            {   // State 4
+                infoText: "State 4: 第二次分裂準備 - 染色體再次排列 (此時已無同源染色體)",
+                nucleus: { opacity: 0, scale: 1.1, dashed: true },
+                chrA: { x: 200, y: 300, rot: 0, spread: 15, splitDist: 0, rightOpacity: 1 },
+                chrB: { x: 260, y: 300, rot: 0, spread: 15, splitDist: 0, rightOpacity: 1 },
+                chra: { x: 540, y: 300, rot: 0, spread: 15, splitDist: 0, rightOpacity: 1 },
+                chrb: { x: 600, y: 300, rot: 0, spread: 15, splitDist: 0, rightOpacity: 1 },
+                blobs: [
+                    { cx: 230, cy: 220, r: 150 }, { cx: 230, cy: 380, r: 150 },
+                    { cx: 570, cy: 220, r: 150 }, { cx: 570, cy: 380, r: 150 }
+                ]
+            },
+            {   // State 5
+                infoText: "State 5: 分裂完成！產生 4 個單套 (n) 配子，基因型為 AB, AB, ab, ab",
+                nucleus: { opacity: 0, scale: 1.1, dashed: true },
+                chrA: { x: 160, y: 300, rot: 0, spread: 0, splitDist: 140, rightOpacity: 1 },
+                chrB: { x: 220, y: 300, rot: 0, spread: 0, splitDist: 140, rightOpacity: 1 },
+                chra: { x: 580, y: 300, rot: 0, spread: 0, splitDist: 140, rightOpacity: 1 },
+                chrb: { x: 640, y: 300, rot: 0, spread: 0, splitDist: 140, rightOpacity: 1 },
+                blobs: [
+                    { cx: 190, cy: 160, r: 110 }, { cx: 190, cy: 440, r: 110 },
+                    { cx: 610, cy: 160, r: 110 }, { cx: 610, cy: 440, r: 110 }
+                ]
+            }
+        ];
+
+        const CHR_META = [
+            { key: 'chrA', label: 'A', color: '#164e9e', isLong: true },
+            { key: 'chra', label: 'a', color: '#9e1616', isLong: true },
+            { key: 'chrB', label: 'B', color: '#3b82f6', isLong: false },
+            { key: 'chrb', label: 'b', color: '#ef4444', isLong: false }
+        ];
+
+        // ============================================================
+        // 2. Canvas 2D 初始化（高 DPI 銳利繪製 ＋ 離屏 Gooey 濾鏡畫布）
+        // ============================================================
+        const canvas = document.getElementById('sim-canvas');
+        const ctx = canvas.getContext('2d');
+
+        // 支援高解析度螢幕（Retina / 平板），維持 800×600 邏輯座標
+        function setupCanvasDPI() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = LOGICAL_W * dpr;
+            canvas.height = LOGICAL_H * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        setupCanvasDPI();
+        window.addEventListener('resize', () => {
+            setupCanvasDPI();
+            if (typeof requestDraw === 'function') requestDraw();
+        });
+
+        // 離屏畫布（半解析度 400×300，兼顧平板 60 FPS 流暢度與平滑抗鋸齒邊框）
+        const GOO_SCALE = 0.5;
+        const GOO_W = LOGICAL_W * GOO_SCALE;
+        const GOO_H = LOGICAL_H * GOO_SCALE;
+
+        const shapeCanvas = document.createElement('canvas');
+        shapeCanvas.width = GOO_W;
+        shapeCanvas.height = GOO_H;
+        const shapeCtx = shapeCanvas.getContext('2d');
+
+        const blurCanvas = document.createElement('canvas');
+        blurCanvas.width = GOO_W;
+        blurCanvas.height = GOO_H;
+        const blurCtx = blurCanvas.getContext('2d', { willReadFrequently: true });
+
+        // 偵測瀏覽器是否支援 ctx.filter（不支援時自動改用純 JS 盒狀模糊）
+        const supportsCtxFilter = (() => {
+            try {
+                blurCtx.filter = 'blur(4px)';
+                const ok = blurCtx.filter === 'blur(4px)';
+                blurCtx.filter = 'none';
+                return ok;
+            } catch (e) {
+                return false;
+            }
+        })();
+
+        // ============================================================
+        // 3. 補間動畫系統（取代 SVG 的 CSS transition）
+        // ============================================================
+        function cloneState(s) {
+            return {
+                nucleus: { ...s.nucleus },
+                chrA: { ...s.chrA },
+                chra: { ...s.chra },
+                chrB: { ...s.chrB },
+                chrb: { ...s.chrb },
+                blobs: s.blobs.map(b => ({ ...b }))
+            };
+        }
+
+        let currentState = 0;
+        let fromSnapshot = cloneState(stateData[0]);
+        let targetSnapshot = cloneState(stateData[0]);
+        let liveSnapshot = cloneState(stateData[0]);
+        let animStartTime = 0;
+        let isAnimating = false;
+
+        const DURATION_MAIN = 1800;    // 對應 SVG 1.8s
+        const DURATION_NUCLEUS = 400;  // 對應 SVG 0.4s
+        const DURATION_OPACITY = 500;  // 對應 SVG 0.5s
+
+        // 教學對比狀態
+        let showHUD = false;
+        let showParticles = false;
+        let frameCount = 0;
+        let totalRedraws = 0;
+        let fps = 60;
+        let lastFpsTime = performance.now();
+
+        // 120 顆微觀細胞質粒子（展示 Canvas 2D 大量粒子強項）
+        const PARTICLE_COUNT = 120;
+        const particles = Array.from({ length: PARTICLE_COUNT }, (_, idx) => {
+            const angle = Math.random() * Math.PI * 2;
+            const dist = Math.sqrt(Math.random()) * 210;
+            const speed = 0.6 + Math.random() * 1.1;
+            const dir = Math.random() * Math.PI * 2;
+            return {
+                blobIdx: idx % 4,
+                x: 400 + Math.cos(angle) * dist,
+                y: 300 + Math.sin(angle) * dist,
+                vx: Math.cos(dir) * speed,
+                vy: Math.sin(dir) * speed,
+                r: 2.2 + Math.random() * 1.8,
+                color: idx % 3 === 0 ? 'rgba(14, 165, 233, 0.55)' :
+                       idx % 3 === 1 ? 'rgba(13, 148, 136, 0.50)' :
+                                       'rgba(99, 102, 241, 0.42)'
+            };
+        });
+
+        function lerp(a, b, t) {
+            return a + (b - a) * t;
+        }
+
+        // 平滑緩動（近似 CSS cubic-bezier(0.4, 0, 0.2, 1) 與 ease-in-out）
+        function easeInOutCubic(t) {
+            return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        }
+
+        function easeOutQuad(t) {
+            return 1 - (1 - t) * (1 - t);
+        }
+
+        // 純 JS 圓角矩形（相容所有舊版平板瀏覽器）
+        function fillRoundedRect(context, x, y, w, h, r) {
+            const rad = Math.min(r, w / 2, h / 2);
+            context.beginPath();
+            context.moveTo(x + rad, y);
+            context.arcTo(x + w, y, x + w, y + h, rad);
+            context.arcTo(x + w, y + h, x, y + h, rad);
+            context.arcTo(x, y + h, x, y, rad);
+            context.arcTo(x, y, x + w, y, rad);
+            context.closePath();
+            context.fill();
+        }
+
+        // 備用純 JS Alpha 模糊（僅在極舊瀏覽器不支援 ctx.filter 時啟用）
+        function boxBlurAlpha(alphaArr, w, h, radius) {
+            const tmp = new Uint8ClampedArray(w * h);
+            const out = new Uint8ClampedArray(w * h);
+            const win = radius * 2 + 1;
+            for (let y = 0; y < h; y++) {
+                let sum = 0;
+                const row = y * w;
+                for (let k = -radius; k <= radius; k++) {
+                    sum += alphaArr[row + Math.max(0, Math.min(w - 1, k))];
+                }
+                for (let x = 0; x < w; x++) {
+                    tmp[row + x] = sum / win;
+                    const addIdx = Math.min(w - 1, x + radius + 1);
+                    const subIdx = Math.max(0, x - radius);
+                    sum += alphaArr[row + addIdx] - alphaArr[row + subIdx];
+                }
+            }
+            for (let x = 0; x < w; x++) {
+                let sum = 0;
+                for (let k = -radius; k <= radius; k++) {
+                    sum += tmp[Math.max(0, Math.min(h - 1, k)) * w + x];
+                }
+                for (let y = 0; y < h; y++) {
+                    out[y * w + x] = sum / win;
+                    const addIdx = Math.min(h - 1, y + radius + 1);
+                    const subIdx = Math.max(0, y - radius);
+                    sum += tmp[addIdx * w + x] - tmp[subIdx * w + x];
+                }
+            }
+            return out;
+        }
+
+        // ============================================================
+        // 4. Canvas 2D 各圖層繪製函式
+        // ============================================================
+
+        // 4-1. 細胞膜融合濾鏡層（以離屏像素處理模擬原版 SVG <filter id="goo">）
+        function drawGooeyMembrane(blobs) {
+            shapeCtx.clearRect(0, 0, GOO_W, GOO_H);
+            shapeCtx.fillStyle = '#000000';
+            for (let i = 0; i < blobs.length; i++) {
+                const b = blobs[i];
+                shapeCtx.beginPath();
+                shapeCtx.arc(b.cx * GOO_SCALE, b.cy * GOO_SCALE, b.r * GOO_SCALE, 0, Math.PI * 2);
+                shapeCtx.fill();
+            }
+
+            blurCtx.clearRect(0, 0, GOO_W, GOO_H);
+            let imgData;
+            if (supportsCtxFilter) {
+                blurCtx.filter = 'blur(6px)';
+                blurCtx.drawImage(shapeCanvas, 0, 0);
+                blurCtx.filter = 'none';
+                imgData = blurCtx.getImageData(0, 0, GOO_W, GOO_H);
+            } else {
+                const srcData = shapeCtx.getImageData(0, 0, GOO_W, GOO_H);
+                const alpha = new Uint8ClampedArray(GOO_W * GOO_H);
+                for (let i = 0; i < alpha.length; i++) alpha[i] = srcData.data[i * 4 + 3];
+                const b1 = boxBlurAlpha(alpha, GOO_W, GOO_H, 5);
+                const b2 = boxBlurAlpha(b1, GOO_W, GOO_H, 5);
+                imgData = blurCtx.createImageData(GOO_W, GOO_H);
+                for (let i = 0; i < b2.length; i++) imgData.data[i * 4 + 3] = b2[i];
+            }
+
+            // 依模糊後的 Alpha 門檻同時產生：外層 #334155 細胞膜邊框 ＋ 內層 #e2e8f0 細胞質
+            const d = imgData.data;
+            for (let i = 0; i < d.length; i += 4) {
+                const a = d[i + 3];
+                if (a < 58) {
+                    d[i + 3] = 0;
+                } else if (a < 76) {
+                    // 外緣抗鋸齒過渡至 #334155 (51, 65, 85)
+                    const t = (a - 58) / 18;
+                    d[i] = 51;
+                    d[i + 1] = 65;
+                    d[i + 2] = 85;
+                    d[i + 3] = Math.round(t * 255);
+                } else if (a < 118) {
+                    // 細胞膜實心描邊 #334155
+                    d[i] = 51;
+                    d[i + 1] = 65;
+                    d[i + 2] = 85;
+                    d[i + 3] = 255;
+                } else if (a < 136) {
+                    // 描邊內緣平滑過渡至細胞質 #e2e8f0 (226, 232, 240)
+                    const t = (a - 118) / 18;
+                    d[i] = Math.round(51 + (226 - 51) * t);
+                    d[i + 1] = Math.round(65 + (232 - 65) * t);
+                    d[i + 2] = Math.round(85 + (240 - 85) * t);
+                    d[i + 3] = 255;
+                } else {
+                    // 細胞質填色 #e2e8f0
+                    d[i] = 226;
+                    d[i + 1] = 232;
+                    d[i + 2] = 240;
+                    d[i + 3] = 255;
+                }
+            }
+
+            blurCtx.putImageData(imgData, 0, 0);
+            ctx.drawImage(blurCanvas, 0, 0, LOGICAL_W, LOGICAL_H);
+        }
+
+        // 4-2. 選配：120 顆細胞質微觀粒子（限制在對應細胞圓球內隨機碰撞）
+        function updateAndDrawParticles(blobs) {
+            if (!showParticles) return;
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                const b = blobs[p.blobIdx];
+                // 隨細胞移動柔和牽引 + 隨機微幅熱運動
+                p.vx += (Math.random() - 0.5) * 0.16;
+                p.vy += (Math.random() - 0.5) * 0.16;
+                // 限制最大速度
+                const spd = Math.hypot(p.vx, p.vy);
+                if (spd > 1.8) {
+                    p.vx = (p.vx / spd) * 1.8;
+                    p.vy = (p.vy / spd) * 1.8;
+                }
+                p.x += p.vx;
+                p.y += p.vy;
+
+                // 保持粒子在所屬細胞質範圍內反彈
+                const dx = p.x - b.cx;
+                const dy = p.y - b.cy;
+                const dist = Math.hypot(dx, dy);
+                const maxR = Math.max(20, b.r - 18);
+                if (dist > maxR) {
+                    const nx = dx / (dist || 1);
+                    const ny = dy / (dist || 1);
+                    p.x = b.cx + nx * maxR;
+                    p.y = b.cy + ny * maxR;
+                    const dot = p.vx * nx + p.vy * ny;
+                    if (dot > 0) {
+                        p.vx -= 1.8 * dot * nx;
+                        p.vy -= 1.8 * dot * ny;
+                    }
+                }
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+            }
+        }
+
+        // 4-3. 細胞核核膜層
+        function drawNucleus(nuc) {
+            if (nuc.opacity <= 0.005) return;
+            ctx.save();
+            ctx.globalAlpha = nuc.opacity;
+            ctx.translate(400, 300);
+            ctx.scale(nuc.scale, nuc.scale);
+            ctx.beginPath();
+            ctx.arc(0, 0, 220, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(56, 189, 248, 0.1)';
+            ctx.fill();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = '#0ea5e9';
+            ctx.setLineDash(nuc.dashed ? [10, 10] : []);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        // 4-4. 單條染色分體（長/短＋基因座亮帶＋中節＋等位基因文字）
+        function drawChromatid(color, label, isLong) {
+            ctx.fillStyle = color;
+            if (isLong) {
+                fillRoundedRect(ctx, -12, -80, 24, 75, 12);
+                fillRoundedRect(ctx, -12, 5, 24, 75, 12);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+                ctx.fillRect(-12, -53, 24, 18);
+                ctx.beginPath();
+                ctx.arc(0, 0, 7, 0, Math.PI * 2);
+                ctx.fillStyle = '#ffffff';
+                ctx.fill();
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = '#999999';
+                ctx.stroke();
+            } else {
+                fillRoundedRect(ctx, -10, -45, 20, 40, 10);
+                fillRoundedRect(ctx, -10, 5, 20, 40, 10);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+                ctx.fillRect(-10, 16, 20, 14);
+                ctx.beginPath();
+                ctx.arc(0, 0, 6, 0, Math.PI * 2);
+                ctx.fillStyle = '#ffffff';
+                ctx.fill();
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = '#999999';
+                ctx.stroke();
+            }
+
+            // 等位基因標籤（白描邊＋黑字，模擬 SVG paint-order: stroke）
+            const textY = isLong ? -43 : 24;
+            ctx.font = '900 18px monospace';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.lineJoin = 'round';
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = '#ffffff';
+            ctx.strokeText(label, 0, textY);
+            ctx.fillStyle = '#111111';
+            ctx.fillText(label, 0, textY);
+        }
+
+        // 4-5. 繪製四對染色體（含左／右姊妹染色分體展開與分離）
+        function drawChromosomes(snapshot) {
+            for (let i = 0; i < CHR_META.length; i++) {
+                const meta = CHR_META[i];
+                const conf = snapshot[meta.key];
+
+                ctx.save();
+                ctx.translate(conf.x, conf.y);
+                ctx.rotate((conf.rot * Math.PI) / 180);
+
+                // 左姊妹染色分體 (sister-left)
+                ctx.save();
+                ctx.translate(0, -conf.splitDist);
+                ctx.rotate((-conf.spread * Math.PI) / 180);
+                drawChromatid(meta.color, meta.label, meta.isLong);
+                ctx.restore();
+
+                // 右姊妹染色分體 (sister-right)
+                if (conf.rightOpacity > 0.01) {
+                    ctx.save();
+                    ctx.globalAlpha = conf.rightOpacity;
+                    ctx.translate(0, conf.splitDist);
+                    ctx.rotate((conf.spread * Math.PI) / 180);
+                    drawChromatid(meta.color, meta.label, meta.isLong);
+                    ctx.restore();
+                }
+
+                ctx.restore();
+            }
+        }
+
+        // 4-6. 選配：逐幀重繪 HUD（直觀呈現 Canvas 2D 是像素逐幀更新）
+        function drawHUD(progressMain) {
+            if (!showHUD) return;
+            ctx.save();
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.84)';
+            fillRoundedRect(ctx, 14, 14, 290, 96, 10);
+
+            ctx.fillStyle = '#38bdf8';
+            ctx.font = '700 12px monospace';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'top';
+            ctx.fillText('CANVAS 2D RENDER LOOP (無 SVG DOM)', 26, 24);
+
+            ctx.fillStyle = '#f8fafc';
+            ctx.font = '600 12px monospace';
+            const statusText = isAnimating ? `補間動畫中 ${(progressMain * 100).toFixed(0)}%` : (showParticles ? '持續 60 FPS 重繪粒子' : '靜止待命（省電不重繪）');
+            ctx.fillText(`狀態：${statusText}`, 26, 44);
+            ctx.fillText(`FPS：${fps}   累計重繪畫格：${totalRedraws}`, 26, 64);
+            ctx.fillText(`粒子數：${showParticles ? PARTICLE_COUNT : 0}   A染色體：(${Math.round(liveSnapshot.chrA.x)}, ${Math.round(liveSnapshot.chrA.y)})`, 26, 84);
+            ctx.restore();
+        }
+
+        // ============================================================
+        // 5. 主渲染迴圈（requestAnimationFrame）
+        // ============================================================
+        function renderFrame(now) {
+            totalRedraws++;
+            frameCount++;
+            if (now - lastFpsTime >= 500) {
+                fps = Math.round((frameCount * 1000) / (now - lastFpsTime));
+                frameCount = 0;
+                lastFpsTime = now;
+            }
+
+            const elapsed = now - animStartTime;
+            const rawMain = isAnimating ? Math.min(1, elapsed / DURATION_MAIN) : 1;
+            const rawNuc = isAnimating ? Math.min(1, elapsed / DURATION_NUCLEUS) : 1;
+            const rawOp = isAnimating ? Math.min(1, elapsed / DURATION_OPACITY) : 1;
+
+            const tMain = easeInOutCubic(rawMain);
+            const tNuc = easeOutQuad(rawNuc);
+            const tOp = easeInOutCubic(rawOp);
+
+            // 計算當前補間影格狀態
+            liveSnapshot.nucleus.opacity = lerp(fromSnapshot.nucleus.opacity, targetSnapshot.nucleus.opacity, tNuc);
+            liveSnapshot.nucleus.scale = lerp(fromSnapshot.nucleus.scale, targetSnapshot.nucleus.scale, tNuc);
+            liveSnapshot.nucleus.dashed = targetSnapshot.nucleus.dashed;
+
+            for (let i = 0; i < 4; i++) {
+                liveSnapshot.blobs[i].cx = lerp(fromSnapshot.blobs[i].cx, targetSnapshot.blobs[i].cx, tMain);
+                liveSnapshot.blobs[i].cy = lerp(fromSnapshot.blobs[i].cy, targetSnapshot.blobs[i].cy, tMain);
+                liveSnapshot.blobs[i].r = lerp(fromSnapshot.blobs[i].r, targetSnapshot.blobs[i].r, tMain);
+            }
+
+            for (let i = 0; i < CHR_META.length; i++) {
+                const k = CHR_META[i].key;
+                const f = fromSnapshot[k];
+                const g = targetSnapshot[k];
+                const c = liveSnapshot[k];
+                c.x = lerp(f.x, g.x, tMain);
+                c.y = lerp(f.y, g.y, tMain);
+                c.rot = lerp(f.rot, g.rot, tMain);
+                c.spread = lerp(f.spread, g.spread, tMain);
+                c.splitDist = lerp(f.splitDist, g.splitDist, tMain);
+                c.rightOpacity = lerp(f.rightOpacity, g.rightOpacity, tOp);
+            }
+
+            // 清空主畫布並依序重繪所有圖層
+            ctx.clearRect(0, 0, LOGICAL_W, LOGICAL_H);
+            drawGooeyMembrane(liveSnapshot.blobs);
+            updateAndDrawParticles(liveSnapshot.blobs);
+            drawNucleus(liveSnapshot.nucleus);
+            drawChromosomes(liveSnapshot);
+            drawHUD(rawMain);
+
+            if (rawMain >= 1) {
+                isAnimating = false;
+            }
+
+            if (isAnimating || showParticles) {
+                requestAnimationFrame(renderFrame);
+            }
+        }
+
+        function requestDraw() {
+            if (!isAnimating && !showParticles) {
+                requestAnimationFrame(renderFrame);
+            }
+        }
+
+        // ============================================================
+        // 6. 切換階段與按鈕事件（與原版操作邏輯完全一致）
+        // ============================================================
+        function goToState(stateIndex, immediate = false) {
+            currentState = stateIndex;
+            const data = stateData[stateIndex];
+            document.getElementById('instruction-box').innerText = data.infoText;
+            document.getElementById('btn-prev').disabled = (stateIndex === 0);
+            document.getElementById('btn-next').disabled = (stateIndex === 5);
+
+            if (immediate) {
+                fromSnapshot = cloneState(data);
+                targetSnapshot = cloneState(data);
+                liveSnapshot = cloneState(data);
+                isAnimating = false;
+                requestDraw();
+                return;
+            }
+
+            const wasLooping = isAnimating || showParticles;
+            fromSnapshot = cloneState(liveSnapshot);
+            targetSnapshot = cloneState(data);
+            animStartTime = performance.now();
+            isAnimating = true;
+            if (!wasLooping) {
+                requestAnimationFrame(renderFrame);
+            }
+        }
+
+        document.getElementById('btn-prev').addEventListener('click', () => {
+            if (currentState > 0) goToState(currentState - 1);
+        });
+
+        document.getElementById('btn-next').addEventListener('click', () => {
+            if (currentState < 5) goToState(currentState + 1);
+        });
+
+        document.getElementById('btn-reset').addEventListener('click', () => {
+            goToState(0);
+        });
+
+        // 教學對比開關事件
+        const btnHud = document.getElementById('btn-hud');
+        btnHud.addEventListener('click', () => {
+            showHUD = !showHUD;
+            btnHud.classList.toggle('active', showHUD);
+            btnHud.setAttribute('aria-pressed', String(showHUD));
+            requestDraw();
+        });
+
+        const btnParticles = document.getElementById('btn-particles');
+        btnParticles.addEventListener('click', () => {
+            const wasLooping = isAnimating || showParticles;
+            showParticles = !showParticles;
+            btnParticles.classList.toggle('active', showParticles);
+            btnParticles.setAttribute('aria-pressed', String(showParticles));
+            if (showParticles && !wasLooping) {
+                requestAnimationFrame(renderFrame);
+            } else if (!showParticles) {
+                requestDraw();
+            }
+        });
+
+        const btnCompare = document.getElementById('btn-compare');
+        const comparePanel = document.getElementById('compare-panel');
+        btnCompare.addEventListener('click', () => {
+            const open = comparePanel.classList.toggle('open');
+            btnCompare.classList.toggle('active', open);
+            btnCompare.setAttribute('aria-pressed', String(open));
+        });
+
+        // 初始繪製 State 0
+        goToState(0, true);
+    </script>
+</body>
+</html>
