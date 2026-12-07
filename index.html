@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>生物教材教法｜用 AI 設計國中生物互動式數位模擬工具（授課教師：王麗雅）</title>
+  <title>生物教材教法｜透過科學模型建構與 AI 發展國中生物互動模擬（V2｜授課教師：王麗雅）</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     .ocean-deck {
@@ -35,20 +35,10 @@
     .ocean-slide.active {
       display: flex;
     }
-    .ocean-title {
-      color: var(--ocean-ink);
-    }
-    .ocean-muted {
-      color: var(--ocean-muted);
-    }
-    .ocean-card {
-      background: var(--ocean-tint);
-      border: 1px solid var(--ocean-border);
-    }
-    .ocean-card-teal {
-      background: var(--ocean-teal-tint);
-      border: 1px solid var(--ocean-teal-border);
-    }
+    .ocean-title { color: var(--ocean-ink); }
+    .ocean-muted { color: var(--ocean-muted); }
+    .ocean-card { background: var(--ocean-tint); border: 1px solid var(--ocean-border); }
+    .ocean-card-teal { background: var(--ocean-teal-tint); border: 1px solid var(--ocean-teal-border); }
     .ocean-bar {
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(8px);
@@ -58,27 +48,15 @@
       background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
       color: #ffffff;
     }
-    .ocean-btn-primary:hover {
-      filter: brightness(1.06);
-    }
+    .ocean-btn-primary:hover { filter: brightness(1.06); }
     .ocean-btn-ghost {
       background: #ffffff;
       color: var(--ocean-ink);
       border: 1px solid var(--ocean-border);
     }
-    .ocean-btn-ghost:hover {
-      background: #e0f2fe;
-    }
-    .ocean-badge {
-      background: #e0f2fe;
-      color: #0369a1;
-      border: 1px solid #bae6fd;
-    }
-    .ocean-badge-teal {
-      background: #ccfbf1;
-      color: #0f766e;
-      border: 1px solid #99f6e4;
-    }
+    .ocean-btn-ghost:hover { background: #e0f2fe; }
+    .ocean-badge { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+    .ocean-badge-teal { background: #ccfbf1; color: #0f766e; border: 1px solid #99f6e4; }
     .mode-card.selected {
       outline: 2px solid #0284c7;
       outline-offset: -1px;
@@ -89,16 +67,9 @@
       background: #e0f2fe;
     }
     @media print {
-      body.ocean-deck {
-        background: #ffffff !important;
-      }
-      #topbar, #bottombar, #notes-panel, #overview-modal, .no-print {
-        display: none !important;
-      }
-      #deck-stage {
-        padding: 0 !important;
-        display: block !important;
-      }
+      body.ocean-deck { background: #ffffff !important; }
+      #topbar, #bottombar, #notes-panel, #overview-modal, .no-print { display: none !important; }
+      #deck-stage { padding: 0 !important; display: block !important; }
       .ocean-slide {
         display: flex !important;
         page-break-after: always;
@@ -118,13 +89,13 @@
     <div class="flex items-center gap-2.5 min-w-0">
       <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl ocean-btn-primary text-xs font-bold shrink-0 shadow-sm">生</span>
       <div class="min-w-0">
-        <div class="text-sm font-bold ocean-title truncate">生物教材教法｜AI 數位模擬實作簡報</div>
+        <div class="text-sm font-bold ocean-title truncate">生物教材教法｜科學模型建構 × AI 互動模擬實作簡報（V2）</div>
         <div class="text-xs ocean-muted hidden sm:block">授課教師：王麗雅 ・ 兩節課測試課程（100 分鐘）</div>
       </div>
     </div>
 
     <div class="flex items-center gap-1.5 sm:gap-2">
-      <span id="slide-counter" class="text-xs font-mono font-semibold tabular-nums px-2.5 py-1 rounded-lg ocean-badge">1 / 18</span>
+      <span id="slide-counter" class="text-xs font-mono font-semibold tabular-nums px-2.5 py-1 rounded-lg ocean-badge">1 / 20</span>
       <a href="./handout.html" target="_blank" rel="noopener noreferrer" class="text-xs px-2.5 py-1.5 rounded-lg ocean-btn-ghost transition cursor-pointer font-medium" title="於新分頁開啟實作練習講義">
         實作講義 ↗
       </a>
@@ -142,7 +113,7 @@
 
   <!-- Ocean Progress Bar -->
   <div class="w-full h-1.5 bg-[#e0f2fe] no-print">
-    <div id="progress-bar" class="h-full transition-all duration-300" style="width: 6.67%; background: linear-gradient(90deg, #0284c7, #06b6d4, #0d9488);"></div>
+    <div id="progress-bar" class="h-full transition-all duration-300" style="width: 5%; background: linear-gradient(90deg, #0284c7, #06b6d4, #0d9488);"></div>
   </div>
 
   <!-- Main Slide Stage -->
@@ -150,8 +121,7 @@
     <div class="w-full max-w-5xl">
 
       <!-- ==================== SLIDE 1: 封面 ==================== -->
-      <section class="ocean-slide active relative overflow-hidden flex-col justify-between rounded-2xl p-6 sm:p-10 md:p-12 min-h-[550px]" data-title="封面：用 AI 設計國中生物互動式數位模擬工具" data-notes="開場歡迎大家來到這場兩節課的測試課程！說明今天不是程式課，而是『生物教材教法』的數位轉化實戰：練習把概念解析與學生迷思診斷（PCK），透過結構化提示詞交給 AI 生成能在平板上開啟的單一 HTML 模擬工具。">
-        <!-- Subtle decorative ocean wave at top right & bottom -->
+      <section class="ocean-slide active relative overflow-hidden flex-col justify-between rounded-2xl p-6 sm:p-10 md:p-12 min-h-[550px]" data-title="封面：透過科學模型建構與驗證，用 AI 發展國中生物互動模擬" data-notes="開場說明本次課程的核心定位（V2 深化版）：我們不只是『用 AI 做一個會動的網頁』，而是要練習先建構嚴謹的科學模型、再請 AI 實作原型，並透過可執行的測試案例把關科學正確性，發展出真正可供國中學生學習的生物互動模擬工具。">
         <svg class="pointer-events-none absolute -top-6 -right-6 w-72 h-48 opacity-25" viewBox="0 0 320 200" fill="none" aria-hidden="true">
           <path d="M20 40 C90 10, 150 90, 230 50 C275 28, 300 40, 320 30 L320 0 L20 0 Z" fill="#38bdf8"/>
           <path d="M60 85 C130 50, 190 120, 270 80 C295 68, 310 72, 320 68 L320 0 L60 0 Z" fill="#14b8a6" opacity="0.5"/>
@@ -159,7 +129,7 @@
 
         <div class="relative flex flex-wrap items-center justify-between gap-2">
           <span class="text-xs font-semibold tracking-wide px-3.5 py-1 rounded-full ocean-badge">
-            生物教材教法 ・ 國中生物師培生實作測試課程
+            生物教材教法 ・ 國中生物師培生實作課程（V2 修訂版）
           </span>
           <span class="text-xs font-semibold px-3 py-1 rounded-full ocean-badge-teal">
             兩節課（100 分鐘）實戰工作坊
@@ -168,11 +138,11 @@
 
         <div class="relative my-8 space-y-5">
           <h1 class="text-2xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight ocean-title">
-            用 AI 設計國中生物<br />
-            <span style="background: linear-gradient(90deg, #0284c7, #0d9488); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">互動式數位模擬工具</span>
+            透過科學模型建構與驗證<br />
+            <span style="background: linear-gradient(90deg, #0284c7, #0d9488); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">用 AI 發展國中生物互動模擬</span>
           </h1>
           <p class="text-sm sm:text-base ocean-muted max-w-2xl leading-relaxed">
-            從「課本靜態圖的教學限制」出發，練習解析科學概念、診斷國中生常見迷思、挑選數位模擬架構，並運用提示詞引導 AI 產出可驗證、可帶進教室的單一 HTML 互動教材。
+            從學科概念解析與學生迷思診斷出發，建立清楚的<strong>科學模型設計表</strong>，組合適恰的表徵、操作與教學策略，並透過<strong>預期結果測試案例</strong>驗證 AI 成品，確保科學正確性後再帶進國中教室。
           </p>
           <div class="flex flex-wrap items-center gap-3 pt-1">
             <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl ocean-card text-xs sm:text-sm">
@@ -188,22 +158,22 @@
 
         <div class="relative grid grid-cols-1 sm:grid-cols-3 gap-3 pt-5 border-t border-[#bae6fd]">
           <div class="p-3.5 rounded-xl ocean-card">
-            <div class="text-xs font-bold text-[#0284c7] mb-1">1. 教學專業核心（PCK）</div>
-            <div class="text-xs ocean-muted">拆解國中生物概念邊界、精準診斷學生常見迷思</div>
+            <div class="text-xs font-bold text-[#0284c7] mb-1">1. 科學模型建構（CK × PCK）</div>
+            <div class="text-xs ocean-muted">定義組成、狀態變數、科學規則、守恆限制與簡化假設</div>
           </div>
           <div class="p-3.5 rounded-xl ocean-card-teal">
-            <div class="text-xs font-bold text-[#0d9488] mb-1">2. AI 協作實作（TPACK）</div>
-            <div class="text-xs ocean-muted">用 Gemini / ChatGPT Canvas 打造平板免安裝單一 HTML</div>
+            <div class="text-xs font-bold text-[#0d9488] mb-1">2. AI 原型與科學驗證（TPACK）</div>
+            <div class="text-xs ocean-muted">先寫科學預期再操作測試，抓錯除錯並嚴守科學門檻</div>
           </div>
           <div class="p-3.5 rounded-xl ocean-card">
             <div class="text-xs font-bold text-[#0369a1] mb-1">3. 實作歷程回報</div>
-            <div class="text-xs ocean-muted">完整記錄五大項目：概念、迷思、架構、提示詞與展示</div>
+            <div class="text-xs ocean-muted">完整繳交五大項目：概念與模型、迷思、架構、提示詞、展示與測試</div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== SLIDE 2 (NEW): TPACK 介紹與本次實作運用 ==================== -->
-      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="理論基礎：TPACK 與本次實作的運用" data-notes="這一頁幫師培生把『教育理論』和『今天兩節課的動手實作』扣在一起！很多同學在教檢／教甄背過 TPACK，但今天是真正活學活用：先用 CK 把國中生物規則釐清、用 PK 與 PCK 診斷學生迷思與設計 POE，再用 TK（AI Canvas、HTML/CSS/SVG/Canvas 2D）實現，最後在課堂提問與檢視模型限制中完成真正的 TPACK 整合！">
+      <!-- ==================== SLIDE 2: TPACK 理論基礎 ==================== -->
+      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="理論基礎：TPACK 與本次實作的運用" data-notes="把教育理論與兩節課動手實作緊扣在一起：先用 CK 釐清科學規則與建構科學模型、用 PCK 診斷學生迷思與設計探究策略，再以 TK（AI 工具與網頁模擬）實現原型，最後透過嚴謹的測試驗證與課堂提問落實真正的 TPACK！">
         <div>
           <div class="text-xs font-bold text-[#0d9488] mb-1">THEORY TO PRACTICE｜教材教法核心框架</div>
           <h2 class="text-xl sm:text-3xl font-bold ocean-title mb-1">TPACK 科技學科教學知識 × 本次實作運用</h2>
@@ -211,15 +181,13 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-5 my-4 items-center">
-          <!-- Left: Distinct Classic 3-Color TPACK Venn Diagram (no center overlay circle) -->
+          <!-- Left: Distinct Classic 3-Color TPACK Venn Diagram -->
           <div class="md:col-span-5 flex flex-col items-center justify-center p-3 rounded-2xl bg-white border border-[#e2e8f0]">
             <svg viewBox="0 0 340 310" class="w-full max-w-[310px] h-auto" role="img" aria-label="TPACK 三圓交集圖：TK（藍）、CK（珊瑚紅）、PK（金黃）交集出 TCK、TPK、PCK 與中央 TPACK">
-              <!-- Circles: Blue (TK), Coral Rose (CK), Warm Gold (PK) - larger radius & closer centers for spacious TPACK center -->
               <circle cx="170" cy="108" r="98" fill="rgba(59, 130, 246, 0.25)" stroke="#2563eb" stroke-width="2.2" />
               <circle cx="122" cy="192" r="98" fill="rgba(244, 63, 94, 0.24)" stroke="#e11d48" stroke-width="2.2" />
               <circle cx="218" cy="192" r="98" fill="rgba(250, 204, 21, 0.30)" stroke="#ca8a04" stroke-width="2.2" />
 
-              <!-- Outer Labels -->
               <text x="170" y="52" text-anchor="middle" font-size="16" font-weight="800" fill="#1d4ed8">TK</text>
               <text x="170" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">科技知識</text>
 
@@ -229,184 +197,198 @@
               <text x="272" y="212" text-anchor="middle" font-size="16" font-weight="800" fill="#a16207">PK</text>
               <text x="272" y="230" text-anchor="middle" font-size="12" font-weight="700" fill="#854d0e">教學法</text>
 
-              <!-- Pairwise Intersections -->
               <text x="106" y="142" text-anchor="middle" font-size="14" font-weight="800" fill="#5b21b6">TCK</text>
               <text x="234" y="142" text-anchor="middle" font-size="14" font-weight="800" fill="#166534">TPK</text>
               <text x="170" y="245" text-anchor="middle" font-size="14" font-weight="800" fill="#9a3412">PCK</text>
 
-              <!-- Center TPACK (fits cleanly inside the ~94px-wide central intersection) -->
               <text x="170" y="176" text-anchor="middle" font-size="14" font-weight="900" fill="#0f172a" stroke="#ffffff" stroke-width="3" paint-order="stroke">TPACK</text>
             </svg>
-            <div class="text-xs ocean-muted text-center mt-1">三圓自然交集：用對的科技表徵，教懂特定生物概念</div>
+            <div class="text-xs ocean-muted text-center mt-1">三圓自然交集：以科學模型為核心，用適恰科技教懂生物</div>
           </div>
 
-          <!-- Right: Concrete mapping to the 5 workshop steps (color-coded to match diagram) -->
+          <!-- Right: Concrete mapping -->
           <div class="md:col-span-7 space-y-2.5">
             <div class="p-3 rounded-xl bg-[#fff1f2] border border-[#fecdd3] flex items-start gap-3">
               <span class="text-xs font-mono font-bold px-2 py-1 rounded-md bg-[#ffe4e6] text-[#be123c] border border-[#fda4af] shrink-0">CK</span>
               <div class="text-xs leading-relaxed">
-                <div class="font-bold ocean-title">學科知識 → 步驟 1（回報項目 1：科學概念解析）</div>
-                <div class="ocean-muted">釐清國中生物核心概念、課綱名詞邊界與運作規則，避免被 AI 的科學失真帶偏。</div>
+                <div class="font-bold ocean-title">學科內容與科學模型 → 回報項目 1（概念解析＋8 欄模型設計表）</div>
+                <div class="ocean-muted">釐清核心概念、課綱邊界、狀態變數、守恆限制與簡化假設，為模擬奠定科學骨架。</div>
               </div>
             </div>
 
             <div class="p-3 rounded-xl bg-[#fff7ed] border border-[#fed7aa] flex items-start gap-3">
               <span class="text-xs font-mono font-bold px-2 py-1 rounded-md bg-[#ffedd5] text-[#9a3412] border border-[#fdba74] shrink-0">PCK</span>
               <div class="text-xs leading-relaxed">
-                <div class="font-bold ocean-title">學科教學知識 → 步驟 2（回報項目 2：學生困難與迷思）</div>
-                <div class="ocean-muted">診斷課本靜態圖限制與學生迷思成因，設計 POE 預測題與製造認知衝突的轉折點。</div>
+                <div class="font-bold ocean-title">學科教學知識 → 回報項目 2（學生困難與迷思診斷）</div>
+                <div class="ocean-muted">剖析課本靜態限制與學生迷思成因，選擇合適的探究策略（POE、比較解釋、引導觀察）。</div>
               </div>
             </div>
 
             <div class="p-3 rounded-xl bg-[#f5f3ff] border border-[#ddd6fe] flex items-start gap-3">
               <span class="text-xs font-mono font-bold px-2 py-1 rounded-md bg-[#ede9fe] text-[#5b21b6] border border-[#c4b5fd] shrink-0">TK / TCK</span>
               <div class="text-xs leading-relaxed">
-                <div class="font-bold ocean-title">科技與數位表徵 → 步驟 3＆4（回報項目 3、4：架構與提示詞）</div>
-                <div class="ocean-muted">挑對互動模式（A–H）與前端技術（HTML/CSS、SVG、Canvas 2D），透過結構化提示詞與 AI 迭代除錯。</div>
+                <div class="font-bold ocean-title">科技表徵與 AI 協作 → 回報項目 3、4（架構組合、提示詞與除錯）</div>
+                <div class="ocean-muted">依學習需求組合表徵與操作機制，將科學模型轉寫為提示詞，並進行迭代除錯。</div>
               </div>
             </div>
 
             <div class="p-3 rounded-xl bg-[#f1f5f9] border border-[#94a3b8] flex items-start gap-3">
               <span class="text-xs font-mono font-bold px-2 py-1 rounded-md bg-[#0f172a] text-white shrink-0">TPACK</span>
               <div class="text-xs leading-relaxed">
-                <div class="font-bold ocean-title">整合教學實踐 → 步驟 5（回報項目 5：成品展示與課堂落地）</div>
-                <div class="ocean-muted">評估模型簡化限制、選擇合適發布平台，並將模擬融入課堂提問與學生探究歷程！</div>
+                <div class="font-bold ocean-title">驗證與課堂落地 → 回報項目 5（測試案例驗證、成品展示與提問）</div>
+                <div class="ocean-muted">執行預期結果測試表把關科學門檻，誠實說明模型限制並融入課堂探究教學！</div>
               </div>
             </div>
           </div>
         </div>
 
         <div class="p-3 rounded-xl bg-[#e0f2fe] border border-[#bae6fd] text-xs sm:text-sm ocean-title text-center font-semibold">
-          沒有 CK＋PK 的 TK，只是炫技動畫；<span class="text-[#0284c7]">用生物專業（PCK）駕馭 AI 工具（TK）</span>，才是準教師的 TPACK 核心實力！
+          沒有科學模型（CK）與教學轉化（PK）的科技只是炫技；<span class="text-[#0284c7]">以科學模型與驗證駕馭 AI</span>，才是生物教師的 TPACK 專業！
         </div>
       </section>
 
-      <!-- ==================== SLIDE 3: 為什麼需要數位模擬 ==================== -->
-      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="為什麼國中生物需要「數位模擬」？" data-notes="先幫師培生建立正確心態：數位模擬不是為了做炫砲動畫，而是用來解決『課本靜態圖講不清楚』的四種教學斷層。可先問大家：自己國中學生物時，哪張課本插圖最難想像？">
+      <!-- ==================== SLIDE 3: 區分互動教材與科學模擬（五大類型） ==================== -->
+      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="區分「互動教材」與「科學模擬」：五大模型類型" data-notes="這是 V2 非常重要的概念釐清！很多老師容易把所有互動網頁都叫成『模擬』，或者硬把細胞分裂、棋盤方格塞進『操縱／控制／應變變因』框架。這頁明確區分五種工具類型，讓師培生依生物概念特性挑選對的模型規則，不必硬套三變因！">
         <div>
-          <div class="text-xs font-bold text-[#0284c7] mb-1">PART 0｜教學動機</div>
-          <h2 class="text-xl sm:text-3xl font-bold ocean-title mb-2">為什麼國中生物需要「數位模擬」？</h2>
-          <p class="text-sm ocean-muted">課本靜態插圖精簡清楚，但面對以下四類學習斷層，只靠口頭講解很容易讓學生產生迷思：</p>
+          <div class="text-xs font-bold text-[#0284c7] mb-1">CONCEPT DISTINCTION｜先搞懂你要做哪一類工具</div>
+          <h2 class="text-xl sm:text-2xl font-bold ocean-title mb-1">區分「互動教材」與「科學模擬」：五大類型分類</h2>
+          <p class="text-xs sm:text-sm ocean-muted">不同生物概念需要不同模型規則——<strong>不要強制所有模型都硬套「操縱／控制／應變變因」架構</strong>：</p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 my-5">
-          <div class="p-4 rounded-xl ocean-card space-y-1.5">
-            <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded-lg ocean-btn-primary text-xs font-bold flex items-center justify-center">1</span>
-              <h3 class="text-sm font-bold ocean-title">只有單一「標準狀態」</h3>
-            </div>
-            <p class="text-xs ocean-muted leading-relaxed">課本只畫吸氣與呼氣兩張靜態圖，學生沒看過橫膈膜移動的中間連續連動，誤以為是肺自己脹大。</p>
-          </div>
-
-          <div class="p-4 rounded-xl ocean-card-teal space-y-1.5">
-            <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded-lg ocean-btn-primary text-xs font-bold flex items-center justify-center">2</span>
-              <h3 class="text-sm font-bold ocean-title">巨觀現象連不上微觀粒子</h3>
-            </div>
-            <p class="text-xs ocean-muted leading-relaxed">看得到細胞膨脹萎縮，卻看不見水分子雙向隨機穿梭；聽到「平衡」就以為粒子停下來不動。</p>
-          </div>
-
-          <div class="p-4 rounded-xl ocean-card-teal space-y-1.5">
-            <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded-lg ocean-btn-primary text-xs font-bold flex items-center justify-center">3</span>
-              <h3 class="text-sm font-bold ocean-title">時間尺度太快或太慢</h3>
-            </div>
-            <p class="text-xs ocean-muted leading-relaxed">神經反射一瞬間完成、天擇演化需要數十世代、細胞分裂步驟繁多，靜態箭頭圖難以建立因果感。</p>
-          </div>
-
-          <div class="p-4 rounded-xl ocean-card space-y-1.5">
-            <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded-lg ocean-btn-primary text-xs font-bold flex items-center justify-center">4</span>
-              <h3 class="text-sm font-bold ocean-title">把機率當必然、看不懂曲線</h3>
-            </div>
-            <p class="text-xs ocean-muted leading-relaxed">以為孟德爾遺傳生 4 個一定剛好 3:1，或會背「酵素最適溫度」卻看不懂溫度－活性曲線的意義。</p>
-          </div>
+        <div class="overflow-x-auto rounded-xl border border-[#bae6fd] bg-white my-3.5">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[#e0f2fe] border-b border-[#bae6fd] ocean-title">
+                <th class="p-2.5 font-bold w-32">類型與定位</th>
+                <th class="p-2.5 font-bold">核心特徵與模型規則重點</th>
+                <th class="p-2.5 font-bold">適用國中生物概念</th>
+                <th class="p-2.5 font-bold w-32">需用三變因？</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#e0f2fe]">
+              <tr>
+                <td class="p-2.5 font-bold text-[#0284c7]">1. 動態過程模型<br><span class="font-normal ocean-muted">（歷程／階段驅動）</span></td>
+                <td class="p-2.5">呈現生物結構或機制的階段轉換，重點在<strong>階段順序與狀態守恆</strong>（如染色體數、套數、DNA 含量）。</td>
+                <td class="p-2.5">有絲／減數分裂、神經反射弧、血液循環路徑、消化與吸收</td>
+                <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-[#f1f5f9] text-[#475569] font-semibold">不強制</span></td>
+              </tr>
+              <tr class="bg-[#f8fdff]">
+                <td class="p-2.5 font-bold text-[#0d9488]">2. 參數驅動模型<br><span class="font-normal ocean-muted">（因果／規律計算）</span></td>
+                <td class="p-2.5">調整輸入參數，依<strong>科學規律與狀態變數</strong>動態計算結果（含極端條件與歷程記憶）。</td>
+                <td class="p-2.5">酵素活性、擴散與滲透、光合作用、肺泡氣體交換、呼吸氣壓</td>
+                <td class="p-2.5"><span class="px-2 py-0.5 rounded ocean-badge-teal font-semibold">最適合三變因</span></td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-bold text-[#0284c7]">3. 隨機機率模型<br><span class="font-normal ocean-muted">（統計抽樣／演算法）</span></td>
+                <td class="p-2.5">單次事件具隨機性，強調<strong>小樣本波動 vs. 大量重複統計分布</strong>與環境篩選規則。</td>
+                <td class="p-2.5">孟德爾遺傳配子抽籤、性別遺傳、天擇演化（變異＋篩選）</td>
+                <td class="p-2.5"><span class="px-2 py-0.5 rounded ocean-badge font-semibold">視情境選用</span></td>
+              </tr>
+              <tr class="bg-[#f8fdff]">
+                <td class="p-2.5 font-bold text-[#0d9488]">4. 系統動態模型<br><span class="font-normal ocean-muted">（回饋與跨層連動）</span></td>
+                <td class="p-2.5">多組成間具<strong>正／負回饋迴路、時間延遲與能量守恆限制</strong>，呈現動態平衡或振盪。</td>
+                <td class="p-2.5">血糖恆定（負回饋）、掠食者與獵物族群曲線、食物網與能量金字塔</td>
+                <td class="p-2.5"><span class="px-2 py-0.5 rounded ocean-badge font-semibold">著重回饋迴路</span></td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-bold text-[#b45309]">5. 互動建構工具<br><span class="font-normal ocean-muted">（互動教材／檢核）</span></td>
+                <td class="p-2.5">學生主動拖放、配對、分類並由系統<strong>即時邏輯檢核</strong>；屬練習型互動教材而非數值模擬。</td>
+                <td class="p-2.5">棋盤方格配對練習、二分檢索表、食物網卡片組裝、反射弧組裝</td>
+                <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-[#fef3c7] text-[#92400e] font-semibold">不適用三變因</span></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
-        <div class="p-4 rounded-xl bg-[#e0f2fe] border border-[#7dd3fc] flex items-start gap-3">
-          <span class="text-xs font-bold px-2.5 py-0.5 rounded-md ocean-btn-primary shrink-0 mt-0.5">核心原則</span>
-          <p class="text-xs sm:text-sm leading-relaxed ocean-title">
-            <strong>AI 幫我們降低寫程式的門檻，但「該模擬什麼、怎麼不誤導學生」永遠是生物老師的專業。</strong>好的數位模擬不是炫技，而是精準對準學生的認知卡點。
-          </p>
+        <div class="p-3.5 rounded-xl bg-[#e0f2fe] border border-[#7dd3fc] text-xs ocean-title leading-relaxed">
+          <strong>關鍵判準：</strong>「示意動畫」只播放寫好的固定路徑；「互動建構工具」重邏輯檢核；而「<strong>科學模擬（類型 1～4）</strong>」的核心在於背後有<strong>明確的科學狀態、守恆條件與運算／轉換規則</strong>，且經得起測試驗證！
         </div>
       </section>
 
-      <!-- ==================== SLIDE 3: 五步驟實作流程 ==================== -->
-      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="實作任務總覽：五步驟鷹架 × 五大回報項目" data-notes="強調五個實作步驟與作業要繳交的五大回報項目是一一對應的！今天第一節課先做步驟 1～3 與初版提示詞草擬，第二節課才開啟 AI 生成與除錯，避免邊想邊聊浪費時間與額度。">
+      <!-- ==================== SLIDE 4: 實作流程總覽 ==================== -->
+      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="實作總覽：科學模型驅動流程 × 五大回報項目" data-notes="讓師培生一眼看清完整六階段如何對應作業五大回報項目：特別強調中段的『科學模型建構』與後段的『模型測試驗證』是 V2 課程的核心靈魂！">
         <div>
-          <div class="text-xs font-bold text-[#0284c7] mb-1">WORKFLOW｜整體鷹架</div>
-          <h2 class="text-xl sm:text-3xl font-bold ocean-title mb-2">五步驟實作鷹架 × 五大回報項目</h2>
-          <p class="text-sm ocean-muted">實作步驟與課後繳交的「實作歷程回報單」一一對應，先完成教學思考再進 AI 實作：</p>
+          <div class="text-xs font-bold text-[#0284c7] mb-1">WORKFLOW｜科學模型驅動之實作歷程</div>
+          <h2 class="text-xl sm:text-3xl font-bold ocean-title mb-2">六階段鷹架 × 五大實作回報項目</h2>
+          <p class="text-sm ocean-muted">先建構科學模型、預寫測試預期，再進 AI 生成與驗證除錯，確保成品符合科學正確性門檻：</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-5 gap-3 my-5">
-          <div class="p-4 rounded-xl ocean-card flex flex-col justify-between">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 my-5">
+          <div class="p-3.5 rounded-xl ocean-card flex flex-col justify-between">
             <div>
-              <div class="text-xs font-mono font-bold text-[#0284c7] mb-1">STEP 01</div>
-              <div class="text-sm font-bold ocean-title mb-2">解析科學概念</div>
-              <p class="text-xs ocean-muted leading-relaxed">選定單元、拆解核心概念、界定國中名詞邊界與運作規則。</p>
+              <div class="text-xs font-mono font-bold text-[#0284c7] mb-1">STEP 1</div>
+              <div class="text-sm font-bold ocean-title mb-1.5">解析科學概念</div>
+              <p class="text-xs ocean-muted leading-relaxed">選題、拆解概念、界定課綱名詞與模型類型。</p>
             </div>
             <div class="mt-3 pt-2 border-t border-[#bae6fd] text-xs font-bold text-[#0369a1]">回報項目 1</div>
           </div>
 
-          <div class="p-4 rounded-xl ocean-card-teal flex flex-col justify-between">
+          <div class="p-3.5 rounded-xl ocean-card-teal flex flex-col justify-between">
             <div>
-              <div class="text-xs font-mono font-bold text-[#0d9488] mb-1">STEP 02</div>
-              <div class="text-sm font-bold ocean-title mb-2">診斷學生困難</div>
-              <p class="text-xs ocean-muted leading-relaxed">找出課本靜態限制、預期迷思與成因，設計認知衝突轉折點。</p>
+              <div class="text-xs font-mono font-bold text-[#0d9488] mb-1">STEP 2</div>
+              <div class="text-sm font-bold ocean-title mb-1.5">診斷學生迷思</div>
+              <p class="text-xs ocean-muted leading-relaxed">分析課本靜態限制、迷思成因與認知轉折點。</p>
             </div>
             <div class="mt-3 pt-2 border-t border-[#99f6e4] text-xs font-bold text-[#0f766e]">回報項目 2</div>
           </div>
 
-          <div class="p-4 rounded-xl ocean-card flex flex-col justify-between">
+          <div class="p-3.5 rounded-xl bg-[#e0f2fe] border-2 border-[#0284c7] flex flex-col justify-between">
             <div>
-              <div class="text-xs font-mono font-bold text-[#0284c7] mb-1">STEP 03</div>
-              <div class="text-sm font-bold ocean-title mb-2">選擇設計架構</div>
-              <p class="text-xs ocean-muted leading-relaxed">挑選 1 主＋1～2 輔使用模式、繪圖技術、操作變因與 POE 鷹架。</p>
+              <div class="text-xs font-mono font-bold text-[#0284c7] mb-1">STEP 2.5 ★</div>
+              <div class="text-sm font-bold ocean-title mb-1.5">建構科學模型</div>
+              <p class="text-xs ocean-muted leading-relaxed">填寫 <strong>8 欄科學模型設計表</strong>（變數、規則、守恆、假設）。</p>
             </div>
-            <div class="mt-3 pt-2 border-t border-[#bae6fd] text-xs font-bold text-[#0369a1]">回報項目 3</div>
+            <div class="mt-3 pt-2 border-t border-[#7dd3fc] text-xs font-bold text-[#0369a1]">回報項目 1＆3</div>
           </div>
 
-          <div class="p-4 rounded-xl ocean-card-teal flex flex-col justify-between">
+          <div class="p-3.5 rounded-xl ocean-card-teal flex flex-col justify-between">
             <div>
-              <div class="text-xs font-mono font-bold text-[#0d9488] mb-1">STEP 04</div>
-              <div class="text-sm font-bold ocean-title mb-2">素材與提示詞</div>
-              <p class="text-xs ocean-muted leading-relaxed">套用模板送出完整初版提示詞，實測並記錄 1～3 輪科學除錯。</p>
+              <div class="text-xs font-mono font-bold text-[#0d9488] mb-1">STEP 3</div>
+              <div class="text-sm font-bold ocean-title mb-1.5">組合設計架構</div>
+              <p class="text-xs ocean-muted leading-relaxed">依需求組合表徵、操作機制與探究策略。</p>
             </div>
-            <div class="mt-3 pt-2 border-t border-[#99f6e4] text-xs font-bold text-[#0f766e]">回報項目 4</div>
+            <div class="mt-3 pt-2 border-t border-[#99f6e4] text-xs font-bold text-[#0f766e]">回報項目 3</div>
           </div>
 
-          <div class="p-4 rounded-xl ocean-card flex flex-col justify-between">
+          <div class="p-3.5 rounded-xl ocean-card flex flex-col justify-between">
             <div>
-              <div class="text-xs font-mono font-bold text-[#0284c7] mb-1">STEP 05</div>
-              <div class="text-sm font-bold ocean-title mb-2">成品展示說明</div>
-              <p class="text-xs ocean-muted leading-relaxed">科學驗證、截圖與操作教學、模型限制評估、課堂提問設計。</p>
+              <div class="text-xs font-mono font-bold text-[#0284c7] mb-1">STEP 4</div>
+              <div class="text-sm font-bold ocean-title mb-1.5">提示詞與原型</div>
+              <p class="text-xs ocean-muted leading-relaxed">轉寫初版提示詞、預寫測試預期並請 AI 生成。</p>
             </div>
-            <div class="mt-3 pt-2 border-t border-[#bae6fd] text-xs font-bold text-[#0369a1]">回報項目 5</div>
+            <div class="mt-3 pt-2 border-t border-[#bae6fd] text-xs font-bold text-[#0369a1]">回報項目 4</div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-[#ccfbf1] border-2 border-[#0d9488] flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-mono font-bold text-[#0f766e] mb-1">STEP 5 ★</div>
+              <div class="text-sm font-bold ocean-title mb-1.5">驗證除錯展示</div>
+              <p class="text-xs ocean-muted leading-relaxed">跑<strong>測試案例紀錄表</strong>、修正模型、標示限制並展示。</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-[#5eead4] text-xs font-bold text-[#0f766e]">回報項目 4＆5</div>
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          <div class="p-3.5 rounded-xl bg-[#e0f2fe] border border-[#bae6fd] ocean-title">
-            <span class="font-bold">產出技術規格：</span>統一製作<strong>單一 HTML 檔</strong>（HTML/CSS/JS 合一、無外部圖片與 CDN），可在 Canvas 即時預覽，存檔後平板瀏覽器直接開。
+          <div class="p-3.5 rounded-xl ocean-card ocean-title">
+            <span class="font-bold">產出規格：</span>可於瀏覽器開啟之獨立<strong>單一 HTML 檔</strong>（不依賴外部圖片；若需離線使用，避免外部 CDN）。
           </div>
-          <div class="p-3.5 rounded-xl bg-[#ccfbf1] border border-[#99f6e4]" style="color: #134e4a;">
-            <span class="font-bold">繳交內容：</span>① 可運作之 <code>.html</code> 檔或分享連結　② 完整填寫之「實作歷程回報單（含 5 大項目與截圖）」。
+          <div class="p-3.5 rounded-xl bg-[#fff1f2] border border-[#fecdd3] text-[#881337]">
+            <span class="font-bold">准用門檻：</span>成品須通過<strong>核心科學正確性驗證</strong>；若核心科學模型存在錯誤，不得直接認定為可供國中學生使用。
           </div>
         </div>
       </section>
 
-      <!-- ==================== SLIDE 4 (NEW): 兩節課時間配比 ==================== -->
-      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="兩節課測試課程｜100 分鐘時間配比" data-notes="這是本次兩節課測試課程的節奏總覽！第一節課聚焦『先設計、再提詞』（50 分鐘），下課休息 10 分鐘順便確認 AI Canvas 登入；第二節課進入『生成、除錯與微型發表』（50 分鐘）。上課時可以直接點選下方任何一個階段，右側計時器就會自動載入對應時間開始倒數！">
+      <!-- ==================== SLIDE 5: 兩節課時間配比（含計時器） ==================== -->
+      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="兩節課測試課程｜100 分鐘時間配比" data-notes="依 V2 課程重心調整後的 100 分鐘節奏！第一節聚焦『觀摩、迷思診斷、科學模型建構與提示詞設計（並先寫出預期測試結果）』；第二節聚焦『初版生成、測試案例驗證、迭代修正與教學展示』。點選任一階段即可啟動上方倒數計時器！">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
             <div class="text-xs font-bold text-[#0d9488] mb-1">TIMELINE｜兩節課測試課程節奏（50 分鐘 × 2）</div>
             <h2 class="text-xl sm:text-2xl font-bold ocean-title">兩節課實作時間配比（共 100 分鐘）</h2>
           </div>
 
-          <!-- Interactive Classroom Timer -->
           <div class="no-print flex items-center gap-2 px-3 py-1.5 rounded-xl ocean-card">
-            <span id="timer-label" class="text-xs font-medium ocean-muted hidden sm:inline">目前階段：開場說明</span>
+            <span id="timer-label" class="text-xs font-medium ocean-muted hidden sm:inline">目前階段：觀摩與開場</span>
             <span id="timer-display" class="text-sm font-mono font-bold tabular-nums text-[#0284c7] px-2 py-0.5 rounded bg-white border border-[#bae6fd]">10:00</span>
             <button id="timer-toggle" type="button" class="text-xs px-2.5 py-1 rounded-md ocean-btn-primary font-medium cursor-pointer">開始</button>
             <button id="timer-reset" type="button" class="text-xs px-2 py-1 rounded-md ocean-btn-ghost cursor-pointer">重置</button>
@@ -417,92 +399,100 @@
           <!-- Period 1 -->
           <div class="p-4 rounded-2xl ocean-card space-y-2.5">
             <div class="flex items-center justify-between border-b border-[#bae6fd] pb-2">
-              <span class="text-sm font-bold ocean-title">第一節課（50 分鐘）：設計藍圖</span>
-              <span class="text-xs font-semibold px-2 py-0.5 rounded-full ocean-badge">先想清楚、再進 AI</span>
+              <span class="text-sm font-bold ocean-title">第一節課（50 分鐘）：觀摩、模型建構與提詞</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full ocean-badge">先建模型、再寫提詞</span>
             </div>
 
-            <button type="button" class="stage-pill active-stage w-full text-left p-2.5 rounded-xl bg-white border border-[#bae6fd] hover:bg-[#e0f2fe] transition cursor-pointer" data-min="10" data-name="開場與任務說明">
+            <button type="button" class="stage-pill active-stage w-full text-left p-2.5 rounded-xl bg-white border border-[#bae6fd] hover:bg-[#e0f2fe] transition cursor-pointer" data-min="10" data-name="開場、分類與觀摩">
               <div class="flex items-center justify-between text-xs font-bold ocean-title">
-                <span>00–10 分｜開場與任務說明</span>
+                <span>00–10 分｜開場、TPACK 與成品觀摩</span>
                 <span class="font-mono text-[#0284c7]">10 分鐘</span>
               </div>
-              <div class="text-xs ocean-muted mt-0.5">數位模擬價值、五步驟鷹架、單一 HTML 規格與回報要求</div>
+              <div class="text-xs ocean-muted mt-0.5">區分互動教材 vs. 科學模擬、觀摩線上成品與五大回報</div>
             </button>
 
-            <button type="button" class="stage-pill w-full text-left p-2.5 rounded-xl bg-white border border-[#bae6fd] hover:bg-[#e0f2fe] transition cursor-pointer" data-min="15" data-name="步驟 1-2 概念與迷思">
+            <button type="button" class="stage-pill w-full text-left p-2.5 rounded-xl bg-white border border-[#bae6fd] hover:bg-[#e0f2fe] transition cursor-pointer" data-min="10" data-name="概念解析與迷思診斷">
               <div class="flex items-center justify-between text-xs font-bold ocean-title">
-                <span>10–25 分｜步驟 1＆2：選題、概念解析與迷思</span>
-                <span class="font-mono text-[#0284c7]">15 分鐘</span>
-              </div>
-              <div class="text-xs ocean-muted mt-0.5">挑單元、寫下核心概念、課綱名詞邊界與學生迷思成因</div>
-            </button>
-
-            <button type="button" class="stage-pill w-full text-left p-2.5 rounded-xl bg-white border border-[#bae6fd] hover:bg-[#e0f2fe] transition cursor-pointer" data-min="15" data-name="步驟 3 選擇架構與變因">
-              <div class="flex items-center justify-between text-xs font-bold ocean-title">
-                <span>25–40 分｜步驟 3：選擇架構、技術與變因</span>
-                <span class="font-mono text-[#0284c7]">15 分鐘</span>
-              </div>
-              <div class="text-xs ocean-muted mt-0.5">決定「1 主＋1～2 輔」模式（A–H）、SVG/Canvas 與 POE 任務</div>
-            </button>
-
-            <button type="button" class="stage-pill w-full text-left p-2.5 rounded-xl bg-white border border-[#bae6fd] hover:bg-[#e0f2fe] transition cursor-pointer" data-min="10" data-name="撰寫初版提示詞">
-              <div class="flex items-center justify-between text-xs font-bold ocean-title">
-                <span>40–50 分｜步驟 4 前置：完成初版提示詞</span>
+                <span>10–20 分｜步驟 1＆2：選題、概念與迷思診斷</span>
                 <span class="font-mono text-[#0284c7]">10 分鐘</span>
               </div>
-              <div class="text-xs ocean-muted mt-0.5">套用模板填寫科學規則與限制，與鄰座快速互看規則</div>
+              <div class="text-xs ocean-muted mt-0.5">挑單元、決定模型類型、分析靜態限制與學生迷思</div>
+            </button>
+
+            <button type="button" class="stage-pill w-full text-left p-2.5 rounded-xl bg-white border border-[#bae6fd] hover:bg-[#e0f2fe] transition cursor-pointer" data-min="18" data-name="科學模型建構與模式組合">
+              <div class="flex items-center justify-between text-xs font-bold ocean-title">
+                <span>20–38 分｜步驟 2.5＆3：科學模型建構與模式組合</span>
+                <span class="font-mono text-[#0284c7]">18 分鐘</span>
+              </div>
+              <div class="text-xs ocean-muted mt-0.5">填寫 8 欄科學模型設計表＋組合表徵、操作與探究策略</div>
+            </button>
+
+            <button type="button" class="stage-pill w-full text-left p-2.5 rounded-xl bg-white border border-[#bae6fd] hover:bg-[#e0f2fe] transition cursor-pointer" data-min="12" data-name="提示詞設計與預寫測試">
+              <div class="flex items-center justify-between text-xs font-bold ocean-title">
+                <span>38–50 分｜步驟 4 前置：初版提示詞與預期測試</span>
+                <span class="font-mono text-[#0284c7]">12 分鐘</span>
+              </div>
+              <div class="text-xs ocean-muted mt-0.5">將設計表轉寫為提示詞，並<strong>先寫下 2～3 個測試預期結果</strong></div>
             </button>
           </div>
 
           <!-- Period 2 -->
           <div class="p-4 rounded-2xl ocean-card-teal space-y-2.5">
             <div class="flex items-center justify-between border-b border-[#99f6e4] pb-2">
-              <span class="text-sm font-bold ocean-title">第二節課（50 分鐘）：AI 實作與發表</span>
-              <span class="text-xs font-semibold px-2 py-0.5 rounded-full ocean-badge-teal">生成、除錯、展示</span>
+              <span class="text-sm font-bold ocean-title">第二節課（50 分鐘）：生成、驗證修正與展示</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full ocean-badge-teal">驗證把關、迭代修正</span>
             </div>
 
             <div class="px-3 py-1.5 rounded-lg bg-white/80 border border-dashed border-[#5eead4] text-xs text-[#0f766e] flex items-center justify-between">
               <span>☕ 課間休息（10 分鐘）</span>
-              <span>確認登入 Gemini / ChatGPT 並可開 Canvas</span>
+              <span>確認登入 Gemini / ChatGPT（亦備本機瀏覽器開 `.html`）</span>
             </div>
 
-            <button type="button" class="stage-pill w-full text-left p-2.5 rounded-xl bg-white border border-[#99f6e4] hover:bg-[#ccfbf1] transition cursor-pointer" data-min="25" data-name="AI 生成與科學除錯">
+            <button type="button" class="stage-pill w-full text-left p-2.5 rounded-xl bg-white border border-[#99f6e4] hover:bg-[#ccfbf1] transition cursor-pointer" data-min="15" data-name="初版生成與模型驗證">
               <div class="flex items-center justify-between text-xs font-bold ocean-title">
-                <span>00–25 分｜步驟 4 實作：生成與 1～2 輪科學除錯</span>
-                <span class="font-mono text-[#0d9488]">25 分鐘</span>
-              </div>
-              <div class="text-xs ocean-muted mt-0.5">Canvas 預覽實測、抓出科學失真與名詞錯誤、局部修改並做紀錄</div>
-            </button>
-
-            <button type="button" class="stage-pill w-full text-left p-2.5 rounded-xl bg-white border border-[#99f6e4] hover:bg-[#ccfbf1] transition cursor-pointer" data-min="10" data-name="科學自檢與存檔截圖">
-              <div class="flex items-center justify-between text-xs font-bold ocean-title">
-                <span>25–35 分｜步驟 5：科學自檢、存檔與截圖整理</span>
-                <span class="font-mono text-[#0d9488]">10 分鐘</span>
-              </div>
-              <div class="text-xs ocean-muted mt-0.5">跑過 5 項自檢清單、下載 <code>.html</code>、截取關鍵狀態畫面並寫提問</div>
-            </button>
-
-            <button type="button" class="stage-pill w-full text-left p-2.5 rounded-xl bg-white border border-[#99f6e4] hover:bg-[#ccfbf1] transition cursor-pointer" data-min="15" data-name="微型展示與測試回饋">
-              <div class="flex items-center justify-between text-xs font-bold ocean-title">
-                <span>35–50 分｜微型成品展示 × 測試課程回饋</span>
+                <span>00–15 分｜步驟 4＆5：初版生成與模型驗證</span>
                 <span class="font-mono text-[#0d9488]">15 分鐘</span>
               </div>
-              <div class="text-xs ocean-muted mt-0.5">精選 3～4 組快速展示（每組 2–3 分鐘）＋ 教師總結與回饋收集</div>
+              <div class="text-xs ocean-muted mt-0.5">產出初版模擬，依預先寫好的測試案例逐項執行檢核</div>
+            </button>
+
+            <button type="button" class="stage-pill w-full text-left p-2.5 rounded-xl bg-white border border-[#99f6e4] hover:bg-[#ccfbf1] transition cursor-pointer" data-min="15" data-name="科學除錯與迭代修正">
+              <div class="flex items-center justify-between text-xs font-bold ocean-title">
+                <span>15–30 分｜科學除錯與 1～2 輪迭代修正</span>
+                <span class="font-mono text-[#0d9488]">15 分鐘</span>
+              </div>
+              <div class="text-xs ocean-muted mt-0.5">針對未通過測試之科學／介面缺陷做局部修改並填寫修正紀錄</div>
+            </button>
+
+            <button type="button" class="stage-pill w-full text-left p-2.5 rounded-xl bg-white border border-[#99f6e4] hover:bg-[#ccfbf1] transition cursor-pointer" data-min="8" data-name="限制標註與存檔截圖">
+              <div class="flex items-center justify-between text-xs font-bold ocean-title">
+                <span>30–38 分｜模型限制標註、存檔與截圖</span>
+                <span class="font-mono text-[#0d9488]">8 分鐘</span>
+              </div>
+              <div class="text-xs ocean-muted mt-0.5">確認通過科學准用門檻、下載 <code>.html</code>、截取關鍵狀態與擬提問</div>
+            </button>
+
+            <button type="button" class="stage-pill w-full text-left p-2.5 rounded-xl bg-white border border-[#99f6e4] hover:bg-[#ccfbf1] transition cursor-pointer" data-min="12" data-name="教學展示與回饋">
+              <div class="flex items-center justify-between text-xs font-bold ocean-title">
+                <span>38–50 分｜教學展示 × 測試課程回饋</span>
+                <span class="font-mono text-[#0d9488]">12 分鐘</span>
+              </div>
+              <div class="text-xs ocean-muted mt-0.5">精選 3～4 組展示（2–3 分鐘/組：分享模型規則與抓錯歷程）</div>
             </button>
           </div>
         </div>
 
         <div class="p-3 rounded-xl bg-[#e0f2fe] border border-[#bae6fd] text-xs ocean-title flex flex-wrap items-center justify-between gap-2">
-          <span><strong>測試課程彈性說明：</strong>課堂內以完成「初版成品＋至少 1 輪除錯＋現場口頭分享」為目標；完整五大項回報單可於課後補齊細部文字與截圖繳交。</span>
+          <span><strong>課堂目標：</strong>完成「8 欄模型設計表＋可運作原型＋測試驗證與至少 1 輪科學修正」；完整五大回報單可於課後補齊細部截圖繳交。</span>
           <span class="text-[#0284c7] font-semibold no-print">💡 點擊任一階段卡片可切換上方倒數計時</span>
         </div>
       </section>
 
-      <!-- ==================== SLIDE 5: 步驟一 選題與概念解析 ==================== -->
-      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="步驟一：選題與科學概念解析（回報項目 1）" data-notes="【第一節 10–25 分｜15 分鐘】可透過右上按鈕切換檢視 ★★★ 優先單元（9 個）與 ★★／★ 其他選題（7 個）。提醒師培生：概念解析最容易漏掉『國中階段邊界與名詞界定』以及『程式必須遵守的運作規則』，這兩項直接決定 AI 做出來的模擬準不準。">
+      <!-- ==================== SLIDE 6: 步驟一 選題與概念解析 ==================== -->
+      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="步驟一：選題與科學概念解析（回報項目 1）" data-notes="【第一節 10–20 分】可點右上角按鈕切換 ★★★ 優先單元（9 個）與 ★★／★ 其他選題（7 個）。每個單元下方皆已標註對應的模型類型，引導師培生思考概念邊界與先備知識。">
         <div class="flex flex-wrap items-start justify-between gap-2">
           <div>
-            <div class="text-xs font-bold text-[#0284c7] mb-1">STEP 01｜對應回報項目 1（第一節 10–25 分）</div>
+            <div class="text-xs font-bold text-[#0284c7] mb-1">STEP 01｜對應回報項目 1（第一節 10–20 分）</div>
             <h2 class="text-xl sm:text-2xl font-bold ocean-title">選定單元與「科學概念解析」</h2>
           </div>
           <div class="flex items-center gap-1.5 no-print">
@@ -513,316 +503,326 @@
 
         <div id="topic-grid-high" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 my-4">
           <div class="p-3 rounded-xl ocean-card">
-            <div class="text-xs text-[#0284c7] font-semibold">1上 2-3</div>
+            <div class="text-xs text-[#0284c7] font-semibold">1上 2-3｜參數驅動模型</div>
             <div class="text-sm font-bold ocean-title">擴散與滲透</div>
-            <div class="text-xs ocean-muted mt-1">微觀隨機運動＋淨移動量</div>
+            <div class="text-xs ocean-muted mt-1">微觀粒子持續隨機運動＋動態平衡</div>
           </div>
           <div class="p-3 rounded-xl ocean-card-teal">
-            <div class="text-xs text-[#0d9488] font-semibold">1上 3-2</div>
-            <div class="text-sm font-bold ocean-title">酵素活性（溫度 / pH）</div>
-            <div class="text-xs ocean-muted mt-1">分子碰撞、高溫變性＋活性曲線</div>
+            <div class="text-xs text-[#0d9488] font-semibold">1上 3-2｜參數驅動模型</div>
+            <div class="text-sm font-bold ocean-title">酵素活性（溫度 / pH / 時間）</div>
+            <div class="text-xs ocean-muted mt-1">受質專一性、有效酵素比例與實際速率</div>
           </div>
           <div class="p-3 rounded-xl ocean-card">
-            <div class="text-xs text-[#0284c7] font-semibold">1上 3-3</div>
+            <div class="text-xs text-[#0284c7] font-semibold">1上 3-3｜參數驅動模型</div>
             <div class="text-sm font-bold ocean-title">光合作用原料與產物</div>
-            <div class="text-xs ocean-muted mt-1">調光照與 CO₂、晝夜對照呼吸</div>
+            <div class="text-xs ocean-muted mt-1">調光照與 CO₂、晝夜對照呼吸作用</div>
           </div>
           <div class="p-3 rounded-xl ocean-card-teal">
-            <div class="text-xs text-[#0d9488] font-semibold">1上 4-2</div>
+            <div class="text-xs text-[#0d9488] font-semibold">1上 4-2｜動態過程模型</div>
             <div class="text-sm font-bold ocean-title">血液循環與動靜脈</div>
-            <div class="text-xs ocean-muted mt-1">追蹤單一紅血球走體/肺循環</div>
+            <div class="text-xs ocean-muted mt-1">追蹤單一紅血球走完體循環與肺循環</div>
           </div>
           <div class="p-3 rounded-xl ocean-card">
-            <div class="text-xs text-[#0284c7] font-semibold">1上 6-2</div>
-            <div class="text-sm font-bold ocean-title">呼吸運動與氣壓</div>
-            <div class="text-xs ocean-muted mt-1">橫膈膜、胸腔體積、氣壓連動</div>
+            <div class="text-xs text-[#0284c7] font-semibold">1上 6-2｜參數驅動模型</div>
+            <div class="text-sm font-bold ocean-title">呼吸運動與肺泡氣體交換</div>
+            <div class="text-xs ocean-muted mt-1">胸腔氣壓連動；分壓／濃度梯度擴散</div>
           </div>
           <div class="p-3 rounded-xl ocean-card-teal">
-            <div class="text-xs text-[#0d9488] font-semibold">1下 1-1</div>
+            <div class="text-xs text-[#0d9488] font-semibold">1下 1-1｜動態過程模型</div>
             <div class="text-sm font-bold ocean-title">有絲與減數分裂</div>
-            <div class="text-xs ocean-muted mt-1">逐步播放倒帶＋染色體數同步</div>
+            <div class="text-xs ocean-muted mt-1">區分複製與兩次分離＋條數/套數/DNA</div>
           </div>
           <div class="p-3 rounded-xl ocean-card">
-            <div class="text-xs text-[#0284c7] font-semibold">1下 2-1, 2-2</div>
+            <div class="text-xs text-[#0284c7] font-semibold">1下 2-1,2｜隨機機率／建構工具</div>
             <div class="text-sm font-bold ocean-title">孟德爾遺傳與血型</div>
-            <div class="text-xs ocean-muted mt-1">大量隨機配對對照小/大樣本</div>
+            <div class="text-xs ocean-muted mt-1">大量配對統計分布或棋盤方格配對練習</div>
           </div>
           <div class="p-3 rounded-xl ocean-card-teal">
-            <div class="text-xs text-[#0d9488] font-semibold">1下 3-1</div>
+            <div class="text-xs text-[#0d9488] font-semibold">1下 3-1｜隨機機率模型</div>
             <div class="text-sm font-bold ocean-title">化石與天擇演化</div>
-            <div class="text-xs ocean-muted mt-1">代代變異＋環境篩選直方圖</div>
+            <div class="text-xs ocean-muted mt-1">代代隨機變異＋環境篩選性狀直方圖</div>
           </div>
           <div class="p-3 rounded-xl ocean-card">
-            <div class="text-xs text-[#0284c7] font-semibold">1下 4-3, 4-4</div>
+            <div class="text-xs text-[#0284c7] font-semibold">1下 4-3,4｜系統動態模型</div>
             <div class="text-sm font-bold ocean-title">食物網與能量流動</div>
-            <div class="text-xs ocean-muted mt-1">族群連動＋能量金字塔遞減</div>
+            <div class="text-xs ocean-muted mt-1">族群連動回饋＋能量金字塔逐層遞減</div>
           </div>
         </div>
 
         <div id="topic-grid-other" class="hidden grid-cols-1 sm:grid-cols-3 gap-2.5 my-4">
           <div class="p-3 rounded-xl ocean-card">
-            <div class="text-xs text-[#0284c7] font-semibold">1上 2-2（★★）</div>
+            <div class="text-xs text-[#0284c7] font-semibold">1上 2-2（★★）｜動態過程</div>
             <div class="text-sm font-bold ocean-title">尺度：細胞到分子</div>
             <div class="text-xs ocean-muted mt-1">連續 10 的次方縮放同畫面比對</div>
           </div>
           <div class="p-3 rounded-xl ocean-card-teal">
-            <div class="text-xs text-[#0d9488] font-semibold">1上 3-4（★★）</div>
+            <div class="text-xs text-[#0d9488] font-semibold">1上 3-4（★★）｜動態過程</div>
             <div class="text-sm font-bold ocean-title">消化與吸收</div>
             <div class="text-xs ocean-muted mt-1">大分子拆小分子通過絨毛雙表徵</div>
           </div>
           <div class="p-3 rounded-xl ocean-card">
-            <div class="text-xs text-[#0284c7] font-semibold">1上 5-2（★★）</div>
+            <div class="text-xs text-[#0284c7] font-semibold">1上 5-2（★★）｜動態過程／建構</div>
             <div class="text-sm font-bold ocean-title">神經系統與反射弧</div>
             <div class="text-xs ocean-muted mt-1">點選刺激逐步點亮傳導路徑</div>
           </div>
           <div class="p-3 rounded-xl ocean-card-teal">
-            <div class="text-xs text-[#0d9488] font-semibold">1上 6-4（★★）</div>
+            <div class="text-xs text-[#0d9488] font-semibold">1上 6-4（★★）｜系統動態</div>
             <div class="text-sm font-bold ocean-title">血糖的恆定（負回饋）</div>
-            <div class="text-xs ocean-muted mt-1">調血糖看激素分泌與時間曲線</div>
+            <div class="text-xs ocean-muted mt-1">調血糖看胰島素／升糖素負回饋曲線</div>
           </div>
           <div class="p-3 rounded-xl ocean-card">
-            <div class="text-xs text-[#0284c7] font-semibold">1下 2-3（★★）</div>
+            <div class="text-xs text-[#0284c7] font-semibold">1下 2-3（★★）｜隨機機率</div>
             <div class="text-sm font-bold ocean-title">性別遺傳與性聯遺傳</div>
-            <div class="text-xs ocean-muted mt-1">配子抽籤模擬與機率統計</div>
+            <div class="text-xs ocean-muted mt-1">配子抽籤模擬與累計比例統計</div>
           </div>
           <div class="p-3 rounded-xl ocean-card-teal">
-            <div class="text-xs text-[#0d9488] font-semibold">1下 4-1（★★）</div>
+            <div class="text-xs text-[#0d9488] font-semibold">1下 4-1（★★）｜系統動態</div>
             <div class="text-sm font-bold ocean-title">族群數量變化</div>
-            <div class="text-xs ocean-muted mt-1">掠食者與獵物參數與動態曲線</div>
+            <div class="text-xs ocean-muted mt-1">掠食者與獵物動態振盪曲線</div>
           </div>
           <div class="p-3 rounded-xl ocean-card">
-            <div class="text-xs text-[#0284c7] font-semibold">1下 3-2（★）</div>
+            <div class="text-xs text-[#0284c7] font-semibold">1下 3-2（★）｜互動建構工具</div>
             <div class="text-sm font-bold ocean-title">檢索表</div>
             <div class="text-xs ocean-muted mt-1">拖曳生物進入互動式二分檢索表</div>
           </div>
         </div>
 
         <div class="p-3.5 rounded-xl bg-[#e0f2fe] border border-[#bae6fd]">
-          <div class="text-xs font-bold ocean-title mb-1.5">概念解析四問（請寫入回報項目 1）：</div>
+          <div class="text-xs font-bold ocean-title mb-1.5">概念解析四問（寫入回報項目 1，並銜接步驟 2.5 建構模型）：</div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs ocean-muted">
             <div><strong class="ocean-title">① 核心概念</strong><br />拆解 2～4 個關鍵與因果</div>
             <div><strong class="ocean-title">② 先備知識</strong><br />學之前需先懂什麼？</div>
-            <div><strong class="ocean-title">③ 課綱邊界</strong><br />統一國中名詞、排除高中內容</div>
-            <div><strong class="ocean-title">④ 運作規則</strong><br />程式必須遵守的邏輯與邊界</div>
+            <div><strong class="ocean-title">③ 課綱邊界</strong><br />統一國中名詞、排除超綱內容</div>
+            <div><strong class="ocean-title">④ 模型類型</strong><br />確認屬於五大類型中的哪一類</div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== SLIDE 6: 步驟二 學生困難與迷思 ==================== -->
-      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="步驟二：考量學生可能無法理解的部分（回報項目 2）" data-notes="提醒師培生：參考清單裡的迷思大多整合自科教文獻，鼓勵大家結合國中課本的『想一想』、備課用書或會考高錯題來思考『學生為什麼會這樣誤解？』，並設計出一個能製造認知衝突的操作轉折點。">
+      <!-- ==================== SLIDE 7: 步驟二 學生困難與迷思 ==================== -->
+      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="步驟二：考量學生可能無法理解的部分（回報項目 2）" data-notes="提醒師培生：迷思清單只是起點，鼓勵對照現行課本『想一想』、備課用書與會考高錯題，先想清楚『學生為什麼卡住』，下一頁才能把『破解迷思的機制』寫進科學模型設計表！">
         <div>
-          <div class="text-xs font-bold text-[#0d9488] mb-1">STEP 02｜對應回報項目 2（第一節 10–25 分）</div>
+          <div class="text-xs font-bold text-[#0d9488] mb-1">STEP 02｜對應回報項目 2（第一節 10–20 分）</div>
           <h2 class="text-xl sm:text-3xl font-bold ocean-title mb-2">考量學生可能無法理解的部分</h2>
-          <p class="text-sm ocean-muted">好的教學模擬會針對「學生直覺迷思」設計出乎意料的畫面，製造<strong>認知衝突</strong>：</p>
+          <p class="text-sm ocean-muted">針對課本靜態圖文的限制與學生直覺迷思，設計能引發<strong>認知衝突</strong>的關鍵理解轉折：</p>
         </div>
 
         <div class="space-y-2.5 my-5">
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 p-3.5 rounded-xl ocean-card items-center">
             <div class="sm:col-span-2 text-xs font-bold text-[#0284c7]">擴散與滲透</div>
             <div class="sm:col-span-5 text-xs"><span class="font-bold text-[#e11d48]">迷思：</span>分子達到「平衡」後就停止移動；水只往一個方向走。</div>
-            <div class="sm:col-span-5 text-xs"><span class="font-bold text-[#0d9488]">模擬轉折：</span>放大看見平衡時粒子仍雙向穿梭，但淨移動量 = 0。</div>
+            <div class="sm:col-span-5 text-xs"><span class="font-bold text-[#0d9488]">模擬轉折：</span>平衡時微觀粒子仍持續雙向穿梭，但左右淨移動量 ≈ 0。</div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 p-3.5 rounded-xl ocean-card-teal items-center">
             <div class="sm:col-span-2 text-xs font-bold text-[#0d9488]">酵素活性</div>
-            <div class="sm:col-span-5 text-xs"><span class="font-bold text-[#e11d48]">迷思：</span>溫度越高反應一定越快；酵素參與反應後會被消耗。</div>
-            <div class="sm:col-span-5 text-xs"><span class="font-bold text-[#0d9488]">模擬轉折：</span>高溫凹槽變形且降溫不可逆；計數器顯示酵素數量永遠不變。</div>
+            <div class="sm:col-span-5 text-xs"><span class="font-bold text-[#e11d48]">迷思：</span>溫度越高一定越快；低溫＝完全失活；酵素反應後被消耗。</div>
+            <div class="sm:col-span-5 text-xs"><span class="font-bold text-[#0d9488]">模擬轉折：</span>低溫僅速率降低且回溫可復原；高溫隨時間逐步不可逆降低「有效酵素比例」。</div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 p-3.5 rounded-xl ocean-card items-center">
-            <div class="sm:col-span-2 text-xs font-bold text-[#0284c7]">呼吸運動</div>
-            <div class="sm:col-span-5 text-xs"><span class="font-bold text-[#e11d48]">迷思：</span>肺自己會脹大，主動把空氣吸進來。</div>
-            <div class="sm:col-span-5 text-xs"><span class="font-bold text-[#0d9488]">模擬轉折：</span>只能拖曳橫膈膜（不能直接拉肺），看見胸腔變大→氣壓降→氣體進入。</div>
+            <div class="sm:col-span-2 text-xs font-bold text-[#0284c7]">減數分裂</div>
+            <div class="sm:col-span-5 text-xs"><span class="font-bold text-[#e11d48]">迷思：</span>染色體複製與分裂搞混；以為減數分裂只分一次或複製兩次。</div>
+            <div class="sm:col-span-5 text-xs"><span class="font-bold text-[#0d9488]">模擬轉折：</span>同步追蹤單細胞染色體數（4→4→2→2）、套數（2n→n）與 DNA（2C→4C→2C→1C）。</div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 p-3.5 rounded-xl ocean-card-teal items-center">
             <div class="sm:col-span-2 text-xs font-bold text-[#0d9488]">天擇演化</div>
             <div class="sm:col-span-5 text-xs"><span class="font-bold text-[#e11d48]">迷思：</span>生物為了適應環境而「主動」改變自己的特徵。</div>
-            <div class="sm:col-span-5 text-xs"><span class="font-bold text-[#0d9488]">模擬轉折：</span>個體性狀本身不變，靠多世代環境淘汰改變族群直方圖分布。</div>
+            <div class="sm:col-span-5 text-xs"><span class="font-bold text-[#0d9488]">模擬轉折：</span>個體性狀本身不變，靠跨世代隨機變異＋環境篩選改變族群分布。</div>
           </div>
         </div>
 
         <div class="p-3.5 rounded-xl bg-[#e0f2fe] border border-[#bae6fd] text-xs ocean-title leading-relaxed">
-          <strong>回報項目 2 撰寫重點：</strong>① 靜態課本少了什麼？　② 學生迷思與成因（可查證課本「想一想」、備課用書或會考高錯題）　③ 你要讓學生操作什麼動作來打破舊想法？
+          <strong>回報項目 2 撰寫重點：</strong>① 課本靜態圖文少了什麼？　② 學生迷思與成因（註明課本／備課用書／會考錯題／推測）　③ 模擬欲創造的關鍵理解轉折點。
         </div>
       </section>
 
-      <!-- ==================== SLIDE 7: 步驟三(上) 八種使用模式 ==================== -->
-      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="步驟三（上）：8 種數位模擬使用模式（回報項目 3）" data-notes="【第一節 25–40 分｜15 分鐘】這頁是互動頁！點選 A～H 任何一張卡片，下方就會顯示對應的『給 AI 提示詞關鍵句』。請提醒師培生：1 個主模式＋1～2 個輔助模式就夠了，不要貪心全部塞進同一頁。">
+      <!-- ==================== SLIDE 8 (NEW): 步驟 2.5 科學模型建構（8 欄設計表 × 擴散作用範例） ==================== -->
+      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="步驟 2.5：科學模型建構——8 欄設計表 × 擴散作用範例" data-notes="【第一節 20–38 分｜本版核心新增頁！】在進到互動模式與提示詞之前，先用這張 8 欄『科學模型設計表』把科學骨架定清楚。帶師培生逐欄讀過『擴散作用』的完整範例，特別點出第 3 欄『狀態變數』、第 6 欄『守恆／限制條件』與第 8 欄『模型簡化假設』，寫完這張表，後面提示詞跟測試案例就自然水到渠成！">
         <div>
-          <div class="text-xs font-bold text-[#0284c7] mb-1">STEP 03-A｜對應回報項目 3（點擊卡片查看 AI 提示關鍵句）</div>
-          <h2 class="text-xl sm:text-2xl font-bold ocean-title">8 種數位模擬使用模式（1 主模式 ＋ 1～2 輔助模式）</h2>
+          <div class="text-xs font-bold text-[#0284c7] mb-1">STEP 2.5 ★｜核心深化：先建科學模型，再談互動介面</div>
+          <h2 class="text-xl sm:text-2xl font-bold ocean-title mb-1">科學模型設計表（8 欄位）×「1上 2-3 擴散作用」完整範例</h2>
+          <p class="text-xs ocean-muted">在寫提示詞前先填妥以下 8 欄，確保 AI 生成的是「科學模型」而非「示意動畫」：</p>
         </div>
 
-        <div id="mode-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 my-4">
-          <button type="button" class="mode-card selected text-left p-3 rounded-xl ocean-card hover:border-[#0284c7] transition cursor-pointer" data-key="A">
-            <div class="flex items-center justify-between mb-1">
-              <span class="mode-badge text-xs font-mono font-bold px-2 py-0.5 rounded ocean-btn-primary">A</span>
-              <span class="text-xs font-bold ocean-title">直接操縱</span>
-            </div>
-            <div class="text-xs ocean-muted">拖曳橫膈膜或物件，看連續中間狀態</div>
-          </button>
-
-          <button type="button" class="mode-card text-left p-3 rounded-xl ocean-card hover:border-[#0284c7] transition cursor-pointer" data-key="B">
-            <div class="flex items-center justify-between mb-1">
-              <span class="mode-badge text-xs font-mono font-bold px-2 py-0.5 rounded ocean-badge">B</span>
-              <span class="text-xs font-bold ocean-title">巨微觀雙表徵</span>
-            </div>
-            <div class="text-xs ocean-muted">左看細胞脹縮，右放大看水分子進出</div>
-          </button>
-
-          <button type="button" class="mode-card text-left p-3 rounded-xl ocean-card hover:border-[#0284c7] transition cursor-pointer" data-key="C">
-            <div class="flex items-center justify-between mb-1">
-              <span class="mode-badge text-xs font-mono font-bold px-2 py-0.5 rounded ocean-badge">C</span>
-              <span class="text-xs font-bold ocean-title">現象＋圖表同步</span>
-            </div>
-            <div class="text-xs ocean-muted">動畫即時畫出酵素活性或血糖曲線</div>
-          </button>
-
-          <button type="button" class="mode-card text-left p-3 rounded-xl ocean-card hover:border-[#0284c7] transition cursor-pointer" data-key="D">
-            <div class="flex items-center justify-between mb-1">
-              <span class="mode-badge text-xs font-mono font-bold px-2 py-0.5 rounded ocean-badge">D</span>
-              <span class="text-xs font-bold ocean-title">多視角同步</span>
-            </div>
-            <div class="text-xs ocean-muted">心肺整體路徑＋單一紅血球追蹤視角</div>
-          </button>
-
-          <button type="button" class="mode-card text-left p-3 rounded-xl ocean-card hover:border-[#0284c7] transition cursor-pointer" data-key="E">
-            <div class="flex items-center justify-between mb-1">
-              <span class="mode-badge text-xs font-mono font-bold px-2 py-0.5 rounded ocean-badge">E</span>
-              <span class="text-xs font-bold ocean-title">參數探究 / POE</span>
-            </div>
-            <div class="text-xs ocean-muted">2～4 個變因、預設情境與預測驗證</div>
-          </button>
-
-          <button type="button" class="mode-card text-left p-3 rounded-xl ocean-card hover:border-[#0284c7] transition cursor-pointer" data-key="F">
-            <div class="flex items-center justify-between mb-1">
-              <span class="mode-badge text-xs font-mono font-bold px-2 py-0.5 rounded ocean-badge">F</span>
-              <span class="text-xs font-bold ocean-title">時間尺度操控</span>
-            </div>
-            <div class="text-xs ocean-muted">逐步播放、倒帶、倍速（細胞分裂/反射）</div>
-          </button>
-
-          <button type="button" class="mode-card text-left p-3 rounded-xl ocean-card hover:border-[#0284c7] transition cursor-pointer" data-key="G">
-            <div class="flex items-center justify-between mb-1">
-              <span class="mode-badge text-xs font-mono font-bold px-2 py-0.5 rounded ocean-badge">G</span>
-              <span class="text-xs font-bold ocean-title">隨機大量重複</span>
-            </div>
-            <div class="text-xs ocean-muted">模擬 1 次 / 100 次對照理論機率（遺傳/天擇）</div>
-          </button>
-
-          <button type="button" class="mode-card text-left p-3 rounded-xl ocean-card hover:border-[#0284c7] transition cursor-pointer" data-key="H">
-            <div class="flex items-center justify-between mb-1">
-              <span class="mode-badge text-xs font-mono font-bold px-2 py-0.5 rounded ocean-badge">H</span>
-              <span class="text-xs font-bold ocean-title">組裝建構</span>
-            </div>
-            <div class="text-xs ocean-muted">拖放元件組裝反射弧或二分檢索表</div>
-          </button>
+        <div class="overflow-x-auto rounded-xl border border-[#bae6fd] bg-white my-3">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[#e0f2fe] border-b border-[#bae6fd] ocean-title">
+                <th class="p-2 font-bold w-36">設計表欄位</th>
+                <th class="p-2 font-bold">「1上 2-3 擴散作用（溶質分子跨半透隔板擴散）」填寫範例</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#e0f2fe]">
+              <tr><td class="p-2 font-bold ocean-title">1. 模型目的</td><td class="p-2">協助七年級學生理解「粒子由高濃度區淨移動至低濃度區」，並破除「達平衡後粒子停止運動」之迷思。</td></tr>
+              <tr class="bg-[#f8fdff]"><td class="p-2 font-bold ocean-title">2. 系統組成與邊界</td><td class="p-2">封閉 2D 容器（固定邊界，粒子彈性反彈）；中央具可移除／具孔洞之隔板，分為左室與右室；系統內含溶質粒子。</td></tr>
+              <tr><td class="p-2 font-bold ocean-title">3. 狀態變數</td><td class="p-2">左室粒子數 N<sub>L</sub>、右室粒子數 N<sub>R</sub>、兩室濃度差、單位時間左→右與右→左通過粒子數（淨通量）、經過時間 <em>t</em>。</td></tr>
+              <tr class="bg-[#f8fdff]"><td class="p-2 font-bold ocean-title">4. 初始條件</td><td class="p-2">隔板關閉時，左室 N<sub>L</sub> = 80 顆、右室 N<sub>R</sub> = 0 顆，系統溫度設為常溫（25°C），粒子均具隨機方向初速。</td></tr>
+              <tr><td class="p-2 font-bold ocean-title">5. 科學運作規則</td><td class="p-2">所有粒子持續進行無定向隨機運動；溫度越高平均速率越快；移除／開啟隔板後，分子跨越邊界速率與該側濃度成正比，故淨移動由高濃度流向低濃度。</td></tr>
+              <tr class="bg-[#f8fdff]"><td class="p-2 font-bold ocean-title">6. 守恆或限制條件</td><td class="p-2"><strong>總粒子數嚴格守恆</strong>（N<sub>L</sub> + N<sub>R</sub> = N<sub>total</sub> 不增減）；粒子數與溫度（絕對溫度）不得為負；平衡後粒子速率不得降為 0。</td></tr>
+              <tr><td class="p-2 font-bold ocean-title">7. 預期結果</td><td class="p-2">隔板開啟後 N<sub>L</sub> 遞減、N<sub>R</sub> 遞增，最後在 N<sub>L</sub> ≈ N<sub>R</sub> ≈ 40 附近小幅波動（動態平衡）；提高溫度會縮短達平衡時間，但不改變最終均分結果；若初始改為右高左低，淨方向應反轉。</td></tr>
+              <tr class="bg-[#f8fdff]"><td class="p-2 font-bold ocean-title">8. 模型簡化假設</td><td class="p-2">簡化為 2D 平面硬球彈性碰撞；忽略水分子溶劑碰撞細節、分子間引力、重力及真實粒子數量級（10<sup>23</sup>）；所有速率數值為教學示意假設。</td></tr>
+            </tbody>
+          </table>
         </div>
 
-        <div id="mode-detail" class="p-4 rounded-xl bg-[#e0f2fe] border border-[#7dd3fc] space-y-1.5">
+        <div class="p-2.5 rounded-xl bg-[#f0fdfa] border border-[#99f6e4] text-xs text-[#0f766e]">
+          <strong>銜接小提示：</strong>這 8 欄可以直接貼進「初版提示詞模板」，而第 6、7 欄就是第二節課「模型測試案例紀錄表」的標準答案！
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 9: 步驟三(上) 重整八種互動模式（三大面向） ==================== -->
+      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="步驟三（上）：重組八種互動模式（三大面向，保留 A–H）" data-notes="【V2 重整】保留原本 A–H 代號方便查表，但改用教育設計的三個面向來組織：① 科學表徵設計（B/C/D）、② 互動操作機制（A/F/G/H）、③ 教學與探究策略（E 搭配引導觀察、比較解釋、模型建構）。強調：不再硬性規定『1主＋1~2輔』，請依你的學習目標與模型類型，自由搭配合適的表徵、操作與教學策略！點擊任一 A–H 卡片可看提示句。">
+        <div>
+          <div class="text-xs font-bold text-[#0284c7] mb-1">STEP 03-A｜對應回報項目 3（點擊任一 A–H 卡片查看 AI 提示句）</div>
+          <h2 class="text-xl sm:text-2xl font-bold ocean-title">依學習需求組合三大面向（保留 A–H 代號）</h2>
+        </div>
+
+        <div id="mode-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3 my-3.5">
+          <!-- Dimension 1: Representation -->
+          <div class="p-3 rounded-2xl ocean-card space-y-2">
+            <div class="text-xs font-bold text-[#0284c7] border-b border-[#bae6fd] pb-1.5">面向一｜科學表徵設計（看見概念）</div>
+            <button type="button" class="mode-card selected w-full text-left p-2.5 rounded-xl bg-white border border-[#bae6fd] hover:border-[#0284c7] transition cursor-pointer" data-key="B">
+              <div class="flex items-center gap-2"><span class="mode-badge text-xs font-mono font-bold px-1.5 py-0.5 rounded ocean-btn-primary">B</span><span class="text-xs font-bold ocean-title">巨微觀雙表徵</span></div>
+              <div class="text-xs ocean-muted mt-0.5">巨觀現象對照微觀粒子（滲透、酵素、肺泡）</div>
+            </button>
+            <button type="button" class="mode-card w-full text-left p-2.5 rounded-xl bg-white border border-[#bae6fd] hover:border-[#0284c7] transition cursor-pointer" data-key="C">
+              <div class="flex items-center gap-2"><span class="mode-badge text-xs font-mono font-bold px-1.5 py-0.5 rounded ocean-badge">C</span><span class="text-xs font-bold ocean-title">現象＋圖表同步</span></div>
+              <div class="text-xs ocean-muted mt-0.5">動畫即時同步折線圖、長條圖或 DNA 柱狀圖</div>
+            </button>
+            <button type="button" class="mode-card w-full text-left p-2.5 rounded-xl bg-white border border-[#bae6fd] hover:border-[#0284c7] transition cursor-pointer" data-key="D">
+              <div class="flex items-center gap-2"><span class="mode-badge text-xs font-mono font-bold px-1.5 py-0.5 rounded ocean-badge">D</span><span class="text-xs font-bold ocean-title">多視角同步</span></div>
+              <div class="text-xs ocean-muted mt-0.5">整體循環路徑＋單一紅血球追蹤視角</div>
+            </button>
+          </div>
+
+          <!-- Dimension 2: Interaction Mechanisms -->
+          <div class="p-3 rounded-2xl ocean-card-teal space-y-2">
+            <div class="text-xs font-bold text-[#0d9488] border-b border-[#99f6e4] pb-1.5">面向二｜互動操作機制（動手操作）</div>
+            <div class="grid grid-cols-1 gap-2">
+              <button type="button" class="mode-card w-full text-left p-2 rounded-xl bg-white border border-[#99f6e4] hover:border-[#0d9488] transition cursor-pointer" data-key="A">
+                <div class="flex items-center gap-2"><span class="mode-badge text-xs font-mono font-bold px-1.5 py-0.5 rounded ocean-badge">A</span><span class="text-xs font-bold ocean-title">直接操縱</span></div>
+                <div class="text-xs ocean-muted">拖曳橫膈膜或物件看連續中間狀態</div>
+              </button>
+              <button type="button" class="mode-card w-full text-left p-2 rounded-xl bg-white border border-[#99f6e4] hover:border-[#0d9488] transition cursor-pointer" data-key="F">
+                <div class="flex items-center gap-2"><span class="mode-badge text-xs font-mono font-bold px-1.5 py-0.5 rounded ocean-badge">F</span><span class="text-xs font-bold ocean-title">時間尺度操控</span></div>
+                <div class="text-xs ocean-muted">播放、暫停、逐步前進、倒帶、倍速</div>
+              </button>
+              <button type="button" class="mode-card w-full text-left p-2 rounded-xl bg-white border border-[#99f6e4] hover:border-[#0d9488] transition cursor-pointer" data-key="G">
+                <div class="flex items-center gap-2"><span class="mode-badge text-xs font-mono font-bold px-1.5 py-0.5 rounded ocean-badge">G</span><span class="text-xs font-bold ocean-title">隨機大量重複</span></div>
+                <div class="text-xs ocean-muted">模擬 1 次 / 100 次對照統計機率</div>
+              </button>
+              <button type="button" class="mode-card w-full text-left p-2 rounded-xl bg-white border border-[#99f6e4] hover:border-[#0d9488] transition cursor-pointer" data-key="H">
+                <div class="flex items-center gap-2"><span class="mode-badge text-xs font-mono font-bold px-1.5 py-0.5 rounded ocean-badge">H</span><span class="text-xs font-bold ocean-title">組裝建構</span></div>
+                <div class="text-xs ocean-muted">拖放配子解棋盤方格或組二分檢索表</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Dimension 3: Pedagogy & Inquiry -->
+          <div class="p-3 rounded-2xl ocean-card space-y-2 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-[#0369a1] border-b border-[#bae6fd] pb-1.5">面向三｜教學與探究策略（想通概念）</div>
+              <button type="button" class="mode-card w-full text-left p-2.5 rounded-xl bg-white border border-[#bae6fd] hover:border-[#0284c7] transition cursor-pointer" data-key="E">
+                <div class="flex items-center gap-2"><span class="mode-badge text-xs font-mono font-bold px-1.5 py-0.5 rounded ocean-badge">E</span><span class="text-xs font-bold ocean-title">參數探究 ／ POE</span></div>
+                <div class="text-xs ocean-muted mt-0.5">先預測 → 操作驗證 → 解釋現象，搭配預設情境與重設鍵</div>
+              </button>
+              <div class="p-2.5 rounded-xl bg-white border border-[#bae6fd] text-xs space-y-1.5">
+                <div class="font-bold ocean-title">可自由搭配之教學策略：</div>
+                <div class="ocean-muted">• <strong>引導觀察</strong>：提示學生聚焦特定關鍵指標</div>
+                <div class="ocean-muted">• <strong>比較解釋</strong>：並列對照兩組條件（如低溫 vs. 高溫、有絲 vs. 減數）</div>
+                <div class="ocean-muted">• <strong>模型建構</strong>：讓學生檢視規則與簡化限制</div>
+              </div>
+            </div>
+            <div class="p-2 rounded-lg bg-[#e0f2fe] text-xs ocean-title font-medium">
+              原則：依學習目標挑選<strong>「表徵 × 操作 × 策略」</strong>，不必硬湊固定數量！
+            </div>
+          </div>
+        </div>
+
+        <div id="mode-detail" class="p-3.5 rounded-xl bg-[#e0f2fe] border border-[#7dd3fc] space-y-1">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span id="mode-detail-title" class="text-xs font-bold text-[#0369a1]">模式 A：直接操縱 — 解決「課本只有標準狀態，學生沒看過中間過程」</span>
-            <span id="mode-detail-ui" class="text-xs ocean-muted">介面要素：可拖曳物件、滑桿微調</span>
+            <span id="mode-detail-title" class="text-xs font-bold text-[#0369a1]">模式 B（科學表徵）：巨觀＋微觀雙表徵 — 解決「看得到的現象和看不到的粒子連不起來」</span>
+            <span id="mode-detail-ui" class="text-xs ocean-muted">介面要素：左右或子母畫面、放大鏡框住局部</span>
           </div>
-          <div id="mode-detail-prompt" class="text-xs sm:text-sm font-mono bg-white border border-[#bae6fd] rounded-lg px-3 py-2 ocean-title">
-            給 AI 提示詞關鍵句：「讓學生直接拖曳畫面上的○○，其他數值與圖形即時更新」
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== SLIDE 8: 步驟三(下) 繪圖技術與對照表 ==================== -->
-      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="步驟三（下）：前端技術選擇與概念對照" data-notes="提醒師培生：不要以為互動模擬都要畫 Canvas！格子卡片拖放類用純 HTML/CSS DOM 最輕量；構造與步驟動畫首選 SVG（AI 成功率高、好除錯）；大量隨機粒子或族群個體才用 Canvas 2D；需要圖表時請 AI 用原生 SVG/Canvas 繪製，確保離線可用。下一頁我們直接看三個真實成品！">
-        <div>
-          <div class="text-xs font-bold text-[#0284c7] mb-1">STEP 03-B｜技術選型與參考組合</div>
-          <h2 class="text-xl sm:text-2xl font-bold ocean-title">技術怎麼選？★★★ 概念建議架構速查</h2>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 my-4 items-start">
-          <div class="lg:col-span-5 space-y-2">
-            <div class="p-3 rounded-xl ocean-card-teal">
-              <div class="flex items-center justify-between">
-                <span class="text-xs sm:text-sm font-bold ocean-title">純 HTML / CSS DOM</span>
-                <span class="text-xs px-2 py-0.5 rounded-md ocean-badge-teal font-medium">最輕量拖放</span>
-              </div>
-              <p class="text-xs ocean-muted mt-1">適合格子、卡片拖放、分類與數據填答檢核（如<strong>棋盤方格</strong>、二分檢索表）。AI 生成最穩；離線用請免 CDN。</p>
-            </div>
-
-            <div class="p-3 rounded-xl ocean-card">
-              <div class="flex items-center justify-between">
-                <span class="text-xs sm:text-sm font-bold ocean-title">SVG（向量圖形）</span>
-                <span class="text-xs px-2 py-0.5 rounded-md ocean-btn-primary font-medium">繪圖新手首選</span>
-              </div>
-              <p class="text-xs ocean-muted mt-1">適合器官構造、路徑與步驟過場（<strong>細胞分裂</strong>、呼吸、循環、光合作用、食物網）。成功率高、最好除錯。</p>
-            </div>
-
-            <div class="p-3 rounded-xl ocean-card-teal">
-              <div class="flex items-center justify-between">
-                <span class="text-xs sm:text-sm font-bold ocean-title">Canvas 2D</span>
-                <span class="text-xs px-2 py-0.5 rounded-md ocean-badge-teal font-medium">大量粒子</span>
-              </div>
-              <p class="text-xs ocean-muted mt-1">適合數十～數百個移動粒子與連續碰撞（擴散滲透、<strong>酵素分子</strong>、天擇族群），平板依然順暢。</p>
-            </div>
-
-            <div class="p-3 rounded-xl ocean-card">
-              <div class="flex items-center justify-between">
-                <span class="text-xs sm:text-sm font-bold ocean-title">原生圖表（SVG / Canvas）</span>
-                <span class="text-xs px-2 py-0.5 rounded-md ocean-badge font-medium">搭 C / G 模式</span>
-              </div>
-              <p class="text-xs ocean-muted mt-1">活性曲線、血糖變化、遺傳長條圖、能量金字塔；免外部套件更穩定。Three.js (3D) 初學先跳過。</p>
-            </div>
-          </div>
-
-          <div class="lg:col-span-7 overflow-x-auto rounded-xl border border-[#bae6fd] bg-white">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr class="bg-[#e0f2fe] border-b border-[#bae6fd] ocean-title">
-                  <th class="p-2.5 font-bold">★★★ 生物單元</th>
-                  <th class="p-2.5 font-bold">主模式</th>
-                  <th class="p-2.5 font-bold">輔助模式</th>
-                  <th class="p-2.5 font-bold">建議技術</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-[#e0f2fe]">
-                <tr><td class="p-2 font-semibold ocean-title">1上 2-3 擴散滲透</td><td class="p-2">B 巨微觀</td><td class="p-2">E 參數探究</td><td class="p-2">Canvas 2D</td></tr>
-                <tr class="bg-[#f8fdff]"><td class="p-2 font-semibold ocean-title">1上 3-2 酵素活性</td><td class="p-2">E 參數探究</td><td class="p-2">B 巨微觀、C 圖表</td><td class="p-2">Canvas＋圖表</td></tr>
-                <tr><td class="p-2 font-semibold ocean-title">1上 3-3 光合作用</td><td class="p-2">E 參數探究</td><td class="p-2">B 巨微觀</td><td class="p-2">SVG</td></tr>
-                <tr class="bg-[#f8fdff]"><td class="p-2 font-semibold ocean-title">1上 4-2 血液循環</td><td class="p-2">F 時間操控</td><td class="p-2">A 直接操縱 / D 追蹤</td><td class="p-2">SVG</td></tr>
-                <tr><td class="p-2 font-semibold ocean-title">1上 6-2 呼吸氣壓</td><td class="p-2">A 直接操縱</td><td class="p-2">E 參數、C 數據</td><td class="p-2">SVG</td></tr>
-                <tr class="bg-[#f8fdff]"><td class="p-2 font-semibold ocean-title">1下 1-1 細胞分裂</td><td class="p-2">F 時間操控</td><td class="p-2">C 染色體圖表</td><td class="p-2">SVG</td></tr>
-                <tr><td class="p-2 font-semibold ocean-title">1下 2-1,2 孟德爾遺傳</td><td class="p-2">H 組裝 / G 重複</td><td class="p-2">A 拖曳 / C 圖表</td><td class="p-2">HTML/CSS 或 SVG</td></tr>
-                <tr class="bg-[#f8fdff]"><td class="p-2 font-semibold ocean-title">1下 3-1 天擇演化</td><td class="p-2">G 大量重複</td><td class="p-2">F 時間、C 直方圖</td><td class="p-2">Canvas＋圖表</td></tr>
-                <tr><td class="p-2 font-semibold ocean-title">1下 4-3,4 生態系</td><td class="p-2">E 參數探究</td><td class="p-2">C 金字塔/曲線</td><td class="p-2">SVG＋圖表</td></tr>
-              </tbody>
-            </table>
+          <div id="mode-detail-prompt" class="text-xs font-mono bg-white border border-[#bae6fd] rounded-lg px-3 py-1.5 ocean-title">
+            給 AI 提示詞關鍵句：「左邊顯示巨觀現象○○，右邊放大顯示微觀粒子○○，兩邊同步更新」
           </div>
         </div>
       </section>
 
-      <!-- ==================== SLIDE 9: 三大技術實際成品觀摩（3 欄並排） ==================== -->
-      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="實際成品觀摩：三大技術示範（HTML/CSS・SVG・Canvas）" data-notes="這頁用三張卡片並列對照三種技術的真實線上成品：① 棋盤方格（純 HTML/CSS 拖放）；② 細胞分裂（同頁並列有絲分裂與減數分裂，純 SVG＋CSS 過場＋goo 濾鏡，零外部套件）；③ PhET 氣體的擴散（SVG 介面＋WebGL Canvas 粒子）。課堂上也可同步開啟『減數分裂 Canvas 2D 對照版 (meiosis_canvas2d.html)』，讓師培生按 F12 並體驗加入 120 顆分子，直觀感受 SVG 與 Canvas 2D 的差異！">
+      <!-- ==================== SLIDE 10: 步驟三(下) 前端技術輔助參考 ＆ 三個 Canvas 辨析 ==================== -->
+      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="步驟三（下）：前端技術輔助參考與三個「Canvas」辨析" data-notes="【V2 重要定位調整】明確告訴師培生：前端網頁技術只是『輔助參考知識』，不是生物師培生的主要學習目標（不要被技術名詞嚇到！）。重點是幫大家分清楚三個名字都叫 Canvas 的東西：Gemini Canvas、ChatGPT Canvas 是 AI 工作介面，HTML5 Canvas 2D 才是網頁繪圖技術。同時不宣稱任何技術有最高 AI 生成成功率。">
         <div>
-          <div class="text-xs font-bold text-[#0d9488] mb-1">LIVE SHOWCASE｜真實成品觀摩 × 三大技術一次看懂</div>
-          <h2 class="text-xl sm:text-2xl font-bold ocean-title mb-1">課堂觀摩：純 HTML/CSS、純 SVG 與 Canvas 粒子示範</h2>
-          <p class="text-xs sm:text-sm ocean-muted">不同學習困難配不同技術：前兩項為王麗雅老師實際線上成品，第三項為國際 PhET 大量粒子標竿對照：</p>
+          <div class="text-xs font-bold text-[#0284c7] mb-1">STEP 03-B｜輔助參考知識（非主要評量目標）</div>
+          <h2 class="text-xl sm:text-2xl font-bold ocean-title mb-1">先分清三個「Canvas」× 常見前端技術特性速覽</h2>
+          <p class="text-xs sm:text-sm ocean-muted">師培生聚焦在<strong>科學模型與教學設計</strong>即可；了解以下技術差異有助於與 AI 溝通畫面需求：</p>
+        </div>
+
+        <!-- 3 Canvas Distinction -->
+        <div class="p-3.5 rounded-2xl bg-[#fff7ed] border border-[#fed7aa] my-3 space-y-2">
+          <div class="text-xs font-bold text-[#9a3412]">⚠️ 容易混淆的名詞辨析：三個「Canvas」完全不同！</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            <div class="p-2.5 rounded-xl bg-white border border-[#fed7aa]">
+              <div class="font-bold text-[#0284c7]">1. Gemini Canvas（工作介面）</div>
+              <div class="ocean-muted mt-0.5">Google Gemini 對話旁用來檢視、編輯與預覽程式碼的<strong>互動工作區</strong>。</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white border border-[#fed7aa]">
+              <div class="font-bold text-[#0d9488]">2. ChatGPT Canvas（工作介面）</div>
+              <div class="ocean-muted mt-0.5">ChatGPT 輔助編輯文件與程式碼、反覆迭代的<strong>工作區</strong>（非生成模擬之必要條件）。</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white border border-[#fed7aa]">
+              <div class="font-bold text-[#9a3412]">3. HTML5 Canvas 2D（繪圖技術）</div>
+              <div class="ocean-muted mt-0.5">網頁內建的<strong>像素繪圖 API（<code>&lt;canvas&gt;</code>）</strong>，用來繪製大量移動粒子與連續動態畫面。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Neutral Frontend Tech Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <div class="p-3.5 rounded-xl ocean-card-teal">
+            <div class="text-xs font-bold ocean-title mb-1">純 HTML / CSS DOM</div>
+            <p class="text-xs ocean-muted leading-relaxed">適合格子、卡片拖放、配對檢核與互動表單（如棋盤方格、二分檢索表）。離線單一檔建議免外部 CDN。</p>
+          </div>
+
+          <div class="p-3.5 rounded-xl ocean-card">
+            <div class="text-xs font-bold ocean-title mb-1">SVG（向量圖形）</div>
+            <p class="text-xs ocean-muted leading-relaxed">適合線條、器官構造、路徑標示、少量可拖曳物件與分段狀態過場（如細胞分裂、呼吸、循環、食物網）。</p>
+          </div>
+
+          <div class="p-3.5 rounded-xl ocean-card-teal">
+            <div class="text-xs font-bold ocean-title mb-1">HTML5 Canvas 2D</div>
+            <p class="text-xs ocean-muted leading-relaxed">適合同時繪製數十～數百顆移動粒子或族群個體的連續動畫（如擴散滲透、酵素分子、天擇個體模擬）。</p>
+          </div>
+
+          <div class="p-3.5 rounded-xl ocean-card">
+            <div class="text-xs font-bold ocean-title mb-1">原生圖表（SVG / Canvas）</div>
+            <p class="text-xs ocean-muted leading-relaxed">搭配模式 C、G 繪製折線圖、長條圖與金字塔；免依賴外部函式庫較易離線保存。Three.js (3D) 門檻較高可先略過。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 11: 三大技術與模型類型實際觀摩 ==================== -->
+      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="實際成品觀摩：不同模型類型與技術示範" data-notes="保留全部原始線上觀摩連結！帶師培生從『模型類型』與『前端技術』兩個角度一起看：① 棋盤方格是『互動建構工具（純 HTML/CSS）』；② 細胞分裂與新版減數分裂 Canvas 2D 對照版是『動態過程模型（SVG vs. HTML5 Canvas 2D）』；③ PhET 擴散是『參數驅動粒子模型（SVG＋Canvas）』。">
+        <div>
+          <div class="text-xs font-bold text-[#0d9488] mb-1">LIVE SHOWCASE｜真實成品觀摩（保留原線上示範與 V2 對照版）</div>
+          <h2 class="text-xl sm:text-2xl font-bold ocean-title mb-1">課堂觀摩：互動建構、動態過程與粒子模擬實例</h2>
+          <p class="text-xs sm:text-sm ocean-muted">觀察各作品如何配合生物概念特性選擇模型類型、表徵與技術（點擊按鈕可於新分頁開啟）：</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-4">
-          <!-- Demo 1: HTML/CSS -->
+          <!-- Demo 1: Punnett -->
           <div class="p-4 rounded-2xl ocean-card-teal flex flex-col justify-between space-y-3">
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-bold px-2 py-0.5 rounded-md ocean-badge-teal">示範 ①</span>
-                <span class="text-xs font-mono font-semibold text-[#0f766e]">純 HTML / CSS DOM</span>
+                <span class="text-xs font-mono font-semibold text-[#0f766e]">互動建構工具｜HTML/CSS</span>
               </div>
               <h3 class="text-base font-bold ocean-title">棋盤方格：親代配對練習</h3>
               <div class="text-xs space-y-1.5 ocean-muted leading-relaxed">
-                <div><strong class="ocean-title">對應模式：</strong>H 組裝建構 ＋ A 直接操縱</div>
-                <div><strong class="ocean-title">技術解析：</strong><code>&lt;svg&gt;</code> 與 <code>&lt;canvas&gt;</code> 皆為 0！以 CSS Grid 排 3×3 方格，Pointer 事件支援滑鼠與平板拖曳配子。</div>
-                <div><strong class="ocean-title">教學亮點：</strong>6 種親代組合 → 拖曳分離配子 → 組合 F1 判斷顯隱性 → 填寫基因型與表現型比例即時檢核。</div>
-                <div class="p-2 rounded-lg bg-white/85 border border-[#99f6e4] text-[#0f766e]">
-                  <strong>離線提醒：</strong>此版有載入 Tailwind CDN；離線單一檔改請 AI 寫在 <code>&lt;style&gt;</code> 即可。
-                </div>
+                <div><strong class="ocean-title">組合：</strong>操作 H 組裝建構 ＋ A 直接操縱 ＋ 即時檢核</div>
+                <div><strong class="ocean-title">技術觀察：</strong><code>&lt;svg&gt;</code> 與 <code>&lt;canvas&gt;</code> 皆為 0；CSS Grid 排版＋Pointer 支援平板拖曳配子。</div>
+                <div><strong class="ocean-title">教學觀察：</strong>6 種親代組合 → 拖曳分離配子 → 判斷顯隱性 → 比例填答驗證（屬練習型互動教材）。</div>
               </div>
             </div>
             <a href="https://sites.google.com/qzjh.kh.edu.tw/liya/%E7%94%9F%E6%AE%96%E9%81%BA%E5%82%B3/punnett" target="_blank" rel="noopener noreferrer" class="no-print text-center text-xs font-semibold px-3 py-2 rounded-lg ocean-btn-primary transition block">
@@ -830,21 +830,18 @@
             </a>
           </div>
 
-          <!-- Demo 2: SVG (Mitosis + Meiosis merged) -->
+          <!-- Demo 2: Cell Division SVG + Canvas 2D V2 -->
           <div class="p-4 rounded-2xl ocean-card flex flex-col justify-between space-y-3">
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-bold px-2 py-0.5 rounded-md ocean-badge">示範 ②</span>
-                <span class="text-xs font-mono font-semibold text-[#0284c7]">純 SVG ＋ CSS 過場</span>
+                <span class="text-xs font-mono font-semibold text-[#0284c7]">動態過程模型｜SVG vs. Canvas</span>
               </div>
               <h3 class="text-base font-bold ocean-title">細胞分裂（有絲 × 減數並列）</h3>
               <div class="text-xs space-y-1.5 ocean-muted leading-relaxed">
-                <div><strong class="ocean-title">對應模式：</strong>F 時間尺度操控（5～6 階段逐步／倒帶）</div>
-                <div><strong class="ocean-title">技術解析：</strong>100% 原生單一 HTML、<strong>0 外部套件</strong>！染色體用 SVG <code>&lt;use&gt;</code>＋CSS <code>transition</code>，細胞膜用 <code>&lt;filter id="goo"&gt;</code> 做出流體融合。</div>
-                <div><strong class="ocean-title">教學亮點：</strong>同頁左右並列 <code>AaBb</code> 有絲分裂（2 個 2n）與減數分裂（4 個 n 配子），直擊「減數分裂只分一次」迷思。</div>
-                <div class="p-2 rounded-lg bg-white/85 border border-[#bae6fd] text-[#0369a1]">
-                  <strong>對比活動：</strong>可同步開 <code>meiosis_canvas2d.html</code>，按 F12 比較 SVG 節點與 Canvas 單畫布差異！
-                </div>
+                <div><strong class="ocean-title">組合：</strong>操作 F 時間尺度操控 ＋ 比較解釋策略</div>
+                <div><strong class="ocean-title">原版 SVG：</strong>0 外部套件，以 SVG <code>&lt;use&gt;</code>＋CSS 過場＋<code>goo</code> 濾鏡呈現兩次分裂。</div>
+                <div><strong class="ocean-title">V2 對照版亮點：</strong>同步顯示單細胞染色體數／套數／DNA 相對含量、顏色圖例與模型簡化限制！</div>
               </div>
             </div>
             <div class="no-print space-y-1.5">
@@ -852,26 +849,23 @@
                 開啟 SVG 原版（有絲／減數）↗
               </a>
               <a href="./meiosis_canvas2d.html" target="_blank" rel="noopener noreferrer" class="text-center text-xs font-semibold px-3 py-1.5 rounded-lg ocean-btn-ghost transition block">
-                開啟 Canvas 2D 減數分裂對照版 ↗
+                開啟 Canvas 2D 減數分裂 V2 對照版 ↗
               </a>
             </div>
           </div>
 
-          <!-- Demo 3: Canvas (PhET Diffusion) -->
+          <!-- Demo 3: PhET Diffusion -->
           <div class="p-4 rounded-2xl ocean-card-teal flex flex-col justify-between space-y-3">
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-bold px-2 py-0.5 rounded-md ocean-badge-teal">示範 ③</span>
-                <span class="text-xs font-mono font-semibold text-[#0f766e]">Canvas 粒子對照</span>
+                <span class="text-xs font-mono font-semibold text-[#0f766e]">參數驅動模型｜Canvas 粒子</span>
               </div>
               <h3 class="text-base font-bold ocean-title">PhET「氣體的擴散」</h3>
               <div class="text-xs space-y-1.5 ocean-muted leading-relaxed">
-                <div><strong class="ocean-title">對應模式：</strong>B 巨微觀雙表徵 ＋ E 參數探究</div>
-                <div><strong class="ocean-title">技術解析：</strong>採「SVG 介面／容器 ＋ WebGL <code>&lt;canvas&gt;</code> 大量粒子」分層，高速碰撞上百顆紅藍粒子仍不卡頓。</div>
-                <div><strong class="ocean-title">教學亮點：</strong>可調粒子數、質量、半徑、溫度、移除分隔器並觀察質心與粒子流動率，破除「平衡就靜止」迷思。</div>
-                <div class="p-2 rounded-lg bg-white/85 border border-[#99f6e4] text-[#0f766e]">
-                  <strong>AI 實作轉換：</strong>師培生請 AI 寫單一 HTML 時，指定 <strong>Canvas 2D ＋ HTML 控制列</strong>即可重現！
-                </div>
+                <div><strong class="ocean-title">組合：</strong>表徵 B 巨微觀 ＋ C 數據 ＋ 策略 E 參數探究</div>
+                <div><strong class="ocean-title">技術觀察：</strong>採「SVG 介面／容器 ＋ WebGL <code>&lt;canvas&gt;</code> 大量粒子」分層，高速碰撞上百顆粒子仍流暢。</div>
+                <div><strong class="ocean-title">教學觀察：</strong>完整體現總粒子數守恆與平衡時雙向隨機運動，對照第 8 頁擴散模型設計表！</div>
               </div>
             </div>
             <a href="https://phet.colorado.edu/sims/html/diffusion/latest/diffusion_all.html?locale=zh_TW" target="_blank" rel="noopener noreferrer" class="no-print text-center text-xs font-semibold px-3 py-2 rounded-lg ocean-btn-primary transition block">
@@ -881,27 +875,27 @@
         </div>
 
         <div class="p-3 rounded-xl bg-[#e0f2fe] border border-[#7dd3fc] text-xs ocean-title">
-          <strong>選型一句話口訣：</strong>格子卡片拖放選 <strong>HTML/CSS</strong>（示範 ①）｜器官路徑與分段動畫選 <strong>SVG</strong>（示範 ②）｜大量隨機粒子碰撞選 <strong>Canvas 2D</strong>（示範 ③，完整提示詞見第 13 頁「酵素活性」）。
+          <strong>觀摩提問：</strong>對比示範 ①（互動建構工具）與示範 ②③（科學模擬），它們各自需要哪些「模型規則」與「限制說明」才不會誤導國中生？
         </div>
       </section>
 
-      <!-- ==================== SLIDE 11: 步驟四(上) Gemini / ChatGPT 操作與四原則 ==================== -->
-      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="步驟四（上）：Gemini 與 ChatGPT 操作重點（直接對話 vs. Canvas）" data-notes="【重點更新】提醒用 ChatGPT 的師培生：Canvas 並不是做動態模擬的必要條件！在 ChatGPT『直接對話』裡就能建立可即時操作的模擬（記得在結尾加上『請直接建立可操作的互動模擬，不要只提供程式碼或設計說明』），Canvas 則是適合後續直接改程式碼與反覆迭代的輔助介面。同時帶出科教核心觀念：先建科學模型，區分『示意動畫』與『科學模擬』！">
+      <!-- ==================== SLIDE 12: 步驟四(上) AI 工具實作重點 ==================== -->
+      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="步驟四（上）：Gemini 與 ChatGPT 實作操作與平台差異" data-notes="客觀說明不同 AI 平台、帳號與方案（免費／付費）的即時互動預覽能力與使用額度各有差異，不假設所有學員畫面都完全一樣！最重要備案：無論哪個平台，只要拿到完整單一 HTML 程式碼，存成 .html 用本機瀏覽器（Chrome / Safari / Edge）都能 100% 獨立測試。">
         <div>
-          <div class="text-xs font-bold text-[#0d9488] mb-1">STEP 04-A｜AI 工具實戰操作（第二節 00–25 分）</div>
-          <h2 class="text-xl sm:text-3xl font-bold ocean-title mb-2">用 Gemini 與 ChatGPT 建立動態模擬（直接對話 vs. Canvas）</h2>
+          <div class="text-xs font-bold text-[#0d9488] mb-1">STEP 04-A｜AI 工具實戰操作（第二節 00–15 分）</div>
+          <h2 class="text-xl sm:text-3xl font-bold ocean-title mb-2">用 Gemini 與 ChatGPT 建立模擬原型</h2>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-4">
           <div class="p-4 rounded-xl ocean-card space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-sm font-bold text-[#0284c7]">Gemini（Canvas 模式）</span>
-              <span class="text-xs px-2 py-0.5 rounded ocean-badge font-medium">即時預覽＋一鍵分享</span>
+              <span class="text-sm font-bold text-[#0284c7]">Gemini（Canvas 工作介面）</span>
+              <span class="text-xs px-2 py-0.5 rounded ocean-badge font-medium">視方案提供預覽</span>
             </div>
             <ul class="text-xs ocean-muted space-y-1.5 list-disc pl-4">
-              <li><strong class="ocean-title">開啟方式：</strong>輸入框點「＋」→「更多工具」→ <strong>Canvas</strong>，貼入提示詞產出單一 HTML。</li>
-              <li><strong class="ocean-title">預覽除錯：</strong>右上切換「程式碼 / 預覽」，空白時點「<strong>顯示主控台</strong>」複製錯誤訊息。</li>
-              <li><strong class="ocean-title">分享與存檔：</strong>可一鍵產生公開連結互評，或複製程式碼存成 <code>.html</code> 獨立部署。</li>
+              <li><strong class="ocean-title">操作路徑：</strong>輸入框「＋」→ 更多工具 → <strong>Canvas</strong>，貼入提示詞產出單一 HTML。</li>
+              <li><strong class="ocean-title">預覽與除錯：</strong>介面支援時可切換程式碼／預覽並看主控台錯誤訊息。</li>
+              <li><strong class="ocean-title">帳號差異提醒：</strong>不同帳號／免費方案額度與預覽穩定度可能不同；若無法預覽可直接複製程式碼存檔測試。</li>
             </ul>
           </div>
 
@@ -911,9 +905,9 @@
               <span class="text-xs px-2 py-0.5 rounded ocean-badge-teal font-medium">Canvas 非必要條件</span>
             </div>
             <ul class="text-xs ocean-muted space-y-1.5 list-disc pl-4">
-              <li><strong class="ocean-title">直接對話（快速原型首選）：</strong>可直接建立並<strong>即時互動操作</strong>動態模擬與調參數；結尾務必加「<strong>請直接建立可操作的互動模擬，不要只提供程式碼或設計說明</strong>」。</li>
-              <li><strong class="ocean-title">Canvas（輔助編輯介面）：</strong>互動預覽視環境而定，但最適合<strong>直接修改原始程式碼</strong>與反覆迭代開發。</li>
-              <li><strong class="ocean-title">帶進教室：</strong>兩者皆可輸出獨立教學網頁（<code>.html</code>），部署給學生用 iPad / Chromebook 操作。</li>
+              <li><strong class="ocean-title">直接對話：</strong>部分方案可在對話中直接建立可操作的動態模擬；結尾加「<strong>請直接建立可操作的互動模擬，不要只提供程式碼或設計說明</strong>」。</li>
+              <li><strong class="ocean-title">Canvas 介面：</strong>適合直接編輯原始程式碼與迭代；是否支援互動預覽<strong>視帳號方案與環境而定</strong>。</li>
+              <li><strong class="ocean-title">萬用備案：</strong>複製完整程式碼存成 <code>檔名.html</code>，用電腦瀏覽器打開（按 F12 看 Console）即可測試！</li>
             </ul>
           </div>
         </div>
@@ -923,30 +917,30 @@
           <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
             <div class="p-2.5 rounded-lg bg-white border border-[#bae6fd]">
               <div class="font-bold ocean-title mb-0.5">1. 先建模型、再做畫面</div>
-              <div class="ocean-muted">區分「示意動畫」與「科學模擬」，先定變因與規則再產出原型。</div>
+              <div class="ocean-muted">先填完 8 欄設計表，區分「示意動畫」與「科學模擬」。</div>
             </div>
             <div class="p-2.5 rounded-lg bg-white border border-[#bae6fd]">
               <div class="font-bold ocean-title mb-0.5">2. 一次列完修改點</div>
-              <div class="ocean-muted">測試完集中條列問題再修改，兼顧邏輯一致並省額度。</div>
+              <div class="ocean-muted">依測試表集中條列未通過項目再修，省額度也保一致性。</div>
             </div>
             <div class="p-2.5 rounded-lg bg-white border border-[#bae6fd]">
               <div class="font-bold ocean-title mb-0.5">3. 只改局部不重寫</div>
-              <div class="ocean-muted">下指令「只改某部分，其餘不要動」防越改越壞。</div>
+              <div class="ocean-muted">指令「只修正科學規則／某區塊，其餘不要更動」。</div>
             </div>
             <div class="p-2.5 rounded-lg bg-white border border-[#bae6fd]">
-              <div class="font-bold ocean-title mb-0.5">4. 極端條件科學把關</div>
-              <div class="ocean-muted">測試歸零、過高過低等極端參數，核對結果是否合乎科學。</div>
+              <div class="font-bold ocean-title mb-0.5">4. 預先預期再驗證</div>
+              <div class="ocean-muted">先寫科學預期結果，再測正常、極端、反向與重設條件。</div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== SLIDE 12: 步驟四(中) 提示詞模板結構 ==================== -->
-      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="步驟四（中）：初版提示詞模板結構（回報項目 4）" data-notes="【第一節 40–50 分】帶師培生認識這 8 塊提示詞積木，其中第 5 塊特別對齊自然科探究與實作的『操縱變因／控制變因／應變變因』，第 8 塊加上『明確標示模型簡化假設與限制』以及 ChatGPT 直接產出互動模擬的結尾關鍵句。強調：即使初稿不完整，也能先建立初步模型再透過對話逐步修正！">
+      <!-- ==================== SLIDE 13: 步驟四(中) 初版提示詞模板 ==================== -->
+      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="步驟四（中）：科學模型導向提示詞模板（回報項目 4）" data-notes="【第一節 38–50 分】V2 模板直接對應『8 欄科學模型設計表』＋『三面向模式組合』，並且取消強制硬套三變因——若是動態過程模型或互動建構工具，就填對應的階段轉換／檢核規則！點右上角可一鍵複製完整空白模板。">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div class="text-xs font-bold text-[#0284c7] mb-1">STEP 04-B｜對應回報項目 4（第一節 40–50 分）</div>
-            <h2 class="text-xl sm:text-2xl font-bold ocean-title">科學模擬提示詞模板：8 大結構積木</h2>
+            <div class="text-xs font-bold text-[#0284c7] mb-1">STEP 04-B｜對應回報項目 4（第一節 38–50 分）</div>
+            <h2 class="text-xl sm:text-2xl font-bold ocean-title">科學模型導向：初版提示詞 8 大積木</h2>
           </div>
           <button type="button" id="copy-template-a" class="no-print text-xs px-3.5 py-2 rounded-lg ocean-btn-primary font-medium transition cursor-pointer shadow-sm">
             複製空白提示詞模板
@@ -955,169 +949,168 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 my-4">
           <div class="p-3 rounded-xl ocean-card">
-            <div class="text-xs font-bold text-[#0284c7]">1. 角色與輸出規格</div>
-            <p class="text-xs ocean-muted mt-1">國中自然科互動模擬；單一 HTML 檔、免外部圖片與 CDN、支援 iPad / 平板觸控。</p>
+            <div class="text-xs font-bold text-[#0284c7]">1. 角色、模型類型與規格</div>
+            <p class="text-xs ocean-muted mt-1">寫明屬五大類型何者；單一 HTML 檔、免外部圖片與 CDN、支援平板觸控。</p>
           </div>
           <div class="p-3 rounded-xl ocean-card-teal">
-            <div class="text-xs font-bold text-[#0d9488]">2. 【主題、對象與目標】</div>
-            <p class="text-xs ocean-muted mt-1">寫明科學主題（章節）、適用對象（國一）與學生應理解的科學原理。</p>
+            <div class="text-xs font-bold text-[#0d9488]">2. 【主題、對象與目的】</div>
+            <p class="text-xs ocean-muted mt-1">單元章節、國一對象、學習目標及要破解的 1～2 個核心迷思。</p>
           </div>
           <div class="p-3 rounded-xl ocean-card">
-            <div class="text-xs font-bold text-[#0284c7]">3. 【要破解的迷思】</div>
-            <p class="text-xs ocean-muted mt-1">列出 1～2 個最核心的學生誤解，讓 AI 聚焦視覺對照與認知衝突。</p>
+            <div class="text-xs font-bold text-[#0284c7]">3. 【系統組成、變數與初值】</div>
+            <p class="text-xs ocean-muted mt-1">直接抄自 8 欄設計表：系統邊界、狀態變數（含歷程記憶）與初始條件。</p>
           </div>
           <div class="p-3 rounded-xl ocean-card-teal">
-            <div class="text-xs font-bold text-[#0d9488]">4. 【核心科學模型】</div>
-            <p class="text-xs ocean-muted mt-1">條列因果規律、邊界條件，並要求<strong>明確標示模型的簡化假設與限制</strong>。</p>
+            <div class="text-xs font-bold text-[#0d9488]">4. 【科學規則與守恆限制】</div>
+            <p class="text-xs ocean-muted mt-1">條列核心因果／階段／機率規則、守恆條件及極端與反向條件表現。</p>
           </div>
           <div class="p-3 rounded-xl ocean-card-teal">
-            <div class="text-xs font-bold text-[#0d9488]">5. 【互動模式與三變因】</div>
-            <p class="text-xs ocean-muted mt-1">寫明主／輔模式、<strong>操縱變因</strong>（2～4 個）、<strong>控制變因</strong>（固定條件）與<strong>應變變因</strong>。</p>
+            <div class="text-xs font-bold text-[#0d9488]">5. 【三面向互動架構】</div>
+            <p class="text-xs ocean-muted mt-1">自由組合：科學表徵（B/C/D）× 操作機制（A/F/G/H）× 探究策略（E／比較等）。</p>
           </div>
           <div class="p-3 rounded-xl ocean-card">
-            <div class="text-xs font-bold text-[#0284c7]">6. 【動態與數據呈現】</div>
-            <p class="text-xs ocean-muted mt-1">指定 HTML/CSS、SVG 或 Canvas 2D、粒子/模型動畫、即時數值與折線/長條圖。</p>
+            <div class="text-xs font-bold text-[#0284c7]">6. 【動態、數據與預設情境】</div>
+            <p class="text-xs ocean-muted mt-1">畫面配置、即時數值/圖表、2～4 個預設情境按鈕及播放／暫停／重設鍵。</p>
           </div>
           <div class="p-3 rounded-xl ocean-card-teal">
-            <div class="text-xs font-bold text-[#0d9488]">7. 【預設情境與控制鈕】</div>
-            <p class="text-xs ocean-muted mt-1">參數滑桿、2～4 個預設情境按鈕，以及播放、暫停、重設鍵。</p>
+            <div class="text-xs font-bold text-[#0d9488]">7. 【模型假設與課綱標示】</div>
+            <p class="text-xs ocean-muted mt-1">介面明確標註「<strong>教學模型簡化假設（非實驗數據）</strong>」與正體中文國中名詞。</p>
           </div>
           <div class="p-3 rounded-xl ocean-card">
-            <div class="text-xs font-bold text-[#0284c7]">8. 【POE、課綱與直出句】</div>
-            <p class="text-xs ocean-muted mt-1">繁體中文國中名詞、按鈕 ≥ 44px；加結尾句「<strong>請直接建立可操作的互動模擬，不要只提供程式碼或說明</strong>」。</p>
+            <div class="text-xs font-bold text-[#0284c7]">8. 【觸控與直出結尾句】</div>
+            <p class="text-xs ocean-muted mt-1">按鈕 ≥ 44px；加「<strong>請直接建立可操作的互動模擬，不要只提供程式碼或說明</strong>」。</p>
           </div>
         </div>
 
         <div class="p-3.5 rounded-xl bg-[#e0f2fe] border border-[#7dd3fc] text-xs ocean-title leading-relaxed">
-          <strong>科教核心提醒——區分「示意動畫」與「科學模擬」：</strong>前者只是播放預設現象；真正的<strong>科學模擬</strong>必須根據<strong>操縱變因、控制變因與科學模型規律</strong>動態計算出應變結果！（新手也可先簡述現象建立初步模型，再透過對話逐步修正。）
+          <strong>彈性原則：</strong>只有「參數驅動模型」才需明確區分操縱／控制／應變三變因；若是「動態過程模型（如細胞分裂）」或「互動建構工具（如棋盤方格）」，只需把階段轉換／檢核規則寫清楚即可！
         </div>
       </section>
 
-      <!-- ==================== SLIDE 13: 生物示範案例（酵素 ＆ 肺泡氣體交換雙範例切換） ==================== -->
-      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="國中生物提示詞示範：酵素活性 × 肺泡氣體交換" data-notes="這頁提供兩個國中生物提示詞示範，右上角可即時切換！範例 A（酵素活性）是詳細防錯規格版，把高溫不可逆與 POE 寫死；範例 B（人體肺泡的氣體交換）則是 ChatGPT 精簡三變因直出格式，清爽好上手，特別示範了操縱／控制／應變變因與結尾直出指令！">
+      <!-- ==================== SLIDE 14: V2 科學修正版示範（酵素 × 肺泡雙範例切換） ==================== -->
+      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="V2 修正版提示詞示範：酵素活性 × 肺泡氣體交換" data-notes="【V2 科學大修正頁！】帶師培生仔細看這兩份範例修改了哪些關鍵科學細節：① 酵素範例修正了受質與產物對應（唾液澱粉酶→澱粉；胃蛋白酶→蛋白質）、破除 50°C 瞬間完全變性、改為溫度×時間逐步失活並新增歷程記憶變數『有效酵素比例』；② 肺泡範例補充 O₂/CO₂ 雙向獨立擴散、分壓差 vs. 濃度差轉化、反向梯度反轉，以及『血液流速與單位血液交換量非簡單正比』！兩組都可一鍵複製。">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div class="text-xs font-bold text-[#0d9488] mb-1">WORKED EXAMPLES｜兩種風格的生物提示詞示範（點擊切換）</div>
-            <h2 id="demo-slide-heading" class="text-xl sm:text-2xl font-bold ocean-title">範例 A：1上 3-2 酵素活性（詳細防錯規格版）</h2>
+            <div class="text-xs font-bold text-[#0d9488] mb-1">REVISED EXAMPLES｜V2 科學嚴謹版提示詞示範（點擊切換）</div>
+            <h2 id="demo-slide-heading" class="text-xl sm:text-2xl font-bold ocean-title">範例 A：1上 3-2 酵素活性（V2 修正版）</h2>
           </div>
           <div class="flex flex-wrap items-center gap-1.5 no-print">
             <button type="button" data-demo="enzyme" class="demo-tab-btn text-xs px-2.5 py-1.5 rounded-lg ocean-btn-primary font-medium cursor-pointer">範例 A：酵素活性</button>
-            <button type="button" data-demo="alveoli" class="demo-tab-btn text-xs px-2.5 py-1.5 rounded-lg ocean-btn-ghost font-medium cursor-pointer">範例 B：肺泡氣體交換 (GPT)</button>
+            <button type="button" data-demo="alveoli" class="demo-tab-btn text-xs px-2.5 py-1.5 rounded-lg ocean-btn-ghost font-medium cursor-pointer">範例 B：肺泡氣體交換</button>
             <button type="button" id="copy-demo-prompt" class="text-xs px-3 py-1.5 rounded-lg ocean-btn-ghost font-semibold cursor-pointer">複製本範例提示詞</button>
           </div>
         </div>
 
-        <!-- Demo A: Enzyme Activity -->
-        <div id="demo-panel-enzyme" class="grid grid-cols-1 md:grid-cols-12 gap-4 my-4">
+        <!-- Demo A: Enzyme Activity (V2 Revised) -->
+        <div id="demo-panel-enzyme" class="grid grid-cols-1 md:grid-cols-12 gap-4 my-3.5">
           <div class="md:col-span-5 space-y-2.5">
             <div class="p-3.5 rounded-xl ocean-card">
-              <div class="text-xs font-bold text-[#0284c7] mb-1">鎖定三大迷思</div>
-              <ul class="text-xs ocean-muted space-y-1 list-disc pl-4">
-                <li>溫度越高反應速率一定越快</li>
-                <li>酵素反應完會被消耗變少</li>
-                <li>混淆「低溫暫停（可逆）」與「高溫變性（不可逆）」</li>
-              </ul>
+              <div class="text-xs font-bold text-[#0284c7] mb-1">類型與三面向組合</div>
+              <div class="text-xs ocean-muted space-y-1">
+                <div><strong class="ocean-title">模型類型：</strong>參數驅動模型（具歷程記憶狀態）</div>
+                <div><strong class="ocean-title">表徵：</strong>B 巨微觀雙表徵 ＋ C 理論／實際速率雙曲線</div>
+                <div><strong class="ocean-title">操作與策略：</strong>參數滑桿、情境鍵 ＋ E（POE 比較解釋）</div>
+              </div>
             </div>
 
             <div class="p-3.5 rounded-xl ocean-card-teal">
-              <div class="text-xs font-bold text-[#0d9488] mb-1">設計架構與三變因</div>
-              <div class="text-xs ocean-muted space-y-1">
-                <div><strong class="ocean-title">模式：</strong>主 E（參數探究/POE）＋ 輔 B（巨微觀）、C（圖表同步）</div>
-                <div><strong class="ocean-title">技術：</strong>Canvas 2D（碰撞變形）＋ 原生 SVG 曲線圖</div>
-                <div><strong class="ocean-title">操縱變因：</strong>溫度 (0–80°C)、pH (1–13)、酵素種類切換</div>
-                <div><strong class="ocean-title">控制／應變：</strong>固定酵素與初始澱粉數 → 觀察小分子糖生成速率</div>
-              </div>
+              <div class="text-xs font-bold text-[#0d9488] mb-1">必須同時區分的三個量</div>
+              <ul class="text-xs ocean-muted space-y-1 list-disc pl-4">
+                <li><strong class="ocean-title">理論瞬時活性曲線</strong>（100% 完整酵素之相對效率）</li>
+                <li><strong class="ocean-title">目前有效酵素比例（%）</strong>（受高溫與處理時間影響之歷程變數）</li>
+                <li><strong class="ocean-title">實際反應速率</strong>（＝ 理論活性 × 有效酵素比例 × 可用受質因子）</li>
+              </ul>
             </div>
           </div>
 
-          <div class="md:col-span-7 p-4 rounded-xl ocean-card space-y-2.5">
-            <div class="text-xs font-bold text-[#0284c7]">提示詞裡的關鍵防錯設計句</div>
-            <div class="space-y-2 text-xs font-mono leading-relaxed">
-              <div class="p-2.5 rounded-lg bg-white border border-[#bae6fd] ocean-title">
-                <strong>【酵素不消耗】</strong>分解澱粉成小分子糖後，酵素形狀與數量完全不變；上方即時數據卡刻意凸顯「酵素數量維持固定」。
+          <div class="md:col-span-7 p-4 rounded-xl ocean-card space-y-2">
+            <div class="text-xs font-bold text-[#0284c7]">V2 核心科學規則修正（寫入提示詞防失真）</div>
+            <div class="space-y-1.5 text-xs font-mono leading-relaxed">
+              <div class="p-2 rounded-lg bg-white border border-[#bae6fd] ocean-title">
+                <strong>【受質與產物專一對應】</strong>唾液澱粉酶（最適 pH≈7）作用於「澱粉 → 麥芽糖／小分子糖」；胃蛋白酶（最適 pH≈2）作用於「蛋白質 → 較小分子（胜肽／胺基酸）」，切換酵素時受質與圖例須同步切換！
               </div>
-              <div class="p-2.5 rounded-lg bg-white border border-[#bae6fd] ocean-title">
-                <strong>【不可逆變性規則】</strong>50°C 以上凹槽扭曲變形、速率歸零；即使拉回 37°C 仍無法恢復，須按「重置實驗」換新鮮酵素。
+              <div class="p-2 rounded-lg bg-white border border-[#bae6fd] ocean-title">
+                <strong>【低溫速率降低】</strong>低溫（0–10°C）為分子碰撞減緩使反應速率降低（非完全零活性），回溫後結構未毀故速率可恢復。
               </div>
-              <div class="p-2.5 rounded-lg bg-white border border-[#bae6fd] ocean-title">
-                <strong>【預設情境＋POE】</strong>提供「冰浴 5°C / 人體 37°C / 煮沸 75°C / 胃酸 pH 2」四鍵；POE 先預測「75°C 冷卻回 37°C 能否分解」。
+              <div class="p-2 rounded-lg bg-white border border-[#bae6fd] ocean-title">
+                <strong>【高溫時間累積失活】</strong>不把 50°C 設為所有酵素瞬間完全變性！超過最適溫後依「處理溫度 × 持續時間」逐步不可逆降低「有效酵素比例」（55°C 慢降、75°C 迅速下降），回溫不復原，按重設始歸 100%。
               </div>
-              <div class="p-2.5 rounded-lg bg-white border border-[#bae6fd] ocean-title">
-                <strong>【名詞與模型限制】</strong>只用國中課本詞彙，禁用高中名詞，並在畫面標註模型簡化假設。
+              <div class="p-2 rounded-lg bg-white border border-[#bae6fd] ocean-title">
+                <strong>【示意數據標示】</strong>所有失活速率係數與曲線均明確標註「教學模型假設示意，非真實實驗數據」。
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Demo B: Alveoli Gas Exchange (ChatGPT concise prompt style) -->
-        <div id="demo-panel-alveoli" class="hidden grid-cols-1 md:grid-cols-12 gap-4 my-4">
+        <!-- Demo B: Alveoli Gas Exchange (V2 Revised) -->
+        <div id="demo-panel-alveoli" class="hidden grid-cols-1 md:grid-cols-12 gap-4 my-3.5">
           <div class="md:col-span-5 space-y-2.5">
             <div class="p-3.5 rounded-xl ocean-card-teal">
-              <div class="text-xs font-bold text-[#0d9488] mb-1">適用情境：ChatGPT 直接對話快速建立原型</div>
+              <div class="text-xs font-bold text-[#0d9488] mb-1">雙層名詞轉化與模型架構</div>
               <ul class="text-xs ocean-muted space-y-1.5 list-disc pl-4">
-                <li>結構精簡、對準自然科<strong>「操縱／控制／應變」三變因</strong>。</li>
-                <li>主動要求畫面<strong>明確標示模型的簡化假設與限制</strong>。</li>
-                <li>結尾強制指示「<strong>請直接建立可操作的互動模擬，不要只提供程式碼或設計說明</strong>」，避免 AI 只給文字大綱！</li>
+                <li><strong class="ocean-title">教師科學模型依據：</strong>以肺泡與微血管間的<strong>氣體分壓差（ΔP<sub>O₂</sub>、ΔP<sub>CO₂</sub>）</strong>決定擴散方向與速率。</li>
+                <li><strong class="ocean-title">國中學生介面轉化：</strong>介面可簡化標示為「氣體濃度高低（分壓示意）」，並於說明欄註記此教學簡化。</li>
+                <li><strong class="ocean-title">獨立雙氣體規則：</strong>O<sub>2</sub> 與 CO<sub>2</sub> 各自依自身梯度擴散，互不寫死單一方向。</li>
               </ul>
             </div>
 
-            <div class="p-3.5 rounded-xl ocean-card">
-              <div class="text-xs font-bold text-[#0284c7] mb-1">對應模式與技術</div>
-              <div class="text-xs ocean-muted space-y-1">
-                <div><strong class="ocean-title">單元：</strong>1上 6-2 人體肺泡的氣體交換</div>
-                <div><strong class="ocean-title">模式：</strong>B 巨微觀雙表徵 ＋ C 數據折線圖 ＋ E 參數探究</div>
-                <div><strong class="ocean-title">技術：</strong>Canvas 2D（O₂ / CO₂ 雙色粒子擴散）＋ 原生折線圖</div>
-              </div>
+            <div class="p-3.5 rounded-xl bg-[#fff1f2] border border-[#fecdd3] text-xs space-y-1">
+              <div class="font-bold text-[#e11d48]">⚠️ 關鍵防錯：血液流速不可簡單設為正比！</div>
+              <p class="text-[#881337] leading-relaxed">
+                流速過快會縮短紅血球停留微血管的接觸時間，使<strong>單位體積血液氣體交換量可能下降</strong>；單位時間總交換量亦會隨高流速趨近飽和（受擴散限制）。
+              </p>
             </div>
           </div>
 
-          <div class="md:col-span-7 p-4 rounded-xl ocean-card-teal">
-            <div class="text-xs font-bold text-[#0f766e] mb-2">可直接貼入 ChatGPT / Gemini 的精簡示範提示詞</div>
-            <pre class="text-xs font-mono whitespace-pre-wrap bg-white border border-[#99f6e4] rounded-xl p-3 ocean-title leading-relaxed">我要製作一個國中自然科互動式動態模擬工具。
-- 主題：人體肺泡的氣體交換
-- 學習目標：理解氣體擴散方向與濃度差的關係。
-- 操縱變因：肺泡氧氣濃度、血液流速、肺泡壁厚度。
-- 控制變因：溫度、肺泡表面積。
-- 應變變因：氧氣與二氧化碳交換速率。
-- 動態呈現：以不同顏色粒子代表氧氣及二氧化碳，呈現其隨時間移動的過程。
-- 互動功能：參數滑桿、播放、暫停、重設。
-- 數據呈現：即時濃度數值及時間變化折線圖。
-- 科學要求：符合科學原理，明確標示模型的簡化假設與限制。
-- 介面要求：正體中文，適合國中生使用，支援 iPad 觸控操作。
-
-請直接建立可操作的互動模擬，不要只提供程式碼或設計說明。</pre>
+          <div class="md:col-span-7 p-4 rounded-xl ocean-card-teal space-y-2">
+            <div class="text-xs font-bold text-[#0f766e]">V2 肺泡氣體交換核心科學規則（點右上可複製完整提示詞）</div>
+            <div class="space-y-1.5 text-xs font-mono leading-relaxed">
+              <div class="p-2 rounded-lg bg-white border border-[#99f6e4] ocean-title">
+                <strong>【雙向獨立擴散與平衡】</strong>O<sub>2</sub> 與 CO<sub>2</sub> 各自依分壓差擴散；兩側相等時粒子仍雙向隨機移動，淨交換量為 0（動態平衡）。
+              </div>
+              <div class="p-2 rounded-lg bg-white border border-[#99f6e4] ocean-title">
+                <strong>【反向梯度檢驗】</strong>若刻意調低肺泡 O<sub>2</sub> 低於血液（或調高肺泡 CO<sub>2</sub> 高於血液），淨擴散方向必須自動反轉！
+              </div>
+              <div class="p-2 rounded-lg bg-white border border-[#99f6e4] ocean-title">
+                <strong>【交換面積與距離】</strong>交換速率與肺泡交換面積正相關、與肺泡壁厚度（擴散距離）反相關（固定溫度為控制條件）。
+              </div>
+              <div class="p-2 rounded-lg bg-white border border-[#99f6e4] ocean-title">
+                <strong>【流速非線性＋模型假設】</strong>同時區分「單位血液交換量」與「單位時間總交換量」，並標註所有數值為教學示意假設、非臨床數據。
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== SLIDE 12: 步驟四(下) 科學除錯與迭代 ==================== -->
-      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="步驟四（下）：AI 常見生物失真與除錯模板" data-notes="【第二節 00–25 分】巡堂時特別引導師培生檢查 AI 產出有沒有踩到這四個生物科學地雷！鼓勵他們把抓到的錯與修改提示詞記下來——這正是展現生物老師專業的亮點！">
+      <!-- ==================== SLIDE 15: 步驟四(下) AI 常見生物科學失真與除錯 ==================== -->
+      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="步驟四（下）：AI 常見生物科學失真與局部除錯模板" data-notes="【第二節 15–30 分】這些就是師培生實測 AI 成品時最常抓到的五大科學地雷！提醒他們：抓出這些科學錯誤並寫進測試與修正紀錄，正是展現生物教師專業價值的時刻。">
         <div>
-          <div class="text-xs font-bold text-[#0d9488] mb-1">STEP 04-C｜科學把關與迭代紀錄（第二節 00–25 分）</div>
-          <h2 class="text-xl sm:text-2xl font-bold ocean-title">抓出 AI 的「生物科學失真」＆ 除錯提示句</h2>
+          <div class="text-xs font-bold text-[#0d9488] mb-1">STEP 04-C｜科學把關與迭代修正（第二節 15–30 分）</div>
+          <h2 class="text-xl sm:text-2xl font-bold ocean-title">AI 常見「科學模型失真」地雷 ＆ 局部除錯句</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-4 my-4">
-          <div class="md:col-span-5 p-4 rounded-xl bg-[#fff1f2] border border-[#fecdd3] space-y-2.5">
-            <div class="text-xs font-bold text-[#e11d48]">AI 常見 4 大生物模擬地雷</div>
-            <ul class="text-xs text-[#475569] space-y-2 list-disc pl-4 leading-relaxed">
-              <li><strong class="text-[#881337]">假平衡：</strong>擴散達平衡後把粒子速度設成 0，強化了「平衡就靜止」的迷思。</li>
-              <li><strong class="text-[#881337]">會復活的變性酵素：</strong>只用數學公式算速率，把溫度從 80°C 拉回 37°C 酵素竟恢復活性。</li>
-              <li><strong class="text-[#881337]">動靜脈顏色誤導：</strong>把所有動脈都畫鮮紅色，忘了肺動脈流的是缺氧血。</li>
-              <li><strong class="text-[#881337]">名詞超綱或簡體字：</strong>跑出「酶促反應」「底物」「有絲分裂前期/中期」等非臺灣國中課本用語。</li>
+          <div class="md:col-span-5 p-4 rounded-xl bg-[#fff1f2] border border-[#fecdd3] space-y-2">
+            <div class="text-xs font-bold text-[#e11d48]">AI 常見 5 大生物模型失真</div>
+            <ul class="text-xs text-[#475569] space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li><strong class="text-[#881337]">假平衡：</strong>擴散達平衡後把粒子停住，強化「平衡即靜止」迷思。</li>
+              <li><strong class="text-[#881337]">酵素受質錯配／復活：</strong>切換胃蛋白酶卻仍分解澱粉；或高溫變性拉回 37°C 竟自動滿血復活。</li>
+              <li><strong class="text-[#881337]">寫死單向動畫：</strong>肺泡把氧氣寫死向右跑，反轉梯度時方向竟不會反轉；或流速與單位交換量寫成簡單正比。</li>
+              <li><strong class="text-[#881337]">分裂條數與 DNA 混淆：</strong>複製後把染色體條數誤乘 2，未區分姐妹染色分體。</li>
+              <li><strong class="text-[#881337]">冒充實驗數據／名詞超綱：</strong>未標示教學模型假設，或混入簡體字與高中術語。</li>
             </ul>
           </div>
 
           <div class="md:col-span-7 space-y-3">
             <div class="p-3.5 rounded-xl ocean-card space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold text-[#0284c7]">模板 B-1：局部修改與科學修正</span>
+                <span class="text-xs font-bold text-[#0284c7]">模板 B-1：局部科學修正（對應測試未通過項目）</span>
                 <button type="button" id="copy-debug-1" class="no-print text-xs px-2.5 py-1 rounded-md ocean-btn-ghost transition cursor-pointer">複製</button>
               </div>
-              <pre class="text-xs font-mono whitespace-pre-wrap ocean-title bg-white p-2.5 rounded-lg border border-[#bae6fd]">請只修改以下問題，其餘正常的版面與功能不要更動或重寫：
-1.【科學錯誤修正】目前（錯誤現象），請改為（正確規則）。
-2.【課本名詞修正】請將「○○」改為臺灣國中課本用語「△△」。
-3.【介面優化】請確保平板寬度下不遮擋，按鈕高度至少 44px。</pre>
+              <pre class="text-xs font-mono whitespace-pre-wrap ocean-title bg-white p-2.5 rounded-lg border border-[#bae6fd]">請只修改以下測試未通過的問題，其餘正常的版面與功能不要更動或重寫：
+1.【科學規則修正】在（測試條件）下，實際出現（錯誤現象），請依科學模型修正為（正確規則與守恆條件）。
+2.【名詞與假設標示】請將「○○」改為臺灣國中課本用語「△△」，並於介面標示本模型為教學假設示意。
+3.【重設與介面】請確保按重設鍵會一併還原歷程狀態變數，且平板按鈕高度 ≥ 44px。</pre>
             </div>
 
             <div class="p-3.5 rounded-xl ocean-card-teal space-y-2">
@@ -1125,83 +1118,160 @@
                 <span class="text-xs font-bold text-[#0d9488]">模板 B-2：預覽空白／主控台報錯除錯</span>
                 <button type="button" id="copy-debug-2" class="no-print text-xs px-2.5 py-1 rounded-md ocean-btn-ghost transition cursor-pointer">複製</button>
               </div>
-              <pre class="text-xs font-mono whitespace-pre-wrap ocean-title bg-white p-2.5 rounded-lg border border-[#99f6e4]">我在 Canvas 預覽時發生錯誤（畫面空白／點○○無反應），主控台錯誤訊息如下：「（貼上錯誤訊息）」。請修正 JavaScript 錯誤，不要更動原本畫面與其他功能。</pre>
+              <pre class="text-xs font-mono whitespace-pre-wrap ocean-title bg-white p-2.5 rounded-lg border border-[#99f6e4]">我在預覽／瀏覽器開啟時發生錯誤（畫面空白／點○○無反應），主控台錯誤訊息如下：「（貼上錯誤訊息）」。請修正 JavaScript 錯誤，不要更動原本科學模型與畫面設計。</pre>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== SLIDE 13: 步驟五 驗證與課堂落地 ==================== -->
-      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="步驟五：科學驗證、模型限制與課堂落地（回報項目 5）" data-notes="【第二節 25–35 分】請師培生下載成 .html 檔在瀏覽器測試，跑過這 5 項自檢清單。特別提醒『模型簡化與限制』：每個模型都有簡化，老師要在課堂上口頭帶學生看見模型與真實生物系統的差異。">
+      <!-- ==================== SLIDE 16 (NEW): 步驟五(上) 模型測試與驗證（測試案例紀錄表） ==================== -->
+      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="步驟五（上）：模型測試與驗證——可執行測試案例紀錄表" data-notes="【V2 核心強化頁！】把原本抽象的打勾自檢，升級成真正可執行的『測試案例紀錄表』！務必強調一個關鍵規定：師培生必須在『動手操作模擬前』就先根據科學概念填好『科學預期結果』，才不會看到 AI 畫什麼就事後合理化！">
         <div>
-          <div class="text-xs font-bold text-[#0284c7] mb-1">STEP 05｜對應回報項目 5（第二節 25–35 分）</div>
-          <h2 class="text-xl sm:text-3xl font-bold ocean-title mb-2">科學驗證、模型限制與課堂導入設計</h2>
+          <div class="text-xs font-bold text-[#0284c7] mb-1">STEP 05-A ★｜可執行的科學模型驗證（第二節 00–30 分）</div>
+          <h2 class="text-xl sm:text-2xl font-bold ocean-title mb-1">模型測試案例紀錄表：先寫「科學預期」，再操作驗證！</h2>
+          <p class="text-xs ocean-muted">每個成品至少完成以下 <strong>5 類測試</strong>（以下以「擴散作用／酵素模型」為填寫示範）：</p>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-[#bae6fd] bg-white my-3">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[#e0f2fe] border-b border-[#bae6fd] ocean-title">
+                <th class="p-2 font-bold w-24">測試類型</th>
+                <th class="p-2 font-bold">操作條件</th>
+                <th class="p-2 font-bold text-[#0369a1]">科學預期結果（操作前先填！）</th>
+                <th class="p-2 font-bold">實際結果</th>
+                <th class="p-2 font-bold w-14 text-center">通過</th>
+                <th class="p-2 font-bold">修正紀錄</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#e0f2fe]">
+              <tr>
+                <td class="p-2 font-bold text-[#0284c7]">1. 正常條件</td>
+                <td class="p-2">開啟隔板（左 80、右 0，25°C）</td>
+                <td class="p-2">粒子淨向右側移動，漸趨近左右各約 40 顆。</td>
+                <td class="p-2 ocean-muted">左右達 41:39</td>
+                <td class="p-2 text-center font-bold text-[#0d9488]">✓</td>
+                <td class="p-2 ocean-muted">無須修改</td>
+              </tr>
+              <tr class="bg-[#f8fdff]">
+                <td class="p-2 font-bold text-[#0d9488]">2. 極端條件</td>
+                <td class="p-2">酵素升溫至 75°C 持續 15 秒</td>
+                <td class="p-2">有效酵素比例隨時間驟降近 0%，不可負值或 NaN。</td>
+                <td class="p-2 text-[#e11d48]">初版瞬間歸 0</td>
+                <td class="p-2 text-center font-bold text-[#e11d48]">✗</td>
+                <td class="p-2">改為溫度×時間累積衰減</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-bold text-[#0284c7]">3. 反向／對照</td>
+                <td class="p-2">改右高左低；或 75°C vs. 5°C 回 37°C</td>
+                <td class="p-2">淨擴散反轉向左；5°C 回溫恢復、75°C 不復原。</td>
+                <td class="p-2 text-[#e11d48]">75°C 回溫復活</td>
+                <td class="p-2 text-center font-bold text-[#e11d48]">✗</td>
+                <td class="p-2">新增歷程變數有效酵素比例</td>
+              </tr>
+              <tr class="bg-[#f8fdff]">
+                <td class="p-2 font-bold text-[#0d9488]">4. 原理與守恆</td>
+                <td class="p-2">擴散達平衡後持續觀察 10 秒</td>
+                <td class="p-2">粒子仍持續雙向穿梭，且 N<sub>L</sub> + N<sub>R</sub> 恆等於 80。</td>
+                <td class="p-2 ocean-muted">持續隨機運動且守恆</td>
+                <td class="p-2 text-center font-bold text-[#0d9488]">✓</td>
+                <td class="p-2 ocean-muted">已通過</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-bold text-[#0284c7]">5. 重設與介面</td>
+                <td class="p-2">高溫失活後點「重設實驗」＋縮平板寬</td>
+                <td class="p-2">有效酵素比例歸 100%、圖表清空、按鈕 ≥ 44px 無重疊。</td>
+                <td class="p-2 text-[#e11d48]">曲線未清空</td>
+                <td class="p-2 text-center font-bold text-[#e11d48]">✗</td>
+                <td class="p-2">重設函式補清曲線陣列</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="p-3 rounded-xl bg-[#fff1f2] border border-[#fecdd3] text-xs text-[#881337]">
+          <strong>為什麼規定「操作前先寫預期結果」？</strong>這就像做科學實驗先寫假設——先寫下科學依據，才不會被 AI 看似合理的流暢動畫說服而漏抓科學 bug！
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 17: 步驟五(下) 模型限制與課堂導入 ==================== -->
+      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="步驟五（下）：模型簡化限制與課堂導入設計" data-notes="【第二節 30–38 分】通過核心科學測試後，引導師培生誠實檢視模型的教學簡化假設，並思考實際放在 45 分鐘國中生物課的哪一個環節、要搭配哪 1～2 個核心提問，以及未來教學研究的延伸可能。">
+        <div>
+          <div class="text-xs font-bold text-[#0284c7] mb-1">STEP 05-B｜科學本質（NOS）與課堂落地</div>
+          <h2 class="text-xl sm:text-3xl font-bold ocean-title mb-2">標示模型簡化限制 × 規劃課堂導入提問</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
-          <div class="p-4 rounded-xl ocean-card space-y-2.5">
-            <div class="text-sm font-bold text-[#0284c7]">成品交付前 5 項自檢清單</div>
-            <ul class="text-xs space-y-2 ocean-muted">
-              <li class="flex items-start gap-2"><span class="text-[#0d9488] font-bold">✓</span><span><strong class="ocean-title">科學與極端條件檢核：</strong>動態規則、曲線趨勢及極端條件（濃度歸 0、高溫不可逆、動態平衡、無光仍呼吸）皆無誤。</span></li>
-              <li class="flex items-start gap-2"><span class="text-[#0d9488] font-bold">✓</span><span><strong class="ocean-title">名詞正確性：</strong>全繁體中文、符合臺灣國中課本名詞、無超綱術語。</span></li>
-              <li class="flex items-start gap-2"><span class="text-[#0d9488] font-bold">✓</span><span><strong class="ocean-title">操作流暢度：</strong>滑桿、拖曳、預設情境、重置鍵皆正常；支援 iPad / Chromebook 觸控。</span></li>
-              <li class="flex items-start gap-2"><span class="text-[#0d9488] font-bold">✓</span><span><strong class="ocean-title">迷思對焦度：</strong>學生操作 1～3 分鐘內能直接看見靜態課本看不到的關鍵現象。</span></li>
-              <li class="flex items-start gap-2"><span class="text-[#0d9488] font-bold">✓</span><span><strong class="ocean-title">課堂可落地：</strong>明確知道何時用、用幾分鐘、老師要問哪 1～2 個關鍵問題。</span></li>
-            </ul>
-          </div>
-
           <div class="space-y-3">
-            <div class="p-4 rounded-xl ocean-card-teal space-y-1.5">
-              <div class="text-sm font-bold text-[#0d9488]">誠實標示「模型簡化與限制」＆ 進階延伸</div>
+            <div class="p-4 rounded-xl ocean-card-teal space-y-2">
+              <div class="text-sm font-bold text-[#0d9488]">誠實標示「模型簡化假設與限制」</div>
               <p class="text-xs ocean-muted leading-relaxed">
-                沒有模擬是 100% 真實生物系統（如 2D 平面粒子、縮放後的時間或分子比例）。建議直接請 AI 在畫面標示簡化假設，並在回報單寫出課堂口頭提醒重點。
+                所有數位模擬都是對真實生物系統的簡化（如 2D 平面、縮放後的分子數與時間尺度、教學示意係數而非實測實驗數據）。
               </p>
-              <p class="text-xs text-[#0f766e] bg-white/80 border border-[#99f6e4] rounded-lg px-2.5 py-1.5">
-                <strong>進階研究延伸：</strong>未來做探究／系統思考研究時，可請 AI 加入「操作歷程、參數變更、時間戳記與作答紀錄」蒐集學生學習資料！
-              </p>
+              <ul class="text-xs ocean-muted space-y-1 list-disc pl-4">
+                <li><strong class="ocean-title">介面端：</strong>在模擬角落或展開區明確標示模型假設。</li>
+                <li><strong class="ocean-title">教學端：</strong>在回報單寫明課堂上老師需口頭提醒學生「模型與真實世界的差異」。</li>
+              </ul>
             </div>
 
-            <div class="p-4 rounded-xl bg-[#e0f2fe] border border-[#bae6fd] space-y-1.5">
-              <div class="text-sm font-bold ocean-title">四種課堂導入時機參考</div>
-              <div class="grid grid-cols-2 gap-2 text-xs mt-1">
-                <div class="p-2 rounded-lg bg-white border border-[#bae6fd]"><strong>引起動機：</strong>用反直覺現象先猜再玩（5 分鐘）</div>
-                <div class="p-2 rounded-lg bg-white border border-[#bae6fd]"><strong>概念探究：</strong>小組控制變因填 POE 單（15 分鐘）</div>
-                <div class="p-2 rounded-lg bg-white border border-[#bae6fd]"><strong>迷思澄清：</strong>對準高錯題一鍵切換情境（8 分鐘）</div>
-                <div class="p-2 rounded-lg bg-white border border-[#bae6fd]"><strong>形成性評量：</strong>學生操作解釋現象背後的因果</div>
+            <div class="p-4 rounded-xl ocean-card space-y-1.5">
+              <div class="text-sm font-bold text-[#0284c7]">進階延伸：探究與系統思考研究資料蒐集</div>
+              <p class="text-xs ocean-muted leading-relaxed">
+                未來若用於教學行動研究或論文，可再請 AI 加入<strong>操作歷程、參數變更、時間戳記與作答紀錄</strong>匯出功能，追蹤學生的探究策略與概念轉變。
+              </p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#e0f2fe] border border-[#bae6fd] space-y-3">
+            <div class="text-sm font-bold ocean-title">四種國中課堂導入時機與設計範例</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-white border border-[#bae6fd]">
+                <div class="font-bold text-[#0284c7] mb-1">1. 引起動機（5 分鐘）</div>
+                <div class="ocean-muted">用反直覺現象（如 75°C 回溫、肺泡反向梯度）請學生先猜再操作。</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-[#bae6fd]">
+                <div class="font-bold text-[#0d9488] mb-1">2. 概念探究（15 分鐘）</div>
+                <div class="ocean-muted">小組搭配 POE 或比較學習單，有系統地測試條件並歸納規律。</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-[#bae6fd]">
+                <div class="font-bold text-[#0284c7] mb-1">3. 迷思澄清（8 分鐘）</div>
+                <div class="ocean-muted">對準會考高錯題，一鍵切換預設情境讓學生親眼驗證。</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-[#bae6fd]">
+                <div class="font-bold text-[#0d9488] mb-1">4. 形成性評量（5 分鐘）</div>
+                <div class="ocean-muted">請學生操作模擬並口頭／書面解釋現象背後的因果與限制。</div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== SLIDE 15 (NEW): 成品帶進教室的四種分享方式 ==================== -->
-      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="成品帶進教室：四階段教學分享方式" data-notes="這頁解答師培生最常問的實務問題：『單一 HTML 檔做好了，怎麼讓全班學生用平板打開？』用四階梯由易到難介紹：今天兩節課現場互評直接用 Lv.1 Gemini 一鍵分享最快；真正帶進國中教室，首選 Lv.2 Google 協作平台（就像老師的網站）或 Lv.3 GitHub Pages（全螢幕網址轉 QR code）；Lv.4 Vercel 留作進階選修。最後一定要強調最下方避雷提醒：別直接丟 Google 雲端硬碟讓學生開！">
+      <!-- ==================== SLIDE 18: 成品帶進教室的四種分享方式 ==================== -->
+      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="成品帶進教室：四階段教學分享方式" data-notes="由易到難介紹四個分享管道：今天現場互評可用 Lv.1 Gemini 公開連結（視帳號功能而定，或直接交換 .html）；正式給國中生平板操作，最推薦 Lv.2 Google 協作平台與 Lv.3 GitHub Pages；Lv.4 Vercel 留作進階選修。再次強調不要只丟 Google 雲端硬碟給學生開 .html！">
         <div>
-          <div class="text-xs font-bold text-[#0d9488] mb-1">DEPLOY &amp; SHARE｜讓全班平板都能打開（由易到難）</div>
-          <h2 class="text-xl sm:text-3xl font-bold ocean-title mb-1">成品運用於教學：四階段分享方式</h2>
-          <p class="text-xs sm:text-sm ocean-muted">從「今天課堂 10 秒快傳」到「建立個人生物數位教具庫」，依使用情境選擇最適合的發布管道：</p>
+          <div class="text-xs font-bold text-[#0d9488] mb-1">DEPLOY &amp; SHARE｜讓全班 iPad / Chromebook 都能打開</div>
+          <h2 class="text-xl sm:text-3xl font-bold ocean-title mb-1">成品運用於教學：四階段分享方式（由易到難）</h2>
+          <p class="text-xs sm:text-sm ocean-muted">從「課堂快速互評」到「建立個人生物數位教具庫」，依使用情境選擇發布管道：</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-4">
-          <!-- Lv.1 Gemini Canvas -->
           <div class="p-4 rounded-2xl ocean-card flex flex-col justify-between space-y-2.5">
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-1">
                 <span class="text-xs font-mono font-bold px-2 py-0.5 rounded-md ocean-btn-primary">Lv.1</span>
-                <span class="text-xs font-semibold text-[#0284c7]">現場最快</span>
+                <span class="text-xs font-semibold text-[#0284c7]">課堂快傳</span>
               </div>
               <h3 class="text-sm font-bold ocean-title">Gemini Canvas<br />一鍵分享</h3>
               <p class="text-xs ocean-muted leading-relaxed">
-                在 Canvas 右上角產生公開連結，10 秒就能貼給老師或同儕試玩，零設定門檻。
+                在支援的帳號下可快速產生公開連結，方便同儕試玩與課堂互評（若無此功能可直接分享 <code>.html</code> 檔）。
               </p>
             </div>
             <div class="pt-2 border-t border-[#bae6fd] text-xs space-y-1">
-              <div class="font-semibold ocean-title">適用：兩節課互評／交作業</div>
-              <div class="ocean-muted">提醒：對方會看到程式碼，正式給國中生用建議往右升級。</div>
+              <div class="font-semibold ocean-title">適用：師培課內互評</div>
+              <div class="ocean-muted">提醒：正式給國中生用建議往右升級獨立網頁。</div>
             </div>
           </div>
 
-          <!-- Lv.2 Google Sites -->
           <div class="p-4 rounded-2xl ocean-card-teal flex flex-col justify-between space-y-2.5">
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-1">
@@ -1210,16 +1280,15 @@
               </div>
               <h3 class="text-sm font-bold ocean-title">Google 協作平台<br />（Google Sites）</h3>
               <p class="text-xs ocean-muted leading-relaxed">
-                免新帳號！「插入 → 內嵌程式碼」貼上單一 HTML 立即上線，旁邊可搭學習單與 POE 提問。
+                免新帳號！「插入 → 內嵌程式碼」貼上單一 HTML 即上線，旁邊可搭學習單與 POE 提問。
               </p>
             </div>
             <div class="pt-2 border-t border-[#99f6e4] text-xs space-y-1">
               <div class="font-semibold ocean-title">適用：整合單元教學網站</div>
-              <div class="ocean-muted">典範：第 10 頁「麗雅的自然課」網站即採用此法！</div>
+              <div class="ocean-muted">典範：第 11 頁「麗雅的自然課」網站即採用此法！</div>
             </div>
           </div>
 
-          <!-- Lv.3 GitHub Pages -->
           <div class="p-4 rounded-2xl ocean-card flex flex-col justify-between space-y-2.5">
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-1">
@@ -1228,7 +1297,7 @@
               </div>
               <h3 class="text-sm font-bold ocean-title">GitHub Pages<br />（GitHub 網頁）</h3>
               <p class="text-xs ocean-muted leading-relaxed">
-                免費免信用卡，網頁直接拖曳上傳 <code>index.html</code> 並開 Pages，即得乾淨獨立網址。
+                免費免信用卡，網頁直接拖曳上傳 <code>index.html</code> 並開 Pages，即得乾淨全螢幕獨立網址。
               </p>
             </div>
             <div class="pt-2 border-t border-[#bae6fd] text-xs space-y-1">
@@ -1237,7 +1306,6 @@
             </div>
           </div>
 
-          <!-- Lv.4 Vercel -->
           <div class="p-4 rounded-2xl bg-[#f8fafc] border border-dashed border-[#94a3b8] flex flex-col justify-between space-y-2.5">
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-1">
@@ -1246,7 +1314,7 @@
               </div>
               <h3 class="text-sm font-bold ocean-title">Vercel<br />（自動雲端部署）</h3>
               <p class="text-xs ocean-muted leading-relaxed">
-                連動 GitHub 專案，程式碼更新即自動重新部署上線，支援大型現代網頁架構。
+                連動 GitHub 專案，程式碼更新即自動重新部署上線，支援大型現代網頁專案。
               </p>
             </div>
             <div class="pt-2 border-t border-[#cbd5e1] text-xs space-y-1">
@@ -1259,25 +1327,25 @@
         <div class="p-3.5 rounded-xl bg-[#fff1f2] border border-[#fecdd3] flex items-start gap-2.5 text-xs leading-relaxed">
           <span class="font-bold px-2 py-0.5 rounded bg-[#e11d48] text-white shrink-0 mt-0.5">避雷提醒</span>
           <p class="text-[#881337]">
-            <strong>不要只把 <code>.html</code> 檔上傳到 Google 雲端硬碟就丟連結給學生點開！</strong>平板或手機開 Drive 預覽常只會看到純文字程式碼而無法互動；請務必透過 <strong>Google 協作平台</strong>或 <strong>GitHub Pages</strong> 發布成正式網址，再轉成 QR code 或貼到 Google Classroom。
+            <strong>不要只把 <code>.html</code> 檔上傳到 Google 雲端硬碟就丟連結給學生點開！</strong>平板或手機開 Drive 預覽常只會顯示純文字程式碼而無法互動；請透過 <strong>Google 協作平台</strong>或 <strong>GitHub Pages</strong> 發布成正式網址，再轉成 QR code 或貼到 Google Classroom。
           </p>
         </div>
       </section>
 
-      <!-- ==================== SLIDE 16: 實作歷程回報單五大項目 ==================== -->
-      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="作業繳交說明：實作歷程回報單（5 大項目）" data-notes="提醒師培生回報單的五大繳交項目。課堂上先完成口頭微型分享，課後記得把完整的初版提示詞、除錯紀錄表、2～3 張操作截圖與教學提問補齊後繳交。">
+      <!-- ==================== SLIDE 19: 作業繳交說明（五大回報項目） ==================== -->
+      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="作業繳交說明：實作歷程回報單（5 大項目）" data-notes="維持五大核心回報項目架構，並把 V2 新增的『8 欄科學模型設計表』、『三面向設計架構』與『可執行測試案例紀錄表』自然納入，讓師培生在實作講義中可直接一鍵複製模板填寫。">
         <div>
-          <div class="text-xs font-bold text-[#0284c7] mb-1">DELIVERABLE｜作業繳交清單</div>
+          <div class="text-xs font-bold text-[#0284c7] mb-1">DELIVERABLE｜作業繳交清單（保留五大核心回報架構）</div>
           <h2 class="text-xl sm:text-3xl font-bold ocean-title mb-1">師培生「實作歷程回報單」五大必交項目</h2>
-          <p class="text-xs sm:text-sm ocean-muted">請依講義第四節模板完整填寫，並一併繳交 <code>.html</code> 成品檔案或分享連結：</p>
+          <p class="text-xs sm:text-sm ocean-muted">請依實作講義第四節模板完整填寫（支援一鍵複製），並附上 <code>.html</code> 檔案或發布連結：</p>
         </div>
 
         <div class="space-y-2.5 my-4">
           <div class="flex items-start gap-3 p-3 rounded-xl ocean-card">
             <span class="w-7 h-7 rounded-lg ocean-btn-primary text-xs font-bold flex items-center justify-center shrink-0">1</span>
             <div class="text-xs">
-              <div class="font-bold text-sm ocean-title">對科學概念的解析</div>
-              <div class="ocean-muted">核心概念拆解與因果關聯、先備知識、國中課綱邊界與名詞界定、程式需遵守的科學運作規則。</div>
+              <div class="font-bold text-sm ocean-title">對科學概念的解析（含 8 欄科學模型設計表）</div>
+              <div class="ocean-muted">核心概念、先備知識、課綱名詞界定、模型類型，及完整 <strong>8 欄科學模型設計表</strong>（目的、組成邊界、狀態變數、初值、規則、守恆限制、預期結果、簡化假設）。</div>
             </div>
           </div>
 
@@ -1292,16 +1360,16 @@
           <div class="flex items-start gap-3 p-3 rounded-xl ocean-card">
             <span class="w-7 h-7 rounded-lg ocean-btn-primary text-xs font-bold flex items-center justify-center shrink-0">3</span>
             <div class="text-xs">
-              <div class="font-bold text-sm ocean-title">選擇的設計架構</div>
-              <div class="ocean-muted">主模式＋輔助模式選擇與理由、繪圖技術選擇、操作／控制／應變變因、預設情境、畫面配置與 POE 鷹架。</div>
+              <div class="font-bold text-sm ocean-title">選擇的設計架構（三面向組合）</div>
+              <div class="ocean-muted">說明如何依學習需求組合<strong>科學表徵（B/C/D）× 操作機制（A/F/G/H）× 探究策略（E／觀察／比較／建模）</strong>、畫面配置與輔助技術備註。</div>
             </div>
           </div>
 
           <div class="flex items-start gap-3 p-3 rounded-xl ocean-card-teal">
             <span class="w-7 h-7 rounded-lg ocean-btn-primary text-xs font-bold flex items-center justify-center shrink-0">4</span>
             <div class="text-xs">
-              <div class="font-bold text-sm ocean-title">提供給 AI 的素材與提示詞</div>
-              <div class="ocean-muted">整理給 AI 的課本／科學素材摘要、初版完整提示詞，以及 1～3 輪「發現問題 → 修改提示詞 → 修正結果」除錯紀錄表。</div>
+              <div class="font-bold text-sm ocean-title">提供給 AI 的素材、提示詞與模型測試驗證紀錄</div>
+              <div class="ocean-muted">使用工具與素材摘要、初版完整提示詞，以及<strong>可執行測試案例紀錄表</strong>（先寫科學預期 → 測正常／極端／反向／守恆／重設 → 修正紀錄）。</div>
             </div>
           </div>
 
@@ -1309,48 +1377,55 @@
             <span class="w-7 h-7 rounded-lg ocean-btn-primary text-xs font-bold flex items-center justify-center shrink-0">5</span>
             <div class="text-xs">
               <div class="font-bold text-sm ocean-title">成品展示與說明</div>
-              <div class="ocean-muted"><code>.html</code> 檔／預覽連結、2～3 張操作截圖與圖說、3～5 步操作說明、科學正確性與模型限制評估、課堂提問與反思。</div>
+              <div class="ocean-muted"><code>.html</code> 檔／發布連結、2～3 張關鍵狀態截圖與圖說、操作步驟、科學正確性與模型限制評估、課堂提問與實作反思。</div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== SLIDE 15: 評量標準與微型發表 ==================== -->
-      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="自評／同儕互評標準與開始實作" data-notes="【第二節 35–50 分】最後微型展示時，可請同儕對照這五個向度給一句亮點回饋＋一句改進建議！因為這也是兩節課的測試課程，結束前也記得收集師培生對『時間節奏』與『提示詞模板好用度』的回饋。">
+      <!-- ==================== SLIDE 20: 評量規準（含核心科學正確性門檻） ==================== -->
+      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="評量規準（含核心科學正確性門檻）與開始實作" data-notes="【第二節 38–50 分】最後微型展示與互評時，請務必強調上方這條紅色的『核心科學正確性准用門檻』——只要核心科學模型存在明顯錯誤，不論介面多好看，都不能直接交給國中生使用！也別忘了收集大家對兩節課 V2 測試流程的回饋。">
         <div>
-          <div class="text-xs font-bold text-[#0d9488] mb-1">RUBRIC &amp; SHOWCASE｜評量標準與微型發表（第二節 35–50 分）</div>
-          <h2 class="text-xl sm:text-3xl font-bold ocean-title mb-1">自評與同儕互評標準（優良 3 分指標）</h2>
-          <p class="text-xs sm:text-sm ocean-muted">發表與繳交前請逐項自檢，也歡迎給予這場測試課程的操作回饋（完整 1–3 分量表見講義第五節）：</p>
+          <div class="text-xs font-bold text-[#0d9488] mb-1">RUBRIC &amp; QUALITY GATE｜評量規準與微型發表（第二節 38–50 分）</div>
+          <h2 class="text-xl sm:text-2xl font-bold ocean-title mb-2">自評與同儕互評規準（優良 3 分指標）</h2>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 my-5">
-          <div class="p-3.5 rounded-xl ocean-card">
-            <div class="text-xs font-bold text-[#0284c7] mb-1">1. 科學正確性</div>
-            <p class="text-xs ocean-muted leading-relaxed">動態規則與國中課綱名詞完全正確，且主動說明模型簡化限制。</p>
+        <!-- Mandatory Core Scientific Accuracy Gate -->
+        <div class="p-3.5 rounded-xl bg-[#fff1f2] border-2 border-[#e11d48] text-xs leading-relaxed">
+          <div class="font-bold text-[#be123c] text-sm mb-0.5">🛑 核心科學正確性准用門檻（必過條件）</div>
+          <p class="text-[#881337]">
+            <strong>若成品的核心科學模型存在明顯錯誤</strong>（如：平衡後粒子靜止、受質與酵素不配對、高溫失活拉回即復原、反向梯度不反轉、染色體套數或守恆錯誤），<strong>無論介面多美觀流暢，該成品皆不得直接認定為可供國中學生使用</strong>，須修正並重新通過測試案例後方可准用！
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 my-3.5">
+          <div class="p-3 rounded-xl ocean-card">
+            <div class="text-xs font-bold text-[#0284c7] mb-1">1. 科學模型正確性</div>
+            <p class="text-xs ocean-muted leading-relaxed">8 欄模型清晰，動態規則、守恆與課綱名詞皆正確，且主動標示簡化假設。</p>
           </div>
-          <div class="p-3.5 rounded-xl ocean-card-teal">
+          <div class="p-3 rounded-xl ocean-card-teal">
             <div class="text-xs font-bold text-[#0d9488] mb-1">2. 迷思對焦度</div>
-            <p class="text-xs ocean-muted leading-relaxed">精準切中靜態圖文限制與學生迷思，互動能製造認知衝突。</p>
+            <p class="text-xs ocean-muted leading-relaxed">精準切中課本靜態限制與學生迷思，互動能引發認知衝突。</p>
           </div>
-          <div class="p-3.5 rounded-xl ocean-card">
-            <div class="text-xs font-bold text-[#0284c7] mb-1">3. 架構可用性</div>
-            <p class="text-xs ocean-muted leading-relaxed">模式與技術選用合理，版面清晰、平板流暢，具預設情境與重置鍵。</p>
+          <div class="p-3 rounded-xl ocean-card">
+            <div class="text-xs font-bold text-[#0284c7] mb-1">3. 三面向架構</div>
+            <p class="text-xs ocean-muted leading-relaxed">表徵、操作與探究策略組合適切，版面清晰、平板觸控順暢。</p>
           </div>
-          <div class="p-3.5 rounded-xl ocean-card-teal">
-            <div class="text-xs font-bold text-[#0d9488] mb-1">4. 提示與迭代</div>
-            <p class="text-xs ocean-muted leading-relaxed">初版提示詞結構完整，能具體記錄抓錯與有效除錯的歷程。</p>
+          <div class="p-3 rounded-xl ocean-card-teal">
+            <div class="text-xs font-bold text-[#0d9488] mb-1">4. 測試與迭代</div>
+            <p class="text-xs ocean-muted leading-relaxed">操作前先寫科學預期，完成 5 類測試案例並有效抓錯修正。</p>
           </div>
-          <div class="p-3.5 rounded-xl ocean-card">
+          <div class="p-3 rounded-xl ocean-card">
             <div class="text-xs font-bold text-[#0284c7] mb-1">5. 教學轉化力</div>
-            <p class="text-xs ocean-muted leading-relaxed">展示清楚，具體規劃課堂導入時機、操作步驟與核心提問。</p>
+            <p class="text-xs ocean-muted leading-relaxed">具體規劃課堂導入時機、口頭提醒之模型限制與核心提問。</p>
           </div>
         </div>
 
-        <div class="p-5 rounded-2xl bg-[#e0f2fe] border border-[#7dd3fc] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div class="space-y-1">
-            <div class="text-base sm:text-lg font-bold ocean-title">準備好了嗎？開始我們的兩節課實戰！</div>
-            <div class="text-xs sm:text-sm ocean-muted">
-              生物教材教法 ・ 授課教師：王麗雅 ｜ 挑單元 → 完成步驟 1～3 藍圖 → Canvas 生成除錯 → 微型分享
+        <div class="p-4 rounded-2xl bg-[#e0f2fe] border border-[#7dd3fc] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div class="space-y-0.5">
+            <div class="text-base font-bold ocean-title">開始我們的兩節課實戰！</div>
+            <div class="text-xs ocean-muted">
+              生物教材教法 ・ 授課教師：王麗雅 ｜ 選題診斷 → 填 8 欄科學模型表 → 寫提詞與預期測試 → 生成驗證修正
             </div>
           </div>
           <div class="flex items-center gap-2 shrink-0 no-print">
@@ -1380,7 +1455,7 @@
 
   <!-- Bottom Controls -->
   <footer id="bottombar" class="sticky bottom-0 z-20 ocean-bar border-t px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 no-print">
-    <div class="text-xs ocean-muted truncate font-medium" id="slide-title-footer">1. 封面：用 AI 設計國中生物互動式數位模擬工具</div>
+    <div class="text-xs ocean-muted truncate font-medium" id="slide-title-footer">1. 封面：透過科學模型建構與驗證，用 AI 發展國中生物互動模擬</div>
     <div class="flex items-center gap-2 shrink-0">
       <span class="text-xs ocean-muted hidden md:inline">鍵盤 ← / → 翻頁・N 筆記・G 總覽</span>
       <button id="btn-prev" type="button" class="text-xs px-3 py-1.5 rounded-lg ocean-btn-ghost disabled:opacity-40 transition cursor-pointer">← 上一頁</button>
@@ -1392,7 +1467,7 @@
   <div id="overview-modal" class="hidden fixed inset-0 z-30 bg-[#0c4a6e]/40 backdrop-blur-sm p-4 sm:p-8 overflow-y-auto no-print">
     <div class="max-w-4xl mx-auto bg-white border border-[#bae6fd] rounded-2xl p-5 shadow-xl">
       <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#bae6fd]">
-        <h3 class="text-sm font-bold ocean-title">全部投影片總覽（共 18 頁，點擊跳轉）</h3>
+        <h3 class="text-sm font-bold ocean-title">全部投影片總覽（共 20 頁，點擊跳轉）</h3>
         <button id="btn-close-overview" type="button" class="text-xs px-2.5 py-1 rounded-md ocean-btn-ghost cursor-pointer">關閉 (Esc)</button>
       </div>
       <div id="overview-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
@@ -1524,7 +1599,7 @@
       }
     });
 
-    // Slide 4: Classroom countdown timer
+    // Slide 5: Classroom countdown timer
     let stageDefaultSec = 10 * 60;
     let remainingSec = stageDefaultSec;
     let timerInterval = null;
@@ -1588,7 +1663,7 @@
       updateTimerUI();
     });
 
-    // Slide 5: Topic tier filter
+    // Slide 6: Topic tier filter
     const tierBtns = document.querySelectorAll('.tier-btn');
     const gridHigh = document.getElementById('topic-grid-high');
     const gridOther = document.getElementById('topic-grid-other');
@@ -1602,29 +1677,25 @@
             : 'tier-btn text-xs px-2.5 py-1.5 rounded-lg ocean-btn-ghost font-medium cursor-pointer';
         });
         if (tier === 'high') {
-          gridHigh.classList.remove('hidden');
-          gridHigh.classList.add('grid');
-          gridOther.classList.add('hidden');
-          gridOther.classList.remove('grid');
+          gridHigh.classList.remove('hidden'); gridHigh.classList.add('grid');
+          gridOther.classList.add('hidden'); gridOther.classList.remove('grid');
         } else {
-          gridOther.classList.remove('hidden');
-          gridOther.classList.add('grid');
-          gridHigh.classList.add('hidden');
-          gridHigh.classList.remove('grid');
+          gridOther.classList.remove('hidden'); gridOther.classList.add('grid');
+          gridHigh.classList.add('hidden'); gridHigh.classList.remove('grid');
         }
       });
     });
 
-    // Slide 7: Interactive A-H modes
+    // Slide 9: Interactive A-H modes (reorganized by 3 dimensions)
     const modeData = {
-      A: { title: '模式 A：直接操縱 — 解決「課本只有標準狀態，學生沒看過中間過程」', ui: '介面要素：可拖曳物件、滑桿微調', prompt: '「讓學生直接拖曳畫面上的○○，其他數值與圖形即時更新」' },
-      B: { title: '模式 B：巨觀＋微觀雙表徵 — 解決「看得到的現象和看不到的粒子連不起來」', ui: '介面要素：左右或子母畫面、放大鏡框住局部', prompt: '「左邊顯示巨觀現象○○，右邊放大顯示微觀粒子○○，兩邊同步更新」' },
-      C: { title: '模式 C：現象＋圖表同步 — 解決「會背結論但看不懂座標圖」', ui: '介面要素：動畫旁即時繪製曲線，可暫停對照', prompt: '「動畫進行時同步畫出 ○-○ 圖，並標示目前操作點在曲線上的位置」' },
-      D: { title: '模式 D：多視角同步 — 解決「空間結構或路徑難以在腦中轉換」', ui: '介面要素：雙視窗對照（整體視角＋追蹤視角）', prompt: '「同時顯示整體路徑視角與單一追蹤視角的畫面，兩者同步連動」' },
-      E: { title: '模式 E：參數探究 / POE — 解決「不會控制變因，或以為多個變因同時亂影響」', ui: '介面要素：2～4 個變因、預測區、重置與預設情境鍵', prompt: '「先讓學生選擇預測，再操作變因驗證；提供重置鍵與 3 個預設情境按鈕」' },
-      F: { title: '模式 F：時間尺度操控 — 解決「過程太快（反射）或太慢（演化、分裂）看不清」', ui: '介面要素：播放、暫停、逐步、倒帶、倍速切換', prompt: '「提供播放、暫停、逐步前進與倒帶按鈕，並標示目前處於第幾階段」' },
-      G: { title: '模式 G：隨機與大量重複 — 解決「把機率當必然，或從單一個案下結論」', ui: '介面要素：模擬 1 次 / 100 次按鈕、累計長條圖', prompt: '「可點選隨機模擬 1 次或 100 次，累計結果畫成長條圖並與理論比例對照」' },
-      H: { title: '模式 H：組裝建構 — 解決「只會照圖死背，不懂元件之間的關聯」', ui: '介面要素：元件庫、拖放組裝、即時判定是否成立', prompt: '「學生可從元件庫拖出○○自行組裝，系統即時檢查是否正確並給予提示」' }
+      B: { title: '模式 B（科學表徵）：巨觀＋微觀雙表徵 — 解決「看得到的現象和看不到的粒子連不起來」', ui: '介面要素：左右或子母畫面、放大鏡框住局部', prompt: '「左邊顯示巨觀現象○○，右邊放大顯示微觀粒子○○，兩邊同步更新」' },
+      C: { title: '模式 C（科學表徵）：現象＋圖表同步 — 解決「會背結論但看不懂座標圖」', ui: '介面要素：動畫旁即時繪製折線圖、長條圖或柱狀指標，可暫停對照', prompt: '「動畫進行時同步畫出 ○-○ 圖，並標示目前操作點在曲線上的位置」' },
+      D: { title: '模式 D（科學表徵）：多視角同步 — 解決「空間結構或路徑難以在腦中轉換」', ui: '介面要素：雙視窗對照（整體視角＋追蹤視角）', prompt: '「同時顯示整體路徑視角與單一追蹤視角的畫面，兩者同步連動」' },
+      A: { title: '模式 A（互動操作）：直接操縱 — 解決「課本只有標準狀態，學生沒看過中間過程」', ui: '介面要素：可拖曳物件、即時連動回饋', prompt: '「讓學生直接拖曳畫面上的○○，其他數值與圖形即時更新」' },
+      F: { title: '模式 F（互動操作）：時間尺度操控 — 解決「過程太快（反射）或太慢（演化、分裂）看不清」', ui: '介面要素：播放、暫停、逐步前進、倒帶、倍速切換', prompt: '「提供播放、暫停、逐步前進與倒帶按鈕，並標示目前處於第幾階段」' },
+      G: { title: '模式 G（互動操作）：隨機與大量重複 — 解決「把機率當必然，或從單一個案下結論」', ui: '介面要素：模擬 1 次 / 100 次按鈕、累計統計長條圖', prompt: '「可點選隨機模擬 1 次或 100 次，累計結果畫成長條圖並與理論比例對照」' },
+      H: { title: '模式 H（互動操作）：組裝建構 — 解決「只會照圖死背，不懂元件間邏輯關聯」', ui: '介面要素：元件庫、拖放組裝、即時判定是否成立', prompt: '「學生可從元件庫拖出○○自行組裝，系統即時檢查是否正確並給予提示」' },
+      E: { title: '模式 E（教學與探究策略）：參數探究 / POE — 引導學生先預測、再驗證、後解釋', ui: '介面要素：預測欄、預設情境鍵、重設鍵（可搭引導觀察、比較解釋、模型建構）', prompt: '「先讓學生選擇預測，再操作驗證並寫下解釋；提供重設鍵與預設情境按鈕」' }
     };
 
     const modeCards = document.querySelectorAll('.mode-card');
@@ -1636,8 +1707,8 @@
           c.classList.toggle('selected', active);
           const badge = c.querySelector('.mode-badge');
           badge.className = active
-            ? 'mode-badge text-xs font-mono font-bold px-2 py-0.5 rounded ocean-btn-primary'
-            : 'mode-badge text-xs font-mono font-bold px-2 py-0.5 rounded ocean-badge';
+            ? 'mode-badge text-xs font-mono font-bold px-1.5 py-0.5 rounded ocean-btn-primary'
+            : 'mode-badge text-xs font-mono font-bold px-1.5 py-0.5 rounded ocean-badge';
         });
         const info = modeData[key];
         document.getElementById('mode-detail-title').textContent = info.title;
@@ -1646,102 +1717,115 @@
       });
     });
 
-    // Copy templates
-    const blankTemplate = `你是專精於臺灣國中自然科教學的互動模擬網頁設計師。請幫我製作一個「單一 HTML 檔」（所有 HTML、CSS、JavaScript 寫在同一個檔案中，不使用外部圖片、不載入外部 CDN 套件，支援 iPad / 平板瀏覽器觸控操作）。
+    // V2 Prompt Templates (Scientifically revised & aligned with 8-field model table)
+    const blankTemplate = `你是專精於臺灣國中自然科教學的互動模擬設計師。請幫我製作一個可於平板（iPad / Chromebook）與電腦瀏覽器操作的「單一 HTML 檔」（所有 HTML、CSS、JavaScript 寫在同一檔案中，不使用外部圖片或外部 CDN 套件）。
 
-【主題、對象與學習目標】
-國一生物（請填章節與單元名稱），適用對象為臺灣國中七年級學生；學習目標：（學生應理解的科學原理）。
+【模型類型與教學定位】
+- 類型：（動態過程模型／參數驅動模型／隨機機率模型／系統動態模型／互動建構工具）
+- 主題與對象：國一生物（請填章節與單元名稱），適用臺灣國中七年級學生。
+- 模型目的與要破解的迷思：（要協助學生理解什麼規律？破除哪 1～2 個迷思？）
 
-【要破解的學生迷思】
-（列出 1～2 個最核心的迷思）
+【科學模型設計（對應 8 欄科學模型設計表）】
+1. 系統組成與邊界：（系統內包含哪些物件／隔室？什麼屬於邊界？）
+2. 狀態變數：（會隨時間或操作改變的核心量，包含需保留歷程記憶的狀態）
+3. 初始條件：（啟動與重設時的起點數值與狀態）
+4. 科學運作規則：（條列核心因果／階段轉換／隨機抽樣／回饋規律；若為參數驅動模型再註明操縱、控制與應變變因）
+5. 守恆條件或限制條件：（不可違反之總量守恆、非負值限制、邊界上限）
+6. 預期結果（供驗證）：（正常條件、極端條件與反向／對照條件下各自應呈現的結果）
+7. 模型簡化假設：（請於模擬介面明確標示本模型的簡化假設與限制；所有示意係數與數據皆須標示為教學模型假設，不得冒充實驗數據）
 
-【核心科學模型與運作規則】
-1. 
-2. 
-3. 極端條件／邊界狀態時畫面應如何表現：
-4. 請在畫面明確標示本模型的簡化假設與限制。
+【三面向互動架構組合】
+- 科學表徵設計：（依需求挑選 B 巨微觀／C 圖表同步／D 多視角）
+- 互動操作機制：（依需求挑選 A 直接操縱／F 時間操控／G 大量重複／H 組裝建構）
+- 教學與探究策略：（依需求搭配 E 參數探究或 POE、引導觀察、比較解釋、模型建構）
 
-【互動模式與三變因】
-- 主模式與輔助模式：
-- 操縱變因（最多 2～4 個）：
-- 控制變因（維持固定的條件）：
-- 應變變因（即時觀察的現象、數值或圖表）：
-
-【畫面版面與繪圖技術】
-- 繪圖技術：（純 HTML/CSS、SVG 或 Canvas 2D；圖表請用原生 SVG/Canvas）
-- 版面配置：（適合橫式平板與電腦螢幕）
-- 視覺標示重點：
-
-【預設情境與操作按鈕】
-- 預設情境按鈕（2～4 個）：
-- 控制按鈕：（參數滑桿、播放／暫停、逐步／倒帶、重設鍵）
-
-【教學引導／POE 任務卡】
-1. 預測（Predict）：
-2. 觀察（Observe）：
-3. 解釋（Explain）：
-
-【課綱名詞與介面限制】
-- 嚴格使用臺灣國中生物課本名詞，全介面正體中文。
-- 所有按鈕與滑桿觸控高度至少 44px。
+【畫面配置、預設情境與介面限制】
+- 畫面與數據呈現：（動畫區、圖例、即時數值或圖表；圖表請用原生 SVG 或 HTML5 Canvas 2D 繪製）
+- 控制元件：（2～4 個預設情境按鈕、播放／暫停／重設鍵，且按重設須完整還原所有狀態變數）
+- 課綱與觸控規範：嚴格使用臺灣國中生物課本正體中文名詞，按鈕與滑桿觸控高度至少 44px。
 
 請直接建立可操作的互動模擬，不要只提供程式碼或設計說明。`;
 
-    const enzymePrompt = `你是專精於臺灣國中自然科教學的互動模擬網頁設計師。請幫我製作一個「單一 HTML 檔」（所有 HTML、CSS、JavaScript 寫在同一個檔案中，不使用外部圖片、不載入外部 CDN 套件，支援 iPad / 平板瀏覽器觸控操作）。
+    const enzymePrompt = `你是專精於臺灣國中自然科教學的互動模擬設計師。請幫我製作一個「單一 HTML 檔」（HTML、CSS、JavaScript 寫在同一檔，不使用外部圖片或外部 CDN，支援 iPad / 平板觸控操作）。
 
-【單元與對象】
-國一生物 1上 3-2 酵素（以唾液澱粉酶分解澱粉為例），適用對象為臺灣國中七年級學生。
+【模型類型與主題】
+- 類型：參數驅動模型（具歷程記憶狀態變數）
+- 主題：國一生物 1上 3-2 酵素（溫度、酸鹼性與處理時間對酵素催化反應的影響）
+- 模型目的與要破解的迷思：
+  1. 破除「溫度越高反應一定越快」與「50°C 瞬間全部變性」的過度簡化。
+  2. 區分「低溫使反應速率降低（回溫可恢復）」與「高溫隨處理溫度與時間逐步不可逆失活」。
+  3. 破除「酵素參與反應後被消耗」，並強調酵素對受質的專一性。
 
-【要破解的學生迷思】
-1. 學生以為「溫度越高，酵素反應速率一定越快」。
-2. 學生以為「酵素參與反應後會被消耗變少」。
-3. 學生容易混淆「低溫暫時無活性（可恢復）」與「高溫變性失去活性（不可逆）」。
+【科學模型設計】
+1. 系統組成與邊界：固定容積反應室，內含特定酵素分子、對應受質分子與分解後產物分子。
+2. 狀態變數：
+   - 剩餘受質數量、已生成產物數量、酵素總數（守恆不變）。
+   - 「有效酵素比例」（0%～100%，具歷程記憶之狀態變數，代表尚未熱變性之可用酵素比例）。
+   - 三個須在介面與圖表清楚區分的指標：① 理論瞬時活性曲線（假設 100% 完整酵素）、② 目前有效酵素比例（%）、③ 實際反應速率。
+3. 初始條件：反應室初始含 100% 有效酵素（10 個，形狀完整）與 40 個對應受質分子、產物 0 個；預設 37°C、最適 pH。
+4. 科學運作規則：
+   - 受質專一性嚴格對應：
+     * 選擇「唾液澱粉酶」（最適 pH 約 7、最適溫度約 37°C）時，受質為「澱粉」，分解產物為「麥芽糖／小分子糖」。
+     * 選擇「胃蛋白酶」（最適 pH 約 2、最適溫度約 37°C）時，受質為「蛋白質」，分解產物為「較小分子（胜肽／胺基酸）」。
+     * 切換酵素時，畫面中的受質形狀、顏色、圖例與計數器標籤必須同步切換，不得出現胃蛋白酶分解澱粉。
+   - 低溫效應（如 0°C～10°C）：分子平均動能下降、有效碰撞減少，使反應速率顯著降低（趨緩，並非完全零活性）；酵素結構未破壞，回溫至 37°C 後實際反應速率可恢復。
+   - 高溫失活效應（溫度 × 時間累積）：不將 50°C 設為瞬間 100% 變性的絕對門檻！當溫度高於最適溫度（如 > 42°C 起）開始出現熱失活，溫度越高、處理時間越長，不可逆變性速率越快（例如 55°C 持續一段時間使有效酵素比例逐步下降；75°C～80°C 則迅速下降）。已變性的酵素凹槽扭曲且不可逆，調回 37°C 時有效酵素比例維持受損後數值，須點選「重設實驗」換新酵素始歸 100%。
+   - 實際反應速率 ＝ 理論瞬時活性（依當前溫度與 pH）× 目前有效酵素比例 × 可用受質比例。
+5. 守恆與限制：酵素總數固定不變；受質減少量對應產物增加量；所有濃度與比例皆在合理非負範圍內。
+6. 模型簡化假設：介面明確標註「本模型之反應係數、最適曲線與失活速率皆為教學模型假設示意，非真實實驗量測數據；省略輔酶與複雜立體折疊細節」。
 
-【核心科學模型與運作規則】
-1. 酵素（具特定凹槽形狀）與澱粉分子碰撞結合後將澱粉分解為小分子糖；分解完成後酵素形狀與數量完全不變，可重複作用。
-2. 溫度（0°C～80°C，唾液澱粉酶最適 37°C）：0°C～10°C 分子極慢、活性近 0 但形狀正常，回溫至 37°C 可恢復；50°C 以上酵素凹槽扭曲變性、速率歸 0，且高溫變性不可逆，調回 37°C 仍無法恢復（須按重置換新酵素）。
-3. 酸鹼性（pH 1～13）：提供切換唾液酵素（最適 pH 7）與胃蛋白酵素（最適 pH 2）。
-4. 畫面明確標示模型的簡化假設與限制。
+【三面向互動架構】
+- 科學表徵：B 巨微觀粒子碰撞（Canvas 2D）＋ C 同步原生 SVG 圖表（並列顯示「理論活性曲線」、目前「有效酵素比例」與「實際反應速率」紅點）。
+- 操作機制：溫度滑桿（0–80°C）、pH 滑桿（1–13）、酵素切換鍵、預設情境鍵（「低溫 5°C」、「人體 37°C」、「中溫加熱 55°C」、「高溫 75°C」、「胃酸 pH 2」）、播放／暫停／重設實驗鍵。
+- 教學策略：E（POE 任務卡：比較 5°C 與 75°C 處理一段時間後拉回 37°C 的實際反應速率差異，並比較兩種酵素的受質與最適 pH）。
 
-【互動模式與三變因】
-主模式 E 參數探究/POE；輔助模式 B 巨微觀雙表徵、C 現象與圖表同步。操縱變因：溫度滑桿、pH 滑桿、酵素種類切換；控制變因：固定酵素數與初始澱粉數；應變變因：小分子糖生成數與即時反應速率曲線。
-
-【畫面版面與繪圖技術】
-Canvas 2D 繪製微觀粒子碰撞與形狀變化；原生 SVG 繪製右側活性曲線圖。預設情境鍵：「冰浴 5°C」、「人體 37°C」、「煮沸 75°C」、「胃酸 pH 2」＋播放/暫停、重置實驗。
-
-【教學引導／POE 任務卡】
-預測「75°C 煮沸後冷卻回 37°C 是否還能分解澱粉」→ 實際操作比較 75°C 回溫與 5°C 回溫差異 → 填寫解釋並附可展開重點提示。
-
-【課綱名詞與介面限制】
-只用臺灣國中課本名詞（酵素、澱粉、小分子糖、活性、變性），禁用高中名詞；正體中文；按鈕觸控高度至少 44px。
-
-請直接建立可操作的互動模擬，不要只提供程式碼或設計說明。`;
-
-    const alveoliPrompt = `我要製作一個國中自然科互動式動態模擬工具。
-
-- 主題：人體肺泡的氣體交換
-- 學習目標：理解氣體擴散方向與濃度差的關係。
-- 操縱變因：肺泡氧氣濃度、血液流速、肺泡壁厚度。
-- 控制變因：溫度、肺泡表面積。
-- 應變變因：氧氣與二氧化碳交換速率。
-- 動態呈現：以不同顏色粒子代表氧氣及二氧化碳，呈現其隨時間移動的過程。
-- 互動功能：參數滑桿、播放、暫停、重設。
-- 數據呈現：即時濃度數值及時間變化折線圖。
-- 科學要求：符合科學原理，明確標示模型的簡化假設與限制。
-- 介面要求：正體中文，適合國中生使用，支援 iPad 觸控操作。
+【課綱與觸控限制】
+全介面使用臺灣國中課本正體中文名詞，按鈕觸控高度至少 44px。
 
 請直接建立可操作的互動模擬，不要只提供程式碼或設計說明。`;
 
-    const debugPrompt1 = `請只修改以下幾個問題，其他已經正常的版面與功能都不要更動或重寫：
-1. 【科學錯誤修正】目前（描述錯誤現象），請修正為（描述正確規則）。
-2. 【課本名詞修正】請將畫面上的「○○」改成臺灣國中課本用語「△△」。
-3. 【介面操作優化】在平板寬度下（某元件）會被遮住／太小，請調整排版並確保按鈕高度至少 44px。`;
+    const alveoliPrompt = `你是專精於臺灣國中自然科教學的互動模擬設計師。請幫我製作一個「單一 HTML 檔」（HTML、CSS、JavaScript 寫在同一檔，不使用外部圖片或外部 CDN，支援 iPad / 平板觸控操作）。
 
-    const debugPrompt2 = `我在 Canvas 預覽時發生錯誤（畫面空白／點選○○按鈕沒反應），主控台顯示的錯誤訊息如下：
+【模型類型與主題】
+- 類型：參數驅動模型（雙氣體獨立擴散模型）
+- 主題：國一生物 1上 6-2 人體肺泡的氣體交換
+- 學習目標：理解氧氣（O₂）與二氧化碳（CO₂）各自依分壓差（國中介面示意為濃度差）進行擴散，並理解交換面積、肺泡壁厚度與血液流速對交換結果的影響。
+
+【科學模型設計】
+1. 系統組成與邊界：肺泡腔室、肺泡壁與微血管壁（擴散膜，具可調厚度與交換面積）、微血管血流通道；內含代表 O₂ 與 CO₂ 之不同顏色粒子。
+2. 狀態變數：肺泡側與血液側之 O₂ 與 CO₂ 分壓（國中介面簡化標示為「氣體濃度（分壓示意）」）、O₂ 與 CO₂ 各自之淨擴散方向與速率、單位體積血液氣體交換量、單位時間總交換量、接觸時間。
+3. 初始條件：標準靜息生理示意狀態——肺泡 O₂ 高於缺氧血、肺泡 CO₂ 低於缺氧血；溫度維持體溫 37°C（固定控制條件）。
+4. 科學運作規則：
+   - 雙氣體各自獨立擴散：
+     * O₂ 淨擴散方向由「肺泡 O₂ 分壓 − 血液 O₂ 分壓」決定（正常由肺泡 → 血液）。
+     * CO₂ 淨擴散方向由「血液 CO₂ 分壓 − 肺泡 CO₂ 分壓」決定（正常由血液 → 肺泡）。
+   - 動態平衡：當某氣體於肺泡與血液兩側分壓相等時，粒子仍持續雙向隨機穿梭，但淨交換量為 0。
+   - 反向梯度規則：若刻意調低肺泡 O₂（使其低於血液）或調高肺泡 CO₂（使其高於血液），該氣體之淨擴散方向與箭頭必須隨之反轉！
+   - 交換面積與擴散距離：交換速率與有效交換面積正相關、與肺泡壁厚度（擴散距離）反相關。
+   - 血液流速之正確非線性關係（嚴禁設為簡單正比）：提高流速會縮短紅血球停留在微血管的接觸時間——當流速過快（或肺泡壁過厚）時，血液來不及達到平衡，使「單位體積血液氣體交換量」下降；而「單位時間總交換量」在低流速時隨流速上升，但在高流速下會趨近飽和並受擴散能力限制。
+5. 守恆與限制：各氣體分壓／濃度與厚度、面積不得為負；按重設鍵須完整恢復初始狀態與清空折線圖。
+6. 模型簡化假設：介面明確標示「教師模型依據氣體分壓差設計，國中介面簡化為濃度示意；所有速率數值為教學模型示意假設，非臨床實驗數據；省略血紅素 S 型結合曲線與酸鹼波爾效應細節」。
+
+【三面向互動架構】
+- 科學表徵：B 巨微觀粒子擴散動畫（Canvas 2D，雙色呈現 O₂ 與 CO₂）＋ C 即時數值與原生時間變化折線圖（並列顯示單位血液交換量與單位時間總交換量）。
+- 操作機制：滑桿（肺泡 O₂、肺泡 CO₂、肺泡壁厚度、交換面積、血液流速）、預設情境鍵（「正常靜息」、「反向梯度測試」、「肺泡壁增厚／面積減少」、「高血流速測試」）、播放／暫停／重設鍵。
+- 教學策略：E（引導觀察與比較解釋：比較「正常」與「反向梯度」及「極高流速」下數值差異）。
+
+【課綱與觸控限制】
+全介面正體中文，按鈕觸控高度至少 44px，支援 iPad 觸控操作。
+
+請直接建立可操作的互動模擬，不要只提供程式碼或設計說明。`;
+
+    const debugPrompt1 = `請只修改以下測試未通過的問題，其餘正常的版面與功能不要更動或重寫：
+1. 【科學規則修正】在（測試條件）下，實際出現（錯誤現象），請依科學模型修正為（正確規則與守恆條件）。
+2. 【名詞與假設標示】請將「○○」改為臺灣國中課本用語「△△」，並於介面標示本模型為教學假設示意。
+3. 【重設與介面】請確保按重設鍵會一併還原歷程狀態變數，且平板按鈕高度 ≥ 44px。`;
+
+    const debugPrompt2 = `我在預覽／瀏覽器開啟時發生錯誤（畫面空白／點選○○無反應），主控台錯誤訊息如下：
 「（貼上主控台錯誤訊息）」
-請找出造成這個錯誤的 JavaScript 程式碼並直接修正，不要更動原本的畫面設計與其他功能。`;
+請修正 JavaScript 錯誤，不要更動原本科學模型與畫面設計。`;
 
-    // Slide 13: Demo A / Demo B interactive switcher
+    // Slide 14: Demo A / Demo B interactive switcher
     let activeDemoKey = 'enzyme';
     const demoTabBtns = document.querySelectorAll('.demo-tab-btn');
     const demoPanelEnzyme = document.getElementById('demo-panel-enzyme');
@@ -1757,30 +1841,26 @@ Canvas 2D 繪製微觀粒子碰撞與形狀變化；原生 SVG 繪製右側活�
             : 'demo-tab-btn text-xs px-2.5 py-1.5 rounded-lg ocean-btn-ghost font-medium cursor-pointer';
         });
         if (activeDemoKey === 'enzyme') {
-          demoHeading.textContent = '範例 A：1上 3-2 酵素活性（詳細防錯規格版）';
-          demoPanelEnzyme.classList.remove('hidden');
-          demoPanelEnzyme.classList.add('grid');
-          demoPanelAlveoli.classList.add('hidden');
-          demoPanelAlveoli.classList.remove('grid');
+          demoHeading.textContent = '範例 A：1上 3-2 酵素活性（V2 修正版）';
+          demoPanelEnzyme.classList.remove('hidden'); demoPanelEnzyme.classList.add('grid');
+          demoPanelAlveoli.classList.add('hidden'); demoPanelAlveoli.classList.remove('grid');
         } else {
-          demoHeading.textContent = '範例 B：人體肺泡的氣體交換（ChatGPT 精簡直出範例）';
-          demoPanelAlveoli.classList.remove('hidden');
-          demoPanelAlveoli.classList.add('grid');
-          demoPanelEnzyme.classList.add('hidden');
-          demoPanelEnzyme.classList.remove('grid');
+          demoHeading.textContent = '範例 B：1上 6-2 人體肺泡的氣體交換（V2 修正版）';
+          demoPanelAlveoli.classList.remove('hidden'); demoPanelAlveoli.classList.add('grid');
+          demoPanelEnzyme.classList.add('hidden'); demoPanelEnzyme.classList.remove('grid');
         }
       });
     });
 
-    document.getElementById('copy-template-a').addEventListener('click', () => copyText(blankTemplate, '已複製空白初版提示詞模板！'));
+    document.getElementById('copy-template-a').addEventListener('click', () => copyText(blankTemplate, '已複製 V2 科學模型空白提示詞模板！'));
     document.getElementById('copy-demo-prompt').addEventListener('click', () => {
       if (activeDemoKey === 'alveoli') {
-        copyText(alveoliPrompt, '已複製「人體肺泡氣體交換」ChatGPT 示範提示詞！');
+        copyText(alveoliPrompt, '已複製「肺泡氣體交換（V2 修正版）」提示詞！');
       } else {
-        copyText(enzymePrompt, '已複製「酵素活性」詳細示範提示詞！');
+        copyText(enzymePrompt, '已複製「酵素活性（V2 修正版）」提示詞！');
       }
     });
-    document.getElementById('copy-debug-1').addEventListener('click', () => copyText(debugPrompt1, '已複製局部修改提示詞！'));
+    document.getElementById('copy-debug-1').addEventListener('click', () => copyText(debugPrompt1, '已複製局部科學修正提示詞！'));
     document.getElementById('copy-debug-2').addEventListener('click', () => copyText(debugPrompt2, '已複製主控台除錯提示詞！'));
 
     buildOverview();

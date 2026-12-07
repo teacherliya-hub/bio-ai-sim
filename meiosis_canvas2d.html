@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>減數分裂模擬器 (Canvas 2D 對照版)</title>
+    <title>減數分裂模擬器 V2 (Canvas 2D 對照版)</title>
     <style>
         body {
             font-family: 'Segoe UI', 'Noto Sans TC', Tahoma, Geneva, Verdana, sans-serif;
@@ -13,16 +13,16 @@
             flex-direction: column;
             align-items: center;
             margin: 0;
-            padding: 18px 16px 28px;
+            padding: 16px 14px 28px;
             box-sizing: border-box;
             min-height: 100vh;
         }
 
         header {
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             text-align: center;
             width: 100%;
-            max-width: 800px;
+            max-width: 820px;
         }
 
         .title-row {
@@ -35,9 +35,9 @@
 
         h1 {
             margin: 0;
-            font-size: 24px;
+            font-size: 22px;
             letter-spacing: 1px;
-            color: #1e293b;
+            color: #0c4a6e;
         }
 
         .tech-badge {
@@ -51,26 +51,115 @@
         }
 
         @media (min-width: 600px) {
-            h1 { font-size: 28px; }
+            h1 { font-size: 26px; }
         }
 
-        /* 教學對比開關列（讓師培生體驗 Canvas 2D 特性） */
+        /* 關鍵生物狀態即時儀表板（染色體數、套數、DNA 相對含量、關鍵事件） */
+        #bio-metrics {
+            width: 100%;
+            max-width: 820px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        @media (min-width: 640px) {
+            #bio-metrics {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .metric-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 8px 10px;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        }
+
+        .metric-label {
+            font-size: 12px;
+            color: #475569;
+            font-weight: 600;
+        }
+
+        .metric-val {
+            font-size: 16px;
+            font-weight: 800;
+            color: #0c4a6e;
+            margin-top: 2px;
+        }
+
+        .metric-sub {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 1px;
+        }
+
+        .dna-bar-track {
+            width: 100%;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+
+        .dna-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0284c7, #0d9488);
+            border-radius: 999px;
+            transition: width 0.45s ease;
+        }
+
+        /* 關鍵事件區分條 */
+        #event-banner {
+            width: 100%;
+            max-width: 820px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .event-pill {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #f1f5f9;
+            color: #64748b;
+            border: 1px solid #cbd5e1;
+            transition: all 0.25s;
+        }
+
+        .event-pill.active-event {
+            background: #0284c7;
+            color: #ffffff;
+            border-color: #0284c7;
+        }
+
+        /* 教學對比開關列 */
         #demo-toolbar {
             width: 100%;
-            max-width: 800px;
+            max-width: 820px;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .toggle-chip {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 600;
             padding: 7px 12px;
             border-radius: 999px;
@@ -95,16 +184,22 @@
             border-color: #0284c7;
         }
 
+        .toggle-chip.warn-active {
+            background: #d97706;
+            color: #ffffff;
+            border-color: #b45309;
+        }
+
         #canvas-container {
             width: 100%;
-            max-width: 800px;
+            max-width: 820px;
             aspect-ratio: 4 / 3;
             background-color: #ffffff;
             border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.09);
             overflow: hidden;
             position: relative;
-            border: 1px solid #e5e7eb;
+            border: 1px solid #cbd5e1;
         }
 
         canvas#sim-canvas {
@@ -113,30 +208,92 @@
             display: block;
         }
 
+        /* 技術測試警示條（開啟 120 粒子時才顯示，明確杜絕生物誤解） */
+        #perf-warning {
+            display: none;
+            width: 100%;
+            max-width: 820px;
+            margin-top: 8px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: #fffbeb;
+            border: 1px solid #f59e0b;
+            color: #92400e;
+            font-size: 12px;
+            font-weight: 700;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        #perf-warning.show {
+            display: block;
+        }
+
+        /* 顏色與構造圖例 */
+        #legend-bar {
+            width: 100%;
+            max-width: 820px;
+            margin-top: 10px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 8px 12px;
+            box-sizing: border-box;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px 14px;
+            font-size: 12px;
+            color: #334155;
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .swatch {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .swatch-circle {
+            width: 11px;
+            height: 11px;
+            border-radius: 999px;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
         #instruction-box {
             width: 100%;
-            max-width: 800px;
+            max-width: 820px;
             background-color: #fef08a;
             color: #854d0e;
-            padding: 16px;
+            padding: 14px 16px;
             border-radius: 8px;
-            margin-top: 14px;
+            margin-top: 10px;
             font-weight: 800;
-            font-size: 1.08rem;
+            font-size: 1rem;
             text-align: center;
             box-sizing: border-box;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s;
+            line-height: 1.5;
         }
 
         #controls {
-            margin-top: 16px;
+            margin-top: 12px;
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
             gap: 10px;
             width: 100%;
-            max-width: 800px;
+            max-width: 820px;
         }
 
         #controls button {
@@ -144,20 +301,20 @@
             font-size: 1rem;
             cursor: pointer;
             border: none;
-            border-radius: 6px;
-            background-color: #3b82f6;
+            border-radius: 8px;
+            background-color: #0284c7;
             color: #ffffff;
             font-weight: bold;
             transition: background-color 0.2s, transform 0.1s;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 6px rgba(2, 132, 199, 0.16);
             flex: 1 1 auto;
             min-width: 100px;
             min-height: 44px;
         }
 
         #controls button:hover:not(:disabled) {
-            background-color: #2563eb;
-            transform: translateY(-2px);
+            background-color: #0369a1;
+            transform: translateY(-1px);
         }
 
         #controls button:disabled {
@@ -168,12 +325,38 @@
             transform: none;
         }
 
+        /* 模型簡化假設與限制（常駐清晰呈現） */
+        #model-limits {
+            width: 100%;
+            max-width: 820px;
+            margin-top: 14px;
+            background: #f0fdfa;
+            border: 1px solid #99f6e4;
+            border-radius: 12px;
+            padding: 12px 16px;
+            box-sizing: border-box;
+            font-size: 12px;
+            color: #134e4a;
+            line-height: 1.6;
+        }
+
+        #model-limits h2 {
+            margin: 0 0 6px;
+            font-size: 14px;
+            color: #0f766e;
+        }
+
+        #model-limits ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+
         /* 可展開的 SVG vs Canvas 2D 技術對照卡 */
         #compare-panel {
             display: none;
             width: 100%;
-            max-width: 800px;
-            margin-top: 16px;
+            max-width: 820px;
+            margin-top: 12px;
             background: #ffffff;
             border: 1px solid #bae6fd;
             border-radius: 12px;
@@ -188,14 +371,14 @@
 
         #compare-panel h2 {
             margin: 0 0 10px;
-            font-size: 16px;
+            font-size: 15px;
             color: #0c4a6e;
         }
 
         .compare-table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 13px;
+            font-size: 12px;
         }
 
         .compare-table th,
@@ -217,10 +400,10 @@
             margin: 10px 0 0;
             padding: 10px 12px;
             border-radius: 8px;
-            background: #f0fdfa;
-            border: 1px solid #99f6e4;
-            color: #115e59;
-            font-size: 13px;
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            color: #0c4a6e;
+            font-size: 12px;
             line-height: 1.55;
         }
     </style>
@@ -229,27 +412,72 @@
 
     <header>
         <div class="title-row">
-            <h1>🔬 減數分裂</h1>
-            <span class="tech-badge">Canvas 2D 純像素重製版（0 個 SVG）</span>
+            <h1>🔬 減數分裂模擬器（動態過程模型）</h1>
+            <span class="tech-badge">HTML5 Canvas 2D 對照版（0 個 SVG）</span>
         </div>
     </header>
 
-    <!-- 教學對比小工具：讓師培生直接觀察 Canvas 2D 與 SVG 的差異 -->
+    <!-- 關鍵生物事件進度條（明確區分三大事件） -->
+    <div id="event-banner" aria-label="減數分裂三大關鍵事件">
+        <span class="event-pill active-event" data-ev="prep">準備期（2n, 2C）</span>
+        <span class="event-pill" data-ev="dup">① 染色體複製（DNA 加倍）</span>
+        <span class="event-pill" data-ev="mi">② 第一次分裂：同源染色體分離</span>
+        <span class="event-pill" data-ev="mii">③ 第二次分裂：姐妹染色分體分離</span>
+    </div>
+
+    <!-- 同步量化狀態儀表板 -->
+    <div id="bio-metrics" aria-label="單一細胞染色體與 DNA 狀態指標">
+        <div class="metric-card">
+            <div class="metric-label">目前細胞數</div>
+            <div id="m-cells" class="metric-val">1 個母細胞</div>
+            <div id="m-cells-sub" class="metric-sub">尚未分裂</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-label">單一細胞染色體數</div>
+            <div id="m-chr" class="metric-val">4 條</div>
+            <div id="m-chr-sub" class="metric-sub">以中節（著絲點）計數</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-label">染色體套數</div>
+            <div id="m-ploidy" class="metric-val">2n（雙套）</div>
+            <div id="m-ploidy-sub" class="metric-sub">含 2 對同源染色體</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-label">單一細胞 DNA 相對含量</div>
+            <div id="m-dna" class="metric-val">2C（1×）</div>
+            <div class="dna-bar-track"><div id="m-dna-bar" class="dna-bar-fill" style="width: 50%;"></div></div>
+        </div>
+    </div>
+
+    <!-- 教學對比開關列 -->
     <div id="demo-toolbar">
         <button type="button" id="btn-hud" class="toggle-chip" aria-pressed="false">
-            📊 顯示逐幀重繪 HUD
+            📊 顯示 Canvas 逐幀重繪 HUD
         </button>
         <button type="button" id="btn-particles" class="toggle-chip" aria-pressed="false">
-            🫧 加入 120 顆微觀分子（體驗 Canvas 強項）
+            🧪 技術效能測試：疊加 120 顆隨機粒子（非生物機制）
         </button>
         <button type="button" id="btn-compare" class="toggle-chip" aria-pressed="false">
-            🔍 SVG vs. Canvas 2D 差異對照
+            🔍 SVG vs. HTML5 Canvas 2D 差異對照
         </button>
     </div>
 
     <div id="canvas-container">
-        <!-- 注意：整個畫面只有這一個 <canvas> 標籤，按 F12 檢查元件看不到個別染色體 DOM -->
         <canvas id="sim-canvas" width="800" height="600"></canvas>
+    </div>
+
+    <div id="perf-warning" role="alert">
+        ⚠️ 技術效能測試模式已開啟：畫面中 120 顆隨機移動粒子僅供師培生測試 HTML5 Canvas 2D 大量物件繪製效能，不具減數分裂之細胞生物學意義。
+    </div>
+
+    <!-- 染色體顏色與構造圖例 -->
+    <div id="legend-bar" aria-label="顏色與構造圖例">
+        <span class="legend-item"><span class="swatch" style="background:#164e9e;"></span>長染色體 <strong>A</strong>（父源示意）</span>
+        <span class="legend-item"><span class="swatch" style="background:#9e1616;"></span>長染色體 <strong>a</strong>（母源示意）</span>
+        <span class="legend-item"><span class="swatch" style="background:#3b82f6;"></span>短染色體 <strong>B</strong>（父源示意）</span>
+        <span class="legend-item"><span class="swatch" style="background:#ef4444;"></span>短染色體 <strong>b</strong>（母源示意）</span>
+        <span class="legend-item"><span class="swatch-circle" style="background:#ffffff;border:1.5px solid #64748b;"></span>中節（著絲點）</span>
+        <span class="legend-item"><span class="swatch-circle" style="background:rgba(56,189,248,0.2);border:1.5px solid #0ea5e9;"></span>核膜（實線完整／虛線破裂中）</span>
     </div>
 
     <div id="instruction-box">載入中...</div>
@@ -260,54 +488,74 @@
         <button id="btn-reset" type="button">重新開始</button>
     </div>
 
-    <section id="compare-panel" aria-label="SVG 與 Canvas 2D 技術差異對照">
-        <h2>🔍 同一支「減數分裂模擬器」：SVG 原版 vs. Canvas 2D 重製版差異</h2>
+    <!-- 模型簡化假設與限制（教學必備標示） -->
+    <section id="model-limits" aria-label="模型簡化假設與限制">
+        <h2>📌 模型簡化假設與教學限制（課堂提醒學生）</h2>
+        <ul>
+            <li><strong>染色體數簡化</strong>：本模型以 2 對同源染色體（<code>2n = 4</code>，基因型 <code>AaBb</code>）代表二倍體生物，並非人類體細胞的 23 對（46 條）。</li>
+            <li><strong>配子組合示意</strong>：State 2 呈現其中一種同源染色體排列方式（產生 <code>AB, AB, ab, ab</code>）；實際減數分裂時非同源染色體具<strong>自由配合</strong>（亦可產生 <code>Ab, Ab, aB, aB</code>），且本模型未呈現第一期同源染色體間的「互換」。</li>
+            <li><strong>構造與時間簡化</strong>：省略紡錘絲、中心體等細胞骨架構造，並以 2D 平面與 6 個離散階段示意連續進行的細胞分裂過程。</li>
+        </ul>
+    </section>
+
+    <section id="compare-panel" aria-label="SVG 與 HTML5 Canvas 2D 技術差異對照">
+        <h2>🔍 同一支「減數分裂模擬器」：SVG 原版 vs. HTML5 Canvas 2D 對照版</h2>
         <table class="compare-table">
             <thead>
                 <tr>
                     <th style="width: 18%;">比較項目</th>
-                    <th style="width: 41%;">原版 SVG（向量物件）</th>
-                    <th style="width: 41%;">本頁 Canvas 2D（像素畫布）</th>
+                    <th style="width: 41%;">原版 SVG（向量 DOM 物件）</th>
+                    <th style="width: 41%;">本頁 HTML5 Canvas 2D（像素畫布 API）</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
                     <td><strong>按 F12 檢查元素</strong></td>
-                    <td>看得到每一條染色體 <code>&lt;g id="chromosome-A"&gt;</code>、核膜與 4 個圓球節點。</td>
-                    <td>整個畫面只有<strong>唯一一個 <code>&lt;canvas&gt;</code></strong>，所有圖形都是畫上去的像素。</td>
+                    <td>看得到每一條染色體 <code>&lt;g id="chromosome-A"&gt;</code>、核膜與 4 個圓球 DOM 節點。</td>
+                    <td>整個畫面只有<strong>唯一一個 <code>&lt;canvas&gt;</code></strong>，所有圖形都是程式繪製上去的像素。</td>
                 </tr>
                 <tr>
-                    <td><strong>動畫寫法</strong></td>
-                    <td>只改目標座標，交給 CSS <code>transition: 1.8s</code> 自動補間，程式碼短、好除錯。</td>
-                    <td>必須手寫 <code>requestAnimationFrame</code> 迴圈，每秒 60 次清除畫布並計算每個座標補間值。</td>
+                    <td><strong>動畫與補間方式</strong></td>
+                    <td>更新目標屬性後，由 CSS <code>transition: 1.8s</code> 自動補間過場。</td>
+                    <td>需自行撰寫 <code>requestAnimationFrame</code> 迴圈，逐幀計算每個座標的補間值並清空重繪。</td>
                 </tr>
                 <tr>
                     <td><strong>細胞膜融合效果</strong></td>
-                    <td>用內建 SVG 濾鏡 <code>&lt;filter id="goo"&gt;</code> 一段標籤搞定。</td>
-                    <td>需建立離屏畫布（Offscreen Canvas）做模糊＋像素透明度門檻演算法重繪邊框。</td>
+                    <td>利用內建 SVG 濾鏡 <code>&lt;filter id="goo"&gt;</code> 宣告式呈現。</td>
+                    <td>需建立離屏畫布（Offscreen Canvas）執行模糊＋像素透明度門檻演算法描邊。</td>
                 </tr>
                 <tr>
-                    <td><strong>何時該選哪種？</strong></td>
-                    <td><strong>像細胞分裂這種少量構造與分段動畫</strong>，SVG 寫起來更簡單、AI 成功率最高！</td>
-                    <td>點上方「<strong>加入 120 顆微觀分子</strong>」感受一下：大量粒子隨機碰撞（擴散、酵素、天擇）就適合 Canvas 2D！</td>
+                    <td><strong>適用情境差異</strong></td>
+                    <td>適合構造清晰、物件數量較少、需要分段過場或路徑標示的動態過程模型。</td>
+                    <td>適合大量移動粒子或個體持續碰撞更新的場景（可開上方「技術效能測試」體驗大量物件繪製）。</td>
                 </tr>
             </tbody>
         </table>
         <p class="compare-tip">
-            <strong>💡 給師培生的觀察練習：</strong>先用預設畫面比較原版 SVG 與這份 Canvas 2D 的流暢度，再打開「顯示逐幀重繪 HUD」與「加入 120 顆微觀分子」，體會為什麼 <strong>1下 1-1 細胞分裂優先選 SVG，而 1上 2-3 擴散滲透與 1上 3-2 酵素優先選 Canvas 2D</strong>！
+            <strong>💡 給師培生的教學重點：</strong>技術選擇僅為輔助手段——先釐清本單元屬於「<strong>動態過程模型</strong>」，把「染色體複製 vs. 同源染色體分離 vs. 姐妹染色分體分離」與「條數／套數／DNA 相對含量」的科學規則寫對，比選哪種繪圖技術更重要！
         </p>
     </section>
 
     <script>
         // ============================================================
-        // 1. 狀態資料集（與原版 SVG meiosis.html 100% 相同）
+        // 1. 狀態資料集（完整對齊原版 6 階段，並擴充定量科學狀態）
         // ============================================================
         const LOGICAL_W = 800;
         const LOGICAL_H = 600;
 
         const stateData = [
             {   // State 0
-                infoText: "State 0: 準備期 (4條染色體, 基因型 AaBb)",
+                eventKey: "prep",
+                infoText: "State 0｜準備期：1 個母細胞含 4 條單條染色體（2 對同源染色體，基因型 AaBb，2n = 4，DNA = 2C）",
+                metrics: {
+                    cells: "1 個母細胞", cellsSub: "分裂前準備期",
+                    chr: "4 條", chrSub: "單條未複製（4 條染色分體）",
+                    ploidy: "2n（雙套）", ploidySub: "具同源染色體 A/a、B/b",
+                    dna: "2C（1×）", dnaPct: 50
+                },
+                cellBadges: [
+                    { x: 400, y: 542, text: "母細胞：2n = 4｜DNA 2C｜AaBb" }
+                ],
                 nucleus: { opacity: 1, scale: 0.85, dashed: false },
                 chrA: { x: 335, y: 245, rot: -25, spread: 0, splitDist: 0, rightOpacity: 0 },
                 chra: { x: 460, y: 240, rot: 35,  spread: 0, splitDist: 0, rightOpacity: 0 },
@@ -319,7 +567,17 @@
                 ]
             },
             {   // State 1
-                infoText: "State 1: 染色體複製 (DNA 數量加倍)",
+                eventKey: "dup",
+                infoText: "State 1｜① 染色體複製：DNA 加倍（2C → 4C），每條染色體含 2 條相連的姐妹染色分體，中節數不變故仍為 4 條（2n）",
+                metrics: {
+                    cells: "1 個母細胞", cellsSub: "核膜逐漸破裂（虛線）",
+                    chr: "4 條", chrSub: "含 8 條姐妹染色分體（中節仍 4 個）",
+                    ploidy: "2n（雙套）", ploidySub: "複製不改變套數",
+                    dna: "4C（2×）", dnaPct: 100
+                },
+                cellBadges: [
+                    { x: 400, y: 542, text: "複製後：仍為 2n = 4｜DNA 加倍為 4C" }
+                ],
                 nucleus: { opacity: 1, scale: 1.0, dashed: true },
                 chrA: { x: 335, y: 245, rot: -25, spread: 15, splitDist: 0, rightOpacity: 1 },
                 chra: { x: 460, y: 240, rot: 35,  spread: 15, splitDist: 0, rightOpacity: 1 },
@@ -331,7 +589,17 @@
                 ]
             },
             {   // State 2
-                infoText: "State 2: 第一次分裂 - 同源染色體配對並排列",
+                eventKey: "mi",
+                infoText: "State 2｜② 第一次減數分裂（配對排列）：同源染色體（A 與 a、B 與 b）成對排列於細胞中央，準備分離同源染色體",
+                metrics: {
+                    cells: "1 個細胞", cellsSub: "第一次減數分裂中期",
+                    chr: "4 條", chrSub: "2 對同源染色體成對排列",
+                    ploidy: "2n（雙套）", ploidySub: "同源染色體尚未分開",
+                    dna: "4C（2×）", dnaPct: 100
+                },
+                cellBadges: [
+                    { x: 400, y: 556, text: "第一次分裂配對：同源染色體成對排列（2n = 4｜4C）" }
+                ],
                 nucleus: { opacity: 0, scale: 1.1, dashed: true },
                 chrA: { x: 360, y: 200, rot: 0, spread: 15, splitDist: 0, rightOpacity: 1 },
                 chra: { x: 440, y: 200, rot: 0, spread: 15, splitDist: 0, rightOpacity: 1 },
@@ -343,7 +611,18 @@
                 ]
             },
             {   // State 3
-                infoText: "State 3: 第一次分裂 - 同源染色體分離 (等位基因 A/a 分離)",
+                eventKey: "mi",
+                infoText: "State 3｜② 第一次減數分裂（同源染色體分離）：同源染色體分離移向兩極（A 與 a 分離），注意此時姐妹染色分體仍相連！",
+                metrics: {
+                    cells: "1 個（分裂中）", cellsSub: "細胞質正水平拉長分裂",
+                    chr: "共 4 條（各極 2 條）", chrSub: "每條仍為複製狀態（X 型）",
+                    ploidy: "2n → 各極 n", ploidySub: "同源染色體正在分離",
+                    dna: "4C → 各極 2C", dnaPct: 100
+                },
+                cellBadges: [
+                    { x: 250, y: 560, text: "左極：A, B（2 條複製型）" },
+                    { x: 550, y: 560, text: "右極：a, b（2 條複製型）" }
+                ],
                 nucleus: { opacity: 0, scale: 1.1, dashed: true },
                 chrA: { x: 250, y: 200, rot: 0, spread: 15, splitDist: 0, rightOpacity: 1 },
                 chra: { x: 550, y: 200, rot: 0, spread: 15, splitDist: 0, rightOpacity: 1 },
@@ -355,7 +634,18 @@
                 ]
             },
             {   // State 4
-                infoText: "State 4: 第二次分裂準備 - 染色體再次排列 (此時已無同源染色體)",
+                eventKey: "mii",
+                infoText: "State 4｜③ 第二次減數分裂準備：已形成 2 個單套（n = 2, DNA = 2C）細胞且無同源染色體，染色體再次排列準備分離姐妹染色分體",
+                metrics: {
+                    cells: "2 個子細胞", cellsSub: "第一次減數分裂完成",
+                    chr: "每細胞 2 條", chrSub: "含 4 條姐妹染色分體",
+                    ploidy: "n（單套）", ploidySub: "已無成對同源染色體",
+                    dna: "每細胞 2C（1×）", dnaPct: 50
+                },
+                cellBadges: [
+                    { x: 230, y: 560, text: "左細胞：n = 2｜DNA 2C（AB）" },
+                    { x: 570, y: 560, text: "右細胞：n = 2｜DNA 2C（ab）" }
+                ],
                 nucleus: { opacity: 0, scale: 1.1, dashed: true },
                 chrA: { x: 200, y: 300, rot: 0, spread: 15, splitDist: 0, rightOpacity: 1 },
                 chrB: { x: 260, y: 300, rot: 0, spread: 15, splitDist: 0, rightOpacity: 1 },
@@ -367,7 +657,20 @@
                 ]
             },
             {   // State 5
-                infoText: "State 5: 分裂完成！產生 4 個單套 (n) 配子，基因型為 AB, AB, ab, ab",
+                eventKey: "mii",
+                infoText: "State 5｜③ 第二次減數分裂完成（姐妹染色分體分離）：產生 4 個單套（n = 2）配子，每配子 DNA 降至 1C（基因型示意：AB, AB, ab, ab）",
+                metrics: {
+                    cells: "4 個配子", cellsSub: "兩次分裂全部完成",
+                    chr: "每配子 2 條", chrSub: "單條未複製染色體",
+                    ploidy: "n（單套）", ploidySub: "染色體數減半（4 → 2）",
+                    dna: "每配子 1C（0.5×）", dnaPct: 25
+                },
+                cellBadges: [
+                    { x: 190, y: 34,  text: "配子 1：AB（n=2, 1C）" },
+                    { x: 190, y: 574, text: "配子 2：AB（n=2, 1C）" },
+                    { x: 610, y: 34,  text: "配子 3：ab（n=2, 1C）" },
+                    { x: 610, y: 574, text: "配子 4：ab（n=2, 1C）" }
+                ],
                 nucleus: { opacity: 0, scale: 1.1, dashed: true },
                 chrA: { x: 160, y: 300, rot: 0, spread: 0, splitDist: 140, rightOpacity: 1 },
                 chrB: { x: 220, y: 300, rot: 0, spread: 0, splitDist: 140, rightOpacity: 1 },
@@ -388,12 +691,11 @@
         ];
 
         // ============================================================
-        // 2. Canvas 2D 初始化（高 DPI 銳利繪製 ＋ 離屏 Gooey 濾鏡畫布）
+        // 2. Canvas 2D 初始化（高 DPI ＋ 離屏 Gooey 融合畫布）
         // ============================================================
         const canvas = document.getElementById('sim-canvas');
         const ctx = canvas.getContext('2d');
 
-        // 支援高解析度螢幕（Retina / 平板），維持 800×600 邏輯座標
         function setupCanvasDPI() {
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
             canvas.width = LOGICAL_W * dpr;
@@ -406,7 +708,6 @@
             if (typeof requestDraw === 'function') requestDraw();
         });
 
-        // 離屏畫布（半解析度 400×300，兼顧平板 60 FPS 流暢度與平滑抗鋸齒邊框）
         const GOO_SCALE = 0.5;
         const GOO_W = LOGICAL_W * GOO_SCALE;
         const GOO_H = LOGICAL_H * GOO_SCALE;
@@ -421,7 +722,6 @@
         blurCanvas.height = GOO_H;
         const blurCtx = blurCanvas.getContext('2d', { willReadFrequently: true });
 
-        // 偵測瀏覽器是否支援 ctx.filter（不支援時自動改用純 JS 盒狀模糊）
         const supportsCtxFilter = (() => {
             try {
                 blurCtx.filter = 'blur(4px)';
@@ -434,7 +734,7 @@
         })();
 
         // ============================================================
-        // 3. 補間動畫系統（取代 SVG 的 CSS transition）
+        // 3. 補間動畫與技術測試狀態
         // ============================================================
         function cloneState(s) {
             return {
@@ -454,11 +754,10 @@
         let animStartTime = 0;
         let isAnimating = false;
 
-        const DURATION_MAIN = 1800;    // 對應 SVG 1.8s
-        const DURATION_NUCLEUS = 400;  // 對應 SVG 0.4s
-        const DURATION_OPACITY = 500;  // 對應 SVG 0.5s
+        const DURATION_MAIN = 1800;
+        const DURATION_NUCLEUS = 400;
+        const DURATION_OPACITY = 500;
 
-        // 教學對比狀態
         let showHUD = false;
         let showParticles = false;
         let frameCount = 0;
@@ -466,7 +765,7 @@
         let fps = 60;
         let lastFpsTime = performance.now();
 
-        // 120 顆微觀細胞質粒子（展示 Canvas 2D 大量粒子強項）
+        // 120 顆效能測試粒子（僅用於測試 Canvas 2D 大量物件繪製效能，非生物學機制）
         const PARTICLE_COUNT = 120;
         const particles = Array.from({ length: PARTICLE_COUNT }, (_, idx) => {
             const angle = Math.random() * Math.PI * 2;
@@ -479,27 +778,17 @@
                 y: 300 + Math.sin(angle) * dist,
                 vx: Math.cos(dir) * speed,
                 vy: Math.sin(dir) * speed,
-                r: 2.2 + Math.random() * 1.8,
-                color: idx % 3 === 0 ? 'rgba(14, 165, 233, 0.55)' :
-                       idx % 3 === 1 ? 'rgba(13, 148, 136, 0.50)' :
-                                       'rgba(99, 102, 241, 0.42)'
+                r: 2.2 + Math.random() * 1.6,
+                color: idx % 3 === 0 ? 'rgba(245, 158, 11, 0.55)' :
+                       idx % 3 === 1 ? 'rgba(14, 165, 233, 0.45)' :
+                                       'rgba(100, 116, 139, 0.42)'
             };
         });
 
-        function lerp(a, b, t) {
-            return a + (b - a) * t;
-        }
+        function lerp(a, b, t) { return a + (b - a) * t; }
+        function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+        function easeOutQuad(t) { return 1 - (1 - t) * (1 - t); }
 
-        // 平滑緩動（近似 CSS cubic-bezier(0.4, 0, 0.2, 1) 與 ease-in-out）
-        function easeInOutCubic(t) {
-            return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-        }
-
-        function easeOutQuad(t) {
-            return 1 - (1 - t) * (1 - t);
-        }
-
-        // 純 JS 圓角矩形（相容所有舊版平板瀏覽器）
         function fillRoundedRect(context, x, y, w, h, r) {
             const rad = Math.min(r, w / 2, h / 2);
             context.beginPath();
@@ -512,7 +801,6 @@
             context.fill();
         }
 
-        // 備用純 JS Alpha 模糊（僅在極舊瀏覽器不支援 ctx.filter 時啟用）
         function boxBlurAlpha(alphaArr, w, h, radius) {
             const tmp = new Uint8ClampedArray(w * h);
             const out = new Uint8ClampedArray(w * h);
@@ -546,10 +834,8 @@
         }
 
         // ============================================================
-        // 4. Canvas 2D 各圖層繪製函式
+        // 4. Canvas 2D 各圖層繪製
         // ============================================================
-
-        // 4-1. 細胞膜融合濾鏡層（以離屏像素處理模擬原版 SVG <filter id="goo">）
         function drawGooeyMembrane(blobs) {
             shapeCtx.clearRect(0, 0, GOO_W, GOO_H);
             shapeCtx.fillStyle = '#000000';
@@ -577,38 +863,25 @@
                 for (let i = 0; i < b2.length; i++) imgData.data[i * 4 + 3] = b2[i];
             }
 
-            // 依模糊後的 Alpha 門檻同時產生：外層 #334155 細胞膜邊框 ＋ 內層 #e2e8f0 細胞質
             const d = imgData.data;
             for (let i = 0; i < d.length; i += 4) {
                 const a = d[i + 3];
                 if (a < 58) {
                     d[i + 3] = 0;
                 } else if (a < 76) {
-                    // 外緣抗鋸齒過渡至 #334155 (51, 65, 85)
                     const t = (a - 58) / 18;
-                    d[i] = 51;
-                    d[i + 1] = 65;
-                    d[i + 2] = 85;
+                    d[i] = 51; d[i + 1] = 65; d[i + 2] = 85;
                     d[i + 3] = Math.round(t * 255);
                 } else if (a < 118) {
-                    // 細胞膜實心描邊 #334155
-                    d[i] = 51;
-                    d[i + 1] = 65;
-                    d[i + 2] = 85;
-                    d[i + 3] = 255;
+                    d[i] = 51; d[i + 1] = 65; d[i + 2] = 85; d[i + 3] = 255;
                 } else if (a < 136) {
-                    // 描邊內緣平滑過渡至細胞質 #e2e8f0 (226, 232, 240)
                     const t = (a - 118) / 18;
                     d[i] = Math.round(51 + (226 - 51) * t);
                     d[i + 1] = Math.round(65 + (232 - 65) * t);
                     d[i + 2] = Math.round(85 + (240 - 85) * t);
                     d[i + 3] = 255;
                 } else {
-                    // 細胞質填色 #e2e8f0
-                    d[i] = 226;
-                    d[i + 1] = 232;
-                    d[i + 2] = 240;
-                    d[i + 3] = 255;
+                    d[i] = 226; d[i + 1] = 232; d[i + 2] = 240; d[i + 3] = 255;
                 }
             }
 
@@ -616,16 +889,13 @@
             ctx.drawImage(blurCanvas, 0, 0, LOGICAL_W, LOGICAL_H);
         }
 
-        // 4-2. 選配：120 顆細胞質微觀粒子（限制在對應細胞圓球內隨機碰撞）
         function updateAndDrawParticles(blobs) {
             if (!showParticles) return;
             for (let i = 0; i < particles.length; i++) {
                 const p = particles[i];
                 const b = blobs[p.blobIdx];
-                // 隨細胞移動柔和牽引 + 隨機微幅熱運動
                 p.vx += (Math.random() - 0.5) * 0.16;
                 p.vy += (Math.random() - 0.5) * 0.16;
-                // 限制最大速度
                 const spd = Math.hypot(p.vx, p.vy);
                 if (spd > 1.8) {
                     p.vx = (p.vx / spd) * 1.8;
@@ -634,7 +904,6 @@
                 p.x += p.vx;
                 p.y += p.vy;
 
-                // 保持粒子在所屬細胞質範圍內反彈
                 const dx = p.x - b.cx;
                 const dy = p.y - b.cy;
                 const dist = Math.hypot(dx, dy);
@@ -658,7 +927,6 @@
             }
         }
 
-        // 4-3. 細胞核核膜層
         function drawNucleus(nuc) {
             if (nuc.opacity <= 0.005) return;
             ctx.save();
@@ -676,7 +944,6 @@
             ctx.restore();
         }
 
-        // 4-4. 單條染色分體（長/短＋基因座亮帶＋中節＋等位基因文字）
         function drawChromatid(color, label, isLong) {
             ctx.fillStyle = color;
             if (isLong) {
@@ -705,7 +972,6 @@
                 ctx.stroke();
             }
 
-            // 等位基因標籤（白描邊＋黑字，模擬 SVG paint-order: stroke）
             const textY = isLong ? -43 : 24;
             ctx.font = '900 18px monospace';
             ctx.textAlign = 'center';
@@ -718,7 +984,6 @@
             ctx.fillText(label, 0, textY);
         }
 
-        // 4-5. 繪製四對染色體（含左／右姊妹染色分體展開與分離）
         function drawChromosomes(snapshot) {
             for (let i = 0; i < CHR_META.length; i++) {
                 const meta = CHR_META[i];
@@ -728,14 +993,12 @@
                 ctx.translate(conf.x, conf.y);
                 ctx.rotate((conf.rot * Math.PI) / 180);
 
-                // 左姊妹染色分體 (sister-left)
                 ctx.save();
                 ctx.translate(0, -conf.splitDist);
                 ctx.rotate((-conf.spread * Math.PI) / 180);
                 drawChromatid(meta.color, meta.label, meta.isLong);
                 ctx.restore();
 
-                // 右姊妹染色分體 (sister-right)
                 if (conf.rightOpacity > 0.01) {
                     ctx.save();
                     ctx.globalAlpha = conf.rightOpacity;
@@ -749,30 +1012,59 @@
             }
         }
 
-        // 4-6. 選配：逐幀重繪 HUD（直觀呈現 Canvas 2D 是像素逐幀更新）
+        // 在畫布內繪製單一細胞狀態標籤（套數 / DNA / 基因型）
+        function drawCellBadges(rawMain) {
+            const badges = stateData[currentState].cellBadges || [];
+            if (!badges.length) return;
+            const alpha = isAnimating ? Math.max(0, (rawMain - 0.55) / 0.45) : 1;
+            if (alpha <= 0.02) return;
+
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.font = '700 13px "Segoe UI", "Noto Sans TC", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            for (let i = 0; i < badges.length; i++) {
+                const b = badges[i];
+                const textW = ctx.measureText(b.text).width;
+                const padX = 12;
+                const boxW = textW + padX * 2;
+                const boxH = 26;
+                ctx.fillStyle = 'rgba(240, 249, 255, 0.94)';
+                fillRoundedRect(ctx, b.x - boxW / 2, b.y - boxH / 2, boxW, boxH, 8);
+                ctx.lineWidth = 1.2;
+                ctx.strokeStyle = '#7dd3fc';
+                ctx.stroke();
+                ctx.fillStyle = '#0c4a6e';
+                ctx.fillText(b.text, b.x, b.y);
+            }
+            ctx.restore();
+        }
+
         function drawHUD(progressMain) {
             if (!showHUD) return;
             ctx.save();
-            ctx.fillStyle = 'rgba(15, 23, 42, 0.84)';
-            fillRoundedRect(ctx, 14, 14, 290, 96, 10);
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.86)';
+            fillRoundedRect(ctx, 14, 14, 326, 98, 10);
 
             ctx.fillStyle = '#38bdf8';
             ctx.font = '700 12px monospace';
             ctx.textAlign = 'left';
             ctx.textBaseline = 'top';
-            ctx.fillText('CANVAS 2D RENDER LOOP (無 SVG DOM)', 26, 24);
+            ctx.fillText('HTML5 CANVAS 2D LOOP (0 SVG DOM)', 26, 24);
 
             ctx.fillStyle = '#f8fafc';
             ctx.font = '600 12px monospace';
-            const statusText = isAnimating ? `補間動畫中 ${(progressMain * 100).toFixed(0)}%` : (showParticles ? '持續 60 FPS 重繪粒子' : '靜止待命（省電不重繪）');
+            const statusText = isAnimating ? `補間動畫中 ${(progressMain * 100).toFixed(0)}%` : (showParticles ? '效能測試重繪中（60 FPS）' : '靜止待命（省電不重繪）');
             ctx.fillText(`狀態：${statusText}`, 26, 44);
             ctx.fillText(`FPS：${fps}   累計重繪畫格：${totalRedraws}`, 26, 64);
-            ctx.fillText(`粒子數：${showParticles ? PARTICLE_COUNT : 0}   A染色體：(${Math.round(liveSnapshot.chrA.x)}, ${Math.round(liveSnapshot.chrA.y)})`, 26, 84);
+            ctx.fillText(`效能測試粒子：${showParticles ? PARTICLE_COUNT : 0}（非生物機制）`, 26, 84);
             ctx.restore();
         }
 
         // ============================================================
-        // 5. 主渲染迴圈（requestAnimationFrame）
+        // 5. 主渲染迴圈與 UI 同步
         // ============================================================
         function renderFrame(now) {
             totalRedraws++;
@@ -792,7 +1084,6 @@
             const tNuc = easeOutQuad(rawNuc);
             const tOp = easeInOutCubic(rawOp);
 
-            // 計算當前補間影格狀態
             liveSnapshot.nucleus.opacity = lerp(fromSnapshot.nucleus.opacity, targetSnapshot.nucleus.opacity, tNuc);
             liveSnapshot.nucleus.scale = lerp(fromSnapshot.nucleus.scale, targetSnapshot.nucleus.scale, tNuc);
             liveSnapshot.nucleus.dashed = targetSnapshot.nucleus.dashed;
@@ -816,12 +1107,12 @@
                 c.rightOpacity = lerp(f.rightOpacity, g.rightOpacity, tOp);
             }
 
-            // 清空主畫布並依序重繪所有圖層
             ctx.clearRect(0, 0, LOGICAL_W, LOGICAL_H);
             drawGooeyMembrane(liveSnapshot.blobs);
             updateAndDrawParticles(liveSnapshot.blobs);
             drawNucleus(liveSnapshot.nucleus);
             drawChromosomes(liveSnapshot);
+            drawCellBadges(rawMain);
             drawHUD(rawMain);
 
             if (rawMain >= 1) {
@@ -839,13 +1130,27 @@
             }
         }
 
-        // ============================================================
-        // 6. 切換階段與按鈕事件（與原版操作邏輯完全一致）
-        // ============================================================
+        function updateMetricsUI(data) {
+            const m = data.metrics;
+            document.getElementById('m-cells').textContent = m.cells;
+            document.getElementById('m-cells-sub').textContent = m.cellsSub;
+            document.getElementById('m-chr').textContent = m.chr;
+            document.getElementById('m-chr-sub').textContent = m.chrSub;
+            document.getElementById('m-ploidy').textContent = m.ploidy;
+            document.getElementById('m-ploidy-sub').textContent = m.ploidySub;
+            document.getElementById('m-dna').textContent = m.dna;
+            document.getElementById('m-dna-bar').style.width = `${m.dnaPct}%`;
+
+            document.querySelectorAll('.event-pill').forEach(pill => {
+                pill.classList.toggle('active-event', pill.dataset.ev === data.eventKey);
+            });
+        }
+
         function goToState(stateIndex, immediate = false) {
             currentState = stateIndex;
             const data = stateData[stateIndex];
             document.getElementById('instruction-box').innerText = data.infoText;
+            updateMetricsUI(data);
             document.getElementById('btn-prev').disabled = (stateIndex === 0);
             document.getElementById('btn-next').disabled = (stateIndex === 5);
 
@@ -880,7 +1185,6 @@
             goToState(0);
         });
 
-        // 教學對比開關事件
         const btnHud = document.getElementById('btn-hud');
         btnHud.addEventListener('click', () => {
             showHUD = !showHUD;
@@ -890,11 +1194,13 @@
         });
 
         const btnParticles = document.getElementById('btn-particles');
+        const perfWarning = document.getElementById('perf-warning');
         btnParticles.addEventListener('click', () => {
             const wasLooping = isAnimating || showParticles;
             showParticles = !showParticles;
-            btnParticles.classList.toggle('active', showParticles);
+            btnParticles.classList.toggle('warn-active', showParticles);
             btnParticles.setAttribute('aria-pressed', String(showParticles));
+            perfWarning.classList.toggle('show', showParticles);
             if (showParticles && !wasLooping) {
                 requestAnimationFrame(renderFrame);
             } else if (!showParticles) {
@@ -910,7 +1216,6 @@
             btnCompare.setAttribute('aria-pressed', String(open));
         });
 
-        // 初始繪製 State 0
         goToState(0, true);
     </script>
 </body>
