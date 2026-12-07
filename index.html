@@ -885,62 +885,68 @@
         </div>
       </section>
 
-      <!-- ==================== SLIDE 9: 步驟四(上) Canvas 操作與四原則 ==================== -->
-      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="步驟四（上）：Gemini / ChatGPT Canvas 操作重點" data-notes="課間休息結束進入第二節課前，先確認全班都能順利打開 Gemini 或 ChatGPT 的 Canvas 預覽畫面。再次叮嚀免費版有額度上限，集中列修改點與『只改某部分不重寫』是保命招式！">
+      <!-- ==================== SLIDE 11: 步驟四(上) Gemini / ChatGPT 操作與四原則 ==================== -->
+      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="步驟四（上）：Gemini 與 ChatGPT 操作重點（直接對話 vs. Canvas）" data-notes="【重點更新】提醒用 ChatGPT 的師培生：Canvas 並不是做動態模擬的必要條件！在 ChatGPT『直接對話』裡就能建立可即時操作的模擬（記得在結尾加上『請直接建立可操作的互動模擬，不要只提供程式碼或設計說明』），Canvas 則是適合後續直接改程式碼與反覆迭代的輔助介面。同時帶出科教核心觀念：先建科學模型，區分『示意動畫』與『科學模擬』！">
         <div>
           <div class="text-xs font-bold text-[#0d9488] mb-1">STEP 04-A｜AI 工具實戰操作（第二節 00–25 分）</div>
-          <h2 class="text-xl sm:text-3xl font-bold ocean-title mb-2">用 Gemini 與 ChatGPT Canvas 製作單一 HTML</h2>
+          <h2 class="text-xl sm:text-3xl font-bold ocean-title mb-2">用 Gemini 與 ChatGPT 建立動態模擬（直接對話 vs. Canvas）</h2>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-4">
           <div class="p-4 rounded-xl ocean-card space-y-2">
-            <div class="text-sm font-bold text-[#0284c7]">Gemini Canvas 操作路徑</div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold text-[#0284c7]">Gemini（Canvas 模式）</span>
+              <span class="text-xs px-2 py-0.5 rounded ocean-badge font-medium">即時預覽＋一鍵分享</span>
+            </div>
             <ul class="text-xs ocean-muted space-y-1.5 list-disc pl-4">
-              <li><strong class="ocean-title">開啟方式：</strong>輸入框點「＋」→「更多工具」→ <strong>Canvas</strong>，再貼入提示詞。</li>
-              <li><strong class="ocean-title">預覽除錯：</strong>右上可切換「程式碼 / 預覽」，空白時點「<strong>顯示主控台</strong>」複製錯誤訊息。</li>
-              <li><strong class="ocean-title">分享與帶進教室：</strong>可產生分享連結，或複製完整程式碼存成 <code>.html</code> 放 Google Classroom / QR code。</li>
+              <li><strong class="ocean-title">開啟方式：</strong>輸入框點「＋」→「更多工具」→ <strong>Canvas</strong>，貼入提示詞產出單一 HTML。</li>
+              <li><strong class="ocean-title">預覽除錯：</strong>右上切換「程式碼 / 預覽」，空白時點「<strong>顯示主控台</strong>」複製錯誤訊息。</li>
+              <li><strong class="ocean-title">分享與存檔：</strong>可一鍵產生公開連結互評，或複製程式碼存成 <code>.html</code> 獨立部署。</li>
             </ul>
           </div>
 
           <div class="p-4 rounded-xl ocean-card-teal space-y-2">
-            <div class="text-sm font-bold text-[#0d9488]">ChatGPT Canvas 操作路徑</div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold text-[#0d9488]">ChatGPT（直接對話 vs. Canvas）</span>
+              <span class="text-xs px-2 py-0.5 rounded ocean-badge-teal font-medium">Canvas 非必要條件</span>
+            </div>
             <ul class="text-xs ocean-muted space-y-1.5 list-disc pl-4">
-              <li><strong class="ocean-title">開啟方式：</strong>從工具選單選 <strong>Canvas</strong>，或在提示詞註明「使用 Canvas 撰寫單一 HTML 檔」。</li>
-              <li><strong class="ocean-title">預覽除錯：</strong>可直接執行 HTML 預覽；異常時另存 <code>.html</code> 用 Chrome F12 主控台看報錯。</li>
-              <li><strong class="ocean-title">額度注意：</strong>免費版高階模型訊息次數有限，務必集中需求、避免零碎聊天式修改。</li>
+              <li><strong class="ocean-title">直接對話（快速原型首選）：</strong>可直接建立並<strong>即時互動操作</strong>動態模擬與調參數；結尾務必加「<strong>請直接建立可操作的互動模擬，不要只提供程式碼或設計說明</strong>」。</li>
+              <li><strong class="ocean-title">Canvas（輔助編輯介面）：</strong>互動預覽視環境而定，但最適合<strong>直接修改原始程式碼</strong>與反覆迭代開發。</li>
+              <li><strong class="ocean-title">帶進教室：</strong>兩者皆可輸出獨立教學網頁（<code>.html</code>），部署給學生用 iPad / Chromebook 操作。</li>
             </ul>
           </div>
         </div>
 
         <div class="p-4 rounded-xl bg-[#e0f2fe] border border-[#7dd3fc]">
-          <div class="text-xs font-bold ocean-title mb-2.5">與 AI 協作的四條黃金原則</div>
+          <div class="text-xs font-bold ocean-title mb-2.5">開發動態科學模擬的四條黃金原則</div>
           <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
             <div class="p-2.5 rounded-lg bg-white border border-[#bae6fd]">
-              <div class="font-bold ocean-title mb-0.5">1. 先設計、再提詞</div>
-              <div class="ocean-muted">先填完步驟 1～3 再一次送出完整規格。</div>
+              <div class="font-bold ocean-title mb-0.5">1. 先建模型、再做畫面</div>
+              <div class="ocean-muted">區分「示意動畫」與「科學模擬」，先定變因與規則再產出原型。</div>
             </div>
             <div class="p-2.5 rounded-lg bg-white border border-[#bae6fd]">
               <div class="font-bold ocean-title mb-0.5">2. 一次列完修改點</div>
-              <div class="ocean-muted">測試完集中條列 3～4 個問題再修，省額度。</div>
+              <div class="ocean-muted">測試完集中條列問題再修改，兼顧邏輯一致並省額度。</div>
             </div>
             <div class="p-2.5 rounded-lg bg-white border border-[#bae6fd]">
               <div class="font-bold ocean-title mb-0.5">3. 只改局部不重寫</div>
               <div class="ocean-muted">下指令「只改某部分，其餘不要動」防越改越壞。</div>
             </div>
             <div class="p-2.5 rounded-lg bg-white border border-[#bae6fd]">
-              <div class="font-bold ocean-title mb-0.5">4. 你是科學把關者</div>
-              <div class="ocean-muted">不迷信漂亮動畫，逐項核對課本科學規則。</div>
+              <div class="font-bold ocean-title mb-0.5">4. 極端條件科學把關</div>
+              <div class="ocean-muted">測試歸零、過高過低等極端參數，核對結果是否合乎科學。</div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== SLIDE 10: 步驟四(中) 提示詞模板結構 ==================== -->
-      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="步驟四（中）：初版提示詞模板結構（回報項目 4）" data-notes="【第一節 40–50 分】帶師培生認識這 8 塊提示詞積木。只要把前面步驟寫好的內容填進去就能成型。特別強調第 4 塊【核心科學模型】寫得越具體，AI 一次成功的機率越高！">
+      <!-- ==================== SLIDE 12: 步驟四(中) 提示詞模板結構 ==================== -->
+      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="步驟四（中）：初版提示詞模板結構（回報項目 4）" data-notes="【第一節 40–50 分】帶師培生認識這 8 塊提示詞積木，其中第 5 塊特別對齊自然科探究與實作的『操縱變因／控制變因／應變變因』，第 8 塊加上『明確標示模型簡化假設與限制』以及 ChatGPT 直接產出互動模擬的結尾關鍵句。強調：即使初稿不完整，也能先建立初步模型再透過對話逐步修正！">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <div class="text-xs font-bold text-[#0284c7] mb-1">STEP 04-B｜對應回報項目 4（第一節 40–50 分）</div>
-            <h2 class="text-xl sm:text-2xl font-bold ocean-title">初版提示詞模板：8 大結構積木</h2>
+            <h2 class="text-xl sm:text-2xl font-bold ocean-title">科學模擬提示詞模板：8 大結構積木</h2>
           </div>
           <button type="button" id="copy-template-a" class="no-print text-xs px-3.5 py-2 rounded-lg ocean-btn-primary font-medium transition cursor-pointer shadow-sm">
             複製空白提示詞模板
@@ -949,57 +955,60 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 my-4">
           <div class="p-3 rounded-xl ocean-card">
-            <div class="text-xs font-bold text-[#0284c7]">1. 角色與技術規範</div>
-            <p class="text-xs ocean-muted mt-1">臺灣國中自然科模擬設計師；單一 HTML 檔、不用外部圖片與 CDN、平板可操作。</p>
+            <div class="text-xs font-bold text-[#0284c7]">1. 角色與輸出規格</div>
+            <p class="text-xs ocean-muted mt-1">國中自然科互動模擬；單一 HTML 檔、免外部圖片與 CDN、支援 iPad / 平板觸控。</p>
           </div>
           <div class="p-3 rounded-xl ocean-card-teal">
-            <div class="text-xs font-bold text-[#0d9488]">2. 【單元與對象】</div>
-            <p class="text-xs ocean-muted mt-1">寫明國一生物章節名稱與七年級學習對象。</p>
+            <div class="text-xs font-bold text-[#0d9488]">2. 【主題、對象與目標】</div>
+            <p class="text-xs ocean-muted mt-1">寫明科學主題（章節）、適用對象（國一）與學生應理解的科學原理。</p>
           </div>
           <div class="p-3 rounded-xl ocean-card">
             <div class="text-xs font-bold text-[#0284c7]">3. 【要破解的迷思】</div>
-            <p class="text-xs ocean-muted mt-1">列出 1～2 個最核心的學生誤解，讓 AI 聚焦視覺對照。</p>
+            <p class="text-xs ocean-muted mt-1">列出 1～2 個最核心的學生誤解，讓 AI 聚焦視覺對照與認知衝突。</p>
           </div>
           <div class="p-3 rounded-xl ocean-card-teal">
             <div class="text-xs font-bold text-[#0d9488]">4. 【核心科學模型】</div>
-            <p class="text-xs ocean-muted mt-1">條列不可違反的科學規則與邊界條件（越具體越不會失真）。</p>
+            <p class="text-xs ocean-muted mt-1">條列因果規律、邊界條件，並要求<strong>明確標示模型的簡化假設與限制</strong>。</p>
           </div>
           <div class="p-3 rounded-xl ocean-card-teal">
-            <div class="text-xs font-bold text-[#0d9488]">5. 【互動模式與變因】</div>
-            <p class="text-xs ocean-muted mt-1">指定主／輔模式、2～4 個操作變因與即時呈現的應變結果。</p>
+            <div class="text-xs font-bold text-[#0d9488]">5. 【互動模式與三變因】</div>
+            <p class="text-xs ocean-muted mt-1">寫明主／輔模式、<strong>操縱變因</strong>（2～4 個）、<strong>控制變因</strong>（固定條件）與<strong>應變變因</strong>。</p>
           </div>
           <div class="p-3 rounded-xl ocean-card">
-            <div class="text-xs font-bold text-[#0284c7]">6. 【畫面與繪圖技術】</div>
-            <p class="text-xs ocean-muted mt-1">指定 SVG 或 Canvas 2D、左右/上下版面比例與視覺圖例。</p>
+            <div class="text-xs font-bold text-[#0284c7]">6. 【動態與數據呈現】</div>
+            <p class="text-xs ocean-muted mt-1">指定 HTML/CSS、SVG 或 Canvas 2D、粒子/模型動畫、即時數值與折線/長條圖。</p>
           </div>
           <div class="p-3 rounded-xl ocean-card-teal">
-            <div class="text-xs font-bold text-[#0d9488]">7. 【預設情境與按鈕】</div>
-            <p class="text-xs ocean-muted mt-1">設計 2～4 個一鍵情境按鈕（方便課堂示範）＋ 播放 / 重置鍵。</p>
+            <div class="text-xs font-bold text-[#0d9488]">7. 【預設情境與控制鈕】</div>
+            <p class="text-xs ocean-muted mt-1">參數滑桿、2～4 個預設情境按鈕，以及播放、暫停、重設鍵。</p>
           </div>
           <div class="p-3 rounded-xl ocean-card">
-            <div class="text-xs font-bold text-[#0284c7]">8. 【POE 任務與限制】</div>
-            <p class="text-xs ocean-muted mt-1">加入預測→觀察→解釋任務卡；繁體中文、國中課本名詞、按鈕 ≥ 44px。</p>
+            <div class="text-xs font-bold text-[#0284c7]">8. 【POE、課綱與直出句】</div>
+            <p class="text-xs ocean-muted mt-1">繁體中文國中名詞、按鈕 ≥ 44px；加結尾句「<strong>請直接建立可操作的互動模擬，不要只提供程式碼或說明</strong>」。</p>
           </div>
         </div>
 
-        <div class="p-3.5 rounded-xl bg-[#e0f2fe] border border-[#bae6fd] text-xs ocean-title leading-relaxed">
-          <strong>撰寫訣竅：</strong>最關鍵的欄位是 <code>【核心科學模型】</code>。如果你只寫「請模擬酵素活性」，AI 可能會做出高溫降溫後又能反應的錯誤版本；把規則寫死，成功率會大幅提升！
+        <div class="p-3.5 rounded-xl bg-[#e0f2fe] border border-[#7dd3fc] text-xs ocean-title leading-relaxed">
+          <strong>科教核心提醒——區分「示意動畫」與「科學模擬」：</strong>前者只是播放預設現象；真正的<strong>科學模擬</strong>必須根據<strong>操縱變因、控制變因與科學模型規律</strong>動態計算出應變結果！（新手也可先簡述現象建立初步模型，再透過對話逐步修正。）
         </div>
       </section>
 
-      <!-- ==================== SLIDE 11: 生物示範案例（酵素） ==================== -->
-      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="國中生物完整示範：1上 3-2 酵素活性" data-notes="以『1上 3-2 酵素』為完整示範案例，讓師培生對照講義看到提示詞的細膩度。特別點出三個教學巧思：① 計數器凸顯酵素數量不變；② 寫死高溫變性不可逆；③ POE 問『75°C 冷卻回 37°C 還會分解嗎？』製造認知衝突。">
+      <!-- ==================== SLIDE 13: 生物示範案例（酵素 ＆ 肺泡氣體交換雙範例切換） ==================== -->
+      <section class="ocean-slide flex-col justify-between rounded-2xl p-6 sm:p-10 min-h-[550px]" data-title="國中生物提示詞示範：酵素活性 × 肺泡氣體交換" data-notes="這頁提供兩個國中生物提示詞示範，右上角可即時切換！範例 A（酵素活性）是詳細防錯規格版，把高溫不可逆與 POE 寫死；範例 B（人體肺泡的氣體交換）則是 ChatGPT 精簡三變因直出格式，清爽好上手，特別示範了操縱／控制／應變變因與結尾直出指令！">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div class="text-xs font-bold text-[#0d9488] mb-1">WORKED EXAMPLE｜生物科示範案例</div>
-            <h2 class="text-xl sm:text-2xl font-bold ocean-title">示範：1上 3-2 酵素（溫度與 pH 對活性的影響）</h2>
+            <div class="text-xs font-bold text-[#0d9488] mb-1">WORKED EXAMPLES｜兩種風格的生物提示詞示範（點擊切換）</div>
+            <h2 id="demo-slide-heading" class="text-xl sm:text-2xl font-bold ocean-title">範例 A：1上 3-2 酵素活性（詳細防錯規格版）</h2>
           </div>
-          <button type="button" id="copy-demo-prompt" class="no-print text-xs px-3.5 py-2 rounded-lg ocean-btn-primary font-medium transition cursor-pointer shadow-sm">
-            複製完整酵素示範提示詞
-          </button>
+          <div class="flex flex-wrap items-center gap-1.5 no-print">
+            <button type="button" data-demo="enzyme" class="demo-tab-btn text-xs px-2.5 py-1.5 rounded-lg ocean-btn-primary font-medium cursor-pointer">範例 A：酵素活性</button>
+            <button type="button" data-demo="alveoli" class="demo-tab-btn text-xs px-2.5 py-1.5 rounded-lg ocean-btn-ghost font-medium cursor-pointer">範例 B：肺泡氣體交換 (GPT)</button>
+            <button type="button" id="copy-demo-prompt" class="text-xs px-3 py-1.5 rounded-lg ocean-btn-ghost font-semibold cursor-pointer">複製本範例提示詞</button>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 my-4">
+        <!-- Demo A: Enzyme Activity -->
+        <div id="demo-panel-enzyme" class="grid grid-cols-1 md:grid-cols-12 gap-4 my-4">
           <div class="md:col-span-5 space-y-2.5">
             <div class="p-3.5 rounded-xl ocean-card">
               <div class="text-xs font-bold text-[#0284c7] mb-1">鎖定三大迷思</div>
@@ -1011,17 +1020,18 @@
             </div>
 
             <div class="p-3.5 rounded-xl ocean-card-teal">
-              <div class="text-xs font-bold text-[#0d9488] mb-1">設計架構與技術</div>
+              <div class="text-xs font-bold text-[#0d9488] mb-1">設計架構與三變因</div>
               <div class="text-xs ocean-muted space-y-1">
                 <div><strong class="ocean-title">模式：</strong>主 E（參數探究/POE）＋ 輔 B（巨微觀）、C（圖表同步）</div>
                 <div><strong class="ocean-title">技術：</strong>Canvas 2D（碰撞變形）＋ 原生 SVG 曲線圖</div>
-                <div><strong class="ocean-title">變因：</strong>溫度 (0–80°C)、pH (1–13)、唾液/胃蛋白酵素切換</div>
+                <div><strong class="ocean-title">操縱變因：</strong>溫度 (0–80°C)、pH (1–13)、酵素種類切換</div>
+                <div><strong class="ocean-title">控制／應變：</strong>固定酵素與初始澱粉數 → 觀察小分子糖生成速率</div>
               </div>
             </div>
           </div>
 
           <div class="md:col-span-7 p-4 rounded-xl ocean-card space-y-2.5">
-            <div class="text-xs font-bold text-[#0284c7]">提示詞裡的關鍵設計句（防 AI 出錯）</div>
+            <div class="text-xs font-bold text-[#0284c7]">提示詞裡的關鍵防錯設計句</div>
             <div class="space-y-2 text-xs font-mono leading-relaxed">
               <div class="p-2.5 rounded-lg bg-white border border-[#bae6fd] ocean-title">
                 <strong>【酵素不消耗】</strong>分解澱粉成小分子糖後，酵素形狀與數量完全不變；上方即時數據卡刻意凸顯「酵素數量維持固定」。
@@ -1030,12 +1040,52 @@
                 <strong>【不可逆變性規則】</strong>50°C 以上凹槽扭曲變形、速率歸零；即使拉回 37°C 仍無法恢復，須按「重置實驗」換新鮮酵素。
               </div>
               <div class="p-2.5 rounded-lg bg-white border border-[#bae6fd] ocean-title">
-                <strong>【預設情境＋POE】</strong>提供「冰浴 5°C / 人體 37°C / 煮沸 75°C / 胃酸 pH 2」四鍵；POE 先預測「75°C 冷卻回 37°C 能否分解」，再與 5°C 回溫對照。
+                <strong>【預設情境＋POE】</strong>提供「冰浴 5°C / 人體 37°C / 煮沸 75°C / 胃酸 pH 2」四鍵；POE 先預測「75°C 冷卻回 37°C 能否分解」。
               </div>
               <div class="p-2.5 rounded-lg bg-white border border-[#bae6fd] ocean-title">
-                <strong>【名詞限制】</strong>只用國中課本詞彙（酵素、澱粉、小分子糖、變性），禁用高中名詞（活化能、異位調節）。
+                <strong>【名詞與模型限制】</strong>只用國中課本詞彙，禁用高中名詞，並在畫面標註模型簡化假設。
               </div>
             </div>
+          </div>
+        </div>
+
+        <!-- Demo B: Alveoli Gas Exchange (ChatGPT concise prompt style) -->
+        <div id="demo-panel-alveoli" class="hidden grid-cols-1 md:grid-cols-12 gap-4 my-4">
+          <div class="md:col-span-5 space-y-2.5">
+            <div class="p-3.5 rounded-xl ocean-card-teal">
+              <div class="text-xs font-bold text-[#0d9488] mb-1">適用情境：ChatGPT 直接對話快速建立原型</div>
+              <ul class="text-xs ocean-muted space-y-1.5 list-disc pl-4">
+                <li>結構精簡、對準自然科<strong>「操縱／控制／應變」三變因</strong>。</li>
+                <li>主動要求畫面<strong>明確標示模型的簡化假設與限制</strong>。</li>
+                <li>結尾強制指示「<strong>請直接建立可操作的互動模擬，不要只提供程式碼或設計說明</strong>」，避免 AI 只給文字大綱！</li>
+              </ul>
+            </div>
+
+            <div class="p-3.5 rounded-xl ocean-card">
+              <div class="text-xs font-bold text-[#0284c7] mb-1">對應模式與技術</div>
+              <div class="text-xs ocean-muted space-y-1">
+                <div><strong class="ocean-title">單元：</strong>1上 6-2 人體肺泡的氣體交換</div>
+                <div><strong class="ocean-title">模式：</strong>B 巨微觀雙表徵 ＋ C 數據折線圖 ＋ E 參數探究</div>
+                <div><strong class="ocean-title">技術：</strong>Canvas 2D（O₂ / CO₂ 雙色粒子擴散）＋ 原生折線圖</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="md:col-span-7 p-4 rounded-xl ocean-card-teal">
+            <div class="text-xs font-bold text-[#0f766e] mb-2">可直接貼入 ChatGPT / Gemini 的精簡示範提示詞</div>
+            <pre class="text-xs font-mono whitespace-pre-wrap bg-white border border-[#99f6e4] rounded-xl p-3 ocean-title leading-relaxed">我要製作一個國中自然科互動式動態模擬工具。
+- 主題：人體肺泡的氣體交換
+- 學習目標：理解氣體擴散方向與濃度差的關係。
+- 操縱變因：肺泡氧氣濃度、血液流速、肺泡壁厚度。
+- 控制變因：溫度、肺泡表面積。
+- 應變變因：氧氣與二氧化碳交換速率。
+- 動態呈現：以不同顏色粒子代表氧氣及二氧化碳，呈現其隨時間移動的過程。
+- 互動功能：參數滑桿、播放、暫停、重設。
+- 數據呈現：即時濃度數值及時間變化折線圖。
+- 科學要求：符合科學原理，明確標示模型的簡化假設與限制。
+- 介面要求：正體中文，適合國中生使用，支援 iPad 觸控操作。
+
+請直接建立可操作的互動模擬，不要只提供程式碼或設計說明。</pre>
           </div>
         </div>
       </section>
@@ -1092,9 +1142,9 @@
           <div class="p-4 rounded-xl ocean-card space-y-2.5">
             <div class="text-sm font-bold text-[#0284c7]">成品交付前 5 項自檢清單</div>
             <ul class="text-xs space-y-2 ocean-muted">
-              <li class="flex items-start gap-2"><span class="text-[#0d9488] font-bold">✓</span><span><strong class="ocean-title">科學正確性：</strong>動態規則、曲線趨勢、特殊邊界（不可逆、動態平衡、無光仍呼吸）無誤。</span></li>
+              <li class="flex items-start gap-2"><span class="text-[#0d9488] font-bold">✓</span><span><strong class="ocean-title">科學與極端條件檢核：</strong>動態規則、曲線趨勢及極端條件（濃度歸 0、高溫不可逆、動態平衡、無光仍呼吸）皆無誤。</span></li>
               <li class="flex items-start gap-2"><span class="text-[#0d9488] font-bold">✓</span><span><strong class="ocean-title">名詞正確性：</strong>全繁體中文、符合臺灣國中課本名詞、無超綱術語。</span></li>
-              <li class="flex items-start gap-2"><span class="text-[#0d9488] font-bold">✓</span><span><strong class="ocean-title">操作流暢度：</strong>滑桿、拖曳、預設情境、重置鍵皆正常；縮小視窗模擬平板仍好點選。</span></li>
+              <li class="flex items-start gap-2"><span class="text-[#0d9488] font-bold">✓</span><span><strong class="ocean-title">操作流暢度：</strong>滑桿、拖曳、預設情境、重置鍵皆正常；支援 iPad / Chromebook 觸控。</span></li>
               <li class="flex items-start gap-2"><span class="text-[#0d9488] font-bold">✓</span><span><strong class="ocean-title">迷思對焦度：</strong>學生操作 1～3 分鐘內能直接看見靜態課本看不到的關鍵現象。</span></li>
               <li class="flex items-start gap-2"><span class="text-[#0d9488] font-bold">✓</span><span><strong class="ocean-title">課堂可落地：</strong>明確知道何時用、用幾分鐘、老師要問哪 1～2 個關鍵問題。</span></li>
             </ul>
@@ -1102,9 +1152,12 @@
 
           <div class="space-y-3">
             <div class="p-4 rounded-xl ocean-card-teal space-y-1.5">
-              <div class="text-sm font-bold text-[#0d9488]">誠實評估「模型的簡化與限制」</div>
+              <div class="text-sm font-bold text-[#0d9488]">誠實標示「模型簡化與限制」＆ 進階延伸</div>
               <p class="text-xs ocean-muted leading-relaxed">
-                沒有任何模擬是 100% 真實的生物系統（例如 2D 平面粒子、縮放後的時間或分子數量比例）。請在回報單寫出：<strong class="ocean-title">你的模擬做了哪些教學簡化？課堂上老師需要口頭提醒學生什麼？</strong>
+                沒有模擬是 100% 真實生物系統（如 2D 平面粒子、縮放後的時間或分子比例）。建議直接請 AI 在畫面標示簡化假設，並在回報單寫出課堂口頭提醒重點。
+              </p>
+              <p class="text-xs text-[#0f766e] bg-white/80 border border-[#99f6e4] rounded-lg px-2.5 py-1.5">
+                <strong>進階研究延伸：</strong>未來做探究／系統思考研究時，可請 AI 加入「操作歷程、參數變更、時間戳記與作答紀錄」蒐集學生學習資料！
               </p>
             </div>
 
@@ -1594,10 +1647,10 @@
     });
 
     // Copy templates
-    const blankTemplate = `你是專精於臺灣國中自然科教學的互動模擬網頁設計師。請幫我製作一個「單一 HTML 檔」（所有 HTML、CSS、JavaScript 寫在同一個檔案中，不使用外部圖片、不載入外部 CDN 套件，確保可在平板瀏覽器與 Canvas 預覽中順暢執行）。
+    const blankTemplate = `你是專精於臺灣國中自然科教學的互動模擬網頁設計師。請幫我製作一個「單一 HTML 檔」（所有 HTML、CSS、JavaScript 寫在同一個檔案中，不使用外部圖片、不載入外部 CDN 套件，支援 iPad / 平板瀏覽器觸控操作）。
 
-【單元與對象】
-國一生物（請填章節與單元名稱），適用對象為臺灣國中七年級學生。
+【主題、對象與學習目標】
+國一生物（請填章節與單元名稱），適用對象為臺灣國中七年級學生；學習目標：（學生應理解的科學原理）。
 
 【要破解的學生迷思】
 （列出 1～2 個最核心的迷思）
@@ -1605,21 +1658,23 @@
 【核心科學模型與運作規則】
 1. 
 2. 
-3. 邊界條件／特殊狀態時畫面應如何表現：
+3. 極端條件／邊界狀態時畫面應如何表現：
+4. 請在畫面明確標示本模型的簡化假設與限制。
 
-【互動模式與操作變因】
+【互動模式與三變因】
 - 主模式與輔助模式：
-- 操作變因（最多 2～4 個）：
-- 即時呈現的結果（應變變因）：
+- 操縱變因（最多 2～4 個）：
+- 控制變因（維持固定的條件）：
+- 應變變因（即時觀察的現象、數值或圖表）：
 
 【畫面版面與繪圖技術】
-- 繪圖技術：（SVG 或 Canvas 2D；圖表請用原生 SVG/Canvas）
+- 繪圖技術：（純 HTML/CSS、SVG 或 Canvas 2D；圖表請用原生 SVG/Canvas）
 - 版面配置：（適合橫式平板與電腦螢幕）
 - 視覺標示重點：
 
 【預設情境與操作按鈕】
 - 預設情境按鈕（2～4 個）：
-- 控制按鈕：（播放／暫停、逐步／倒帶、重置鍵）
+- 控制按鈕：（參數滑桿、播放／暫停、逐步／倒帶、重設鍵）
 
 【教學引導／POE 任務卡】
 1. 預測（Predict）：
@@ -1627,10 +1682,12 @@
 3. 解釋（Explain）：
 
 【課綱名詞與介面限制】
-- 嚴格使用臺灣國中生物課本名詞，全介面繁體中文。
-- 所有按鈕與滑桿觸控高度至少 44px。`;
+- 嚴格使用臺灣國中生物課本名詞，全介面正體中文。
+- 所有按鈕與滑桿觸控高度至少 44px。
 
-    const enzymePrompt = `你是專精於臺灣國中自然科教學的互動模擬網頁設計師。請幫我製作一個「單一 HTML 檔」（所有 HTML、CSS、JavaScript 寫在同一個檔案中，不使用外部圖片、不載入外部 CDN 套件，確保可在平板瀏覽器與 Canvas 預覽中順暢執行）。
+請直接建立可操作的互動模擬，不要只提供程式碼或設計說明。`;
+
+    const enzymePrompt = `你是專精於臺灣國中自然科教學的互動模擬網頁設計師。請幫我製作一個「單一 HTML 檔」（所有 HTML、CSS、JavaScript 寫在同一個檔案中，不使用外部圖片、不載入外部 CDN 套件，支援 iPad / 平板瀏覽器觸控操作）。
 
 【單元與對象】
 國一生物 1上 3-2 酵素（以唾液澱粉酶分解澱粉為例），適用對象為臺灣國中七年級學生。
@@ -1644,9 +1701,10 @@
 1. 酵素（具特定凹槽形狀）與澱粉分子碰撞結合後將澱粉分解為小分子糖；分解完成後酵素形狀與數量完全不變，可重複作用。
 2. 溫度（0°C～80°C，唾液澱粉酶最適 37°C）：0°C～10°C 分子極慢、活性近 0 但形狀正常，回溫至 37°C 可恢復；50°C 以上酵素凹槽扭曲變性、速率歸 0，且高溫變性不可逆，調回 37°C 仍無法恢復（須按重置換新酵素）。
 3. 酸鹼性（pH 1～13）：提供切換唾液酵素（最適 pH 7）與胃蛋白酵素（最適 pH 2）。
+4. 畫面明確標示模型的簡化假設與限制。
 
-【互動模式與操作變因】
-主模式 E 參數探究/POE；輔助模式 B 巨微觀雙表徵、C 現象與圖表同步。操作變因：溫度滑桿、pH 滑桿、酵素種類切換。上方即時顯示剩餘澱粉數、小分子糖數與固定不變的酵素數量；右側同步畫溫度與 pH 活性曲線圖。
+【互動模式與三變因】
+主模式 E 參數探究/POE；輔助模式 B 巨微觀雙表徵、C 現象與圖表同步。操縱變因：溫度滑桿、pH 滑桿、酵素種類切換；控制變因：固定酵素數與初始澱粉數；應變變因：小分子糖生成數與即時反應速率曲線。
 
 【畫面版面與繪圖技術】
 Canvas 2D 繪製微觀粒子碰撞與形狀變化；原生 SVG 繪製右側活性曲線圖。預設情境鍵：「冰浴 5°C」、「人體 37°C」、「煮沸 75°C」、「胃酸 pH 2」＋播放/暫停、重置實驗。
@@ -1655,7 +1713,24 @@ Canvas 2D 繪製微觀粒子碰撞與形狀變化；原生 SVG 繪製右側活�
 預測「75°C 煮沸後冷卻回 37°C 是否還能分解澱粉」→ 實際操作比較 75°C 回溫與 5°C 回溫差異 → 填寫解釋並附可展開重點提示。
 
 【課綱名詞與介面限制】
-只用臺灣國中課本名詞（酵素、澱粉、小分子糖、活性、變性），禁用高中名詞；繁體中文；按鈕觸控高度至少 44px。`;
+只用臺灣國中課本名詞（酵素、澱粉、小分子糖、活性、變性），禁用高中名詞；正體中文；按鈕觸控高度至少 44px。
+
+請直接建立可操作的互動模擬，不要只提供程式碼或設計說明。`;
+
+    const alveoliPrompt = `我要製作一個國中自然科互動式動態模擬工具。
+
+- 主題：人體肺泡的氣體交換
+- 學習目標：理解氣體擴散方向與濃度差的關係。
+- 操縱變因：肺泡氧氣濃度、血液流速、肺泡壁厚度。
+- 控制變因：溫度、肺泡表面積。
+- 應變變因：氧氣與二氧化碳交換速率。
+- 動態呈現：以不同顏色粒子代表氧氣及二氧化碳，呈現其隨時間移動的過程。
+- 互動功能：參數滑桿、播放、暫停、重設。
+- 數據呈現：即時濃度數值及時間變化折線圖。
+- 科學要求：符合科學原理，明確標示模型的簡化假設與限制。
+- 介面要求：正體中文，適合國中生使用，支援 iPad 觸控操作。
+
+請直接建立可操作的互動模擬，不要只提供程式碼或設計說明。`;
 
     const debugPrompt1 = `請只修改以下幾個問題，其他已經正常的版面與功能都不要更動或重寫：
 1. 【科學錯誤修正】目前（描述錯誤現象），請修正為（描述正確規則）。
@@ -1666,8 +1741,45 @@ Canvas 2D 繪製微觀粒子碰撞與形狀變化；原生 SVG 繪製右側活�
 「（貼上主控台錯誤訊息）」
 請找出造成這個錯誤的 JavaScript 程式碼並直接修正，不要更動原本的畫面設計與其他功能。`;
 
+    // Slide 13: Demo A / Demo B interactive switcher
+    let activeDemoKey = 'enzyme';
+    const demoTabBtns = document.querySelectorAll('.demo-tab-btn');
+    const demoPanelEnzyme = document.getElementById('demo-panel-enzyme');
+    const demoPanelAlveoli = document.getElementById('demo-panel-alveoli');
+    const demoHeading = document.getElementById('demo-slide-heading');
+    demoTabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeDemoKey = btn.dataset.demo;
+        demoTabBtns.forEach(b => {
+          const selected = b.dataset.demo === activeDemoKey;
+          b.className = selected
+            ? 'demo-tab-btn text-xs px-2.5 py-1.5 rounded-lg ocean-btn-primary font-medium cursor-pointer'
+            : 'demo-tab-btn text-xs px-2.5 py-1.5 rounded-lg ocean-btn-ghost font-medium cursor-pointer';
+        });
+        if (activeDemoKey === 'enzyme') {
+          demoHeading.textContent = '範例 A：1上 3-2 酵素活性（詳細防錯規格版）';
+          demoPanelEnzyme.classList.remove('hidden');
+          demoPanelEnzyme.classList.add('grid');
+          demoPanelAlveoli.classList.add('hidden');
+          demoPanelAlveoli.classList.remove('grid');
+        } else {
+          demoHeading.textContent = '範例 B：人體肺泡的氣體交換（ChatGPT 精簡直出範例）';
+          demoPanelAlveoli.classList.remove('hidden');
+          demoPanelAlveoli.classList.add('grid');
+          demoPanelEnzyme.classList.add('hidden');
+          demoPanelEnzyme.classList.remove('grid');
+        }
+      });
+    });
+
     document.getElementById('copy-template-a').addEventListener('click', () => copyText(blankTemplate, '已複製空白初版提示詞模板！'));
-    document.getElementById('copy-demo-prompt').addEventListener('click', () => copyText(enzymePrompt, '已複製「酵素活性」示範提示詞！'));
+    document.getElementById('copy-demo-prompt').addEventListener('click', () => {
+      if (activeDemoKey === 'alveoli') {
+        copyText(alveoliPrompt, '已複製「人體肺泡氣體交換」ChatGPT 示範提示詞！');
+      } else {
+        copyText(enzymePrompt, '已複製「酵素活性」詳細示範提示詞！');
+      }
+    });
     document.getElementById('copy-debug-1').addEventListener('click', () => copyText(debugPrompt1, '已複製局部修改提示詞！'));
     document.getElementById('copy-debug-2').addEventListener('click', () => copyText(debugPrompt2, '已複製主控台除錯提示詞！'));
 
